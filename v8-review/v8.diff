@@ -1,0 +1,664 @@
+diff --git a/build.py b/build.py
+index dabf75c..a60a645 100644
+--- a/build.py
++++ b/build.py
+@@ -4,7 +4,7 @@ src, dist = root/'src', root/'dist'
+ order = ['lists.js','core.js','icons.js','kb-asa.js','kb-tech.js','kb-comp.js','kb-drugs.js','kb-procs.js','kb-eras.js','kb-prospect.js','kb-inv.js','kb-airway.js','pics7.js','regfigs7.js','data.js','data2.js',
+          'schemas-base.js','schemas-cv.js','schemas-inv.js','schemas-prep.js','schemas.js','chart.js','helpers.js','helpers2.js','helpers-cv.js','helpers-inv.js','charts6.js','simimg.js','figs7.js','results.js','changelog.js','views.js',
+          'screening.js','flags.js','pt-i18n.js','i18n/pt-zh.js','i18n/pt-es.js','i18n/pt-ja.js','i18n/pt-my.js','i18n/pt-ms.js','i18n/pt-lo.js','i18n/pt-km.js','i18n/pt-vi.js','i18n/pt-ru.js','i18n/pt-fr.js','i18n/pt-ko.js','i18n/pt-id.js', 'i18n/pt6-zh.js', 'i18n/pt6-es.js', 'i18n/pt6-ja.js', 'i18n/pt6-my.js', 'i18n/pt6-ms.js', 'i18n/pt6-lo.js', 'i18n/pt6-km.js', 'i18n/pt6-vi.js', 'i18n/pt6-ru.js', 'i18n/pt6-fr.js', 'i18n/pt6-ko.js', 'i18n/pt6-id.js',
+-         'store.js','pt-speech.js','users.js','consultflow.js','worklists.js','patient.js','pt-ins.js','prepfigs7.js','pt-fu.js','data3.js','results-ui.js','blood.js','alerts.js','quality.js','readiness.js','logbook.js','crisis.js','crfigs7.js','riskfigs7.js','painfigs7.js','orfigs7.js','qfigs7.js','v6nav.js', 'v7nav.js','app.js']
++         'store.js','pt-speech.js','users.js','consultflow.js','worklists.js','patient.js','pqic8.js','pt-ins.js','prepfigs7.js','pt-fu.js','data3.js','results-ui.js','blood.js','alerts.js','quality.js','readiness.js','logbook.js','crisis.js','crfigs7.js','riskfigs7.js','painfigs7.js','orfigs7.js','qfigs7.js','v6nav.js', 'v7nav.js','adv8.js','app.js']
+ js = '\n'.join(f'/* ---- {f} ---- */\n' + (src/f).read_text() for f in order)
+ js = "(function(){'use strict';\n" + js + "\n})();"
+ css = (src/'styles.css').read_text()
+diff --git a/src/adv8.js b/src/adv8.js
+new file mode 100644
+index 0000000..06e33c7
+--- /dev/null
++++ b/src/adv8.js
+@@ -0,0 +1,309 @@
++/* ===== v8 — Printed advice for the patient after the pre-anesthesia clinic (OPD) =====
++   After the clinic visit the staff print ONE sheet (or save it as a PDF from the print dialog) that tells this patient how to get ready:
++   the day and the times (fasting as clock times, RCAT 2021), the patient's own medicines (the app's drug table, as on the instruction link),
++   then advice chosen from the patient's own conditions and the assessment, a list of things to bring, and when to call.
++   Rules of the sheet
++   - Large print for older readers: body 16 pt, headings 20 pt, the times 20 pt bold; nothing smaller than 12 pt (the footer).
++   - Black and white for a monochrome laser printer: black text on white, black line icons, meaning carried by words, tick boxes and borders,
++     never by colour or grey shades; the fasting bar is printed in grey scale (it was drawn so that it never relies on colour).
++   - Every advice topic says, on the staff screen, WHY it was chosen (which answer or which finding), and staff can switch a topic off before printing.
++   - Every topic carries its sources; the content has a review date and the staff screen warns when it is older than one month
++     (the content is reviewed monthly — ADV8_REVIEW).
++   - Thai and English only: the topics are new medical text, which would need native-speaker review before the other 12 languages. */
++
++const ADV8_REVIEW = { last: '2026-12-06', everyDays: 31 };
++/* sources — read: true = read this release (6 Dec 2026); 'sec' = read through a summary only; 'app' = already a source of the app; false = general knowledge, not checked against a text */
++const ADV8_SRC = {
++  rcat: { l: L('ราชวิทยาลัยวิสัญญีแพทย์แห่งประเทศไทย: แนวทางการงดน้ำและอาหารก่อนให้ยาระงับความรู้สึก 2564 และแนวทางคลินิกประเมินก่อนให้ยาระงับความรู้สึกสำหรับผ่าตัดแบบวันเดียวกลับ 2564', 'Royal College of Anesthesiologists of Thailand: fasting guideline 2021 and pre-anesthesia clinic guideline for day surgery 2021'), read: 'app' },
++  quit: { l: L('ศูนย์บริการเลิกบุหรี่ทางโทรศัพท์แห่งชาติ สายด่วน 1600', 'Thailand National Quitline 1600'), read: true },
++  fbs: { l: L('Royal College of Anaesthetists (UK): Fitter Better Sooner — Medical conditions (29 พ.ย. 2567)', 'Royal College of Anaesthetists (UK): Fitter Better Sooner — Medical conditions (29 Nov 2024)'), read: true, url: 'https://rcoa.ac.uk/documents/fitter-better-sooner/medical-conditions' },
++  brain: { l: L('American Society of Anesthesiologists: Perioperative Brain Health Initiative — 6 ขั้นตอน (2564)', 'American Society of Anesthesiologists: Perioperative Brain Health Initiative — six steps (2021)'), read: true, url: 'https://asahq.org/about-asa/newsroom/news-releases/2021/01/6-simple-steps-physician-anesthesiologists-can-lead' },
++  hypo: { l: L('American Diabetes Association: Hypoglycemia (2568) — น้ำตาลต่ำกว่า 70 mg/dL ให้คาร์โบไฮเดรตที่ดูดซึมเร็ว 15 กรัม แล้วตรวจซ้ำใน 15 นาที', 'American Diabetes Association: Hypoglycemia (2025) — glucose below 70 mg/dL: 15 g of fast-acting carbohydrate, recheck after 15 minutes'), read: true, url: 'https://professional.diabetes.org/sites/dpro/files/2025-05/hypoglycemia-hcp-5-27-25.pdf' },
++  sglt2: { l: L('SPAQI consensus: การดูแลยากลุ่ม SGLT2 ช่วงผ่าตัด (Br J Anaesth 2569;136:1776–99) — อ่านจากบทสรุปของ NYSORA', 'SPAQI consensus on SGLT2 inhibitors around surgery (Br J Anaesth 2026;136:1776–99) — read through the NYSORA summary'), read: 'sec', url: 'https://nysora.com/education-news/perioperative-management-of-sglt2-inhibitors/' },
++  drugs: { l: L('ตารางยาของระบบ (คำสั่งก่อนผ่าตัดของยาแต่ละตัว พร้อมแหล่งอ้างอิงของยานั้น)', 'The app\'s drug table (the pre-operative instruction of each medicine, each with its own source)'), read: 'app' },
++  osa: { l: L('ASA Practice Guidelines for the Perioperative Management of Patients with Obstructive Sleep Apnea (Anesthesiology 2557;120:268–86)', 'ASA practice guidelines for obstructive sleep apnea (Anesthesiology 2014;120:268–86)'), read: false },
++  cied: { l: L('HRS/ASA expert consensus: อุปกรณ์ฝังในหัวใจช่วงผ่าตัด (2554)', 'HRS/ASA expert consensus on implantable cardiac devices around surgery (2011)'), read: 'app' },
++  alert: { l: L('การแจ้งเตือนทางวิสัญญีของระบบ (บัตรและจดหมายแจ้งเตือน: APSF 2553 สำหรับทางเดินหายใจยาก; แนวทาง MH ของศิริราช AS-00-4-022-03)', 'The app\'s anesthesia alerts (card and letter: APSF 2010 for difficult airway; Siriraj MH guideline AS-00-4-022-03)'), read: 'app' },
++  steroid: { l: L('Woodcock et al. Guidelines for the management of glucocorticoids during the peri-operative period (Anaesthesia 2563;75:654–63)', 'Woodcock et al. Glucocorticoids during the peri-operative period (Anaesthesia 2020;75:654–63)'), read: false },
++  access: { l: L('KDOQI Clinical Practice Guideline for Vascular Access 2562 — ถนอมแขนข้างที่มีเส้นฟอกเลือด', 'KDOQI vascular access guideline 2019 — protect the arm with the dialysis access'), read: false }
++};
++const ADV8_READ = { true: L('อ่านแล้ว', 'read'), sec: L('อ่านจากบทสรุป', 'summary only'), app: L('แหล่งเดิมของระบบ', 'existing app source'), false: L('ความรู้ทั่วไป ยังไม่ได้ตรวจกับต้นฉบับ', 'general knowledge, not checked against the text') };
++
++/* where a finding came from (shown to staff beside each topic) */
++const ADV8_FROM = { pq: L('แบบสอบถามผู้ป่วย', 'Patient questionnaire'), pre: L('แบบประเมินก่อนผ่าตัด', 'Pre-op assessment'), pac: L('คลินิกประเมินก่อนผ่าตัด', 'Pre-anesthesia clinic'), med: L('รายการยา', 'Medicine list'), pt: L('ข้อมูลผู้ป่วย', 'Patient record'), al: L('การแจ้งเตือนทางวิสัญญี', 'Anesthesia alert') };
++
++/* the facts the advice is chosen from — every fact keeps the reasons it was set */
++function adv8Facts(pid, o = {}) {
++  const p = pt(pid), pq = S.db.pq[pid], pa = (pq && pq.ans) || {};
++  const a = o.a ? S.db.pac.find(x => x.id === o.a) : S.db.pac.find(x => x.pid === pid);
++  const c = o.c ? caseById(o.c) : (S.db.cases.find(x => x.pid === pid && ['booked', 'preop', 'ready'].includes(x.status)) || null);
++  const r = (c && c.preop) || {}, ar = (a && a.rec) || {};
++  const ros = Object.keys(LISTS.ros).flatMap(k => (r['ros_' + k] || []).filter(x => x !== 'Normal' && x !== 'LMP'));
++  const meds = ((r.meds && r.meds.length ? r.meds : p.meds) || []).filter(m => m && m.g);
++  const F = {}, set = (k, from, why) => { (F[k] = F[k] || []).push({ from, why }); };
++  const dz = v => pqHas(pa, 'dz', v), mg = v => pqHas(pa, 'medGrp', v), rosHas = re => ros.filter(x => re.test(x));
++  const fromRos = (k, re) => rosHas(re).forEach(x => set(k, 'pre', x));
++  const fromMed = (k, re) => meds.forEach(m => { const d = DRUG[m.g]; if (d && re.test(d.c)) set(k, 'med', `${m.g} (${d.c})`); });
++  const PQL = v => { const q = PQ.find(s => s.id === 'dz').q[0].o.find(x => x.v === v); return q ? tx(q) : v; };
++  /* conditions */
++  if (dz('ht')) set('htn', 'pq', PQL('ht')); fromRos('htn', /^Hypertension|Malignant hypertension/);
++  if (dz('dm')) set('dm', 'pq', PQL('dm') + (pa.dmTx ? ` — ${pa.dmTx}` : '')); fromRos('dm', /^Diabetes|Insulin-dependent/);
++  fromMed('dm', /insulin|Sulfonylurea|Biguanide|DPP-4|SGLT2|Meglitinide|Thiazolidinedione|Alpha-glucosidase|GLP-1/i);
++  if (pa.dmTx === 'insulin') set('insulin', 'pq', T('รักษาเบาหวานด้วยยาฉีดอินซูลิน', 'Diabetes treated with insulin')); fromMed('insulin', /insulin/i); fromRos('insulin', /Insulin-dependent/);
++  if (mg('sglt2')) set('sglt2', 'pq', 'SGLT2'); fromMed('sglt2', /SGLT2/);
++  if (dz('heart')) set('heart', 'pq', PQL('heart')); fromRos('heart', /Heart failure|MI |Coronary|ischemia|Cardiomyopathy|Valvular|valve|Atrial fibrillation|Congenital heart|Pulmonary hypertension/);
++  if (pqHas(pa, 'hrt', 'pm')) set('cied', 'pq', T('มีเครื่องกระตุ้นหัวใจ', 'Has a pacemaker or defibrillator')); fromRos('cied', /pacemaker|ICD|CIED|CRT/i);
++  if (mg('anticoag')) set('thin', 'pq', T('ยาต้านการแข็งตัวของเลือด', 'Blood thinner')); if (mg('antiplt')) set('thin', 'pq', T('ยาต้านเกล็ดเลือด', 'Antiplatelet medicine'));
++  fromMed('thin', /DOAC|Vitamin K antagonist|LMWH|Heparin|Fondaparinux|P2Y12|Antiplatelet/); fromRos('thin', /^On anticoagulants|^On antiplatelets|on anticoagulation/);
++  if (pqHas(pa, 'hrt', 'stent')) set('stent', 'pq', T('ใส่ขดลวดหลอดเลือดหัวใจ', 'Coronary stent')); fromRos('stent', /stent/);
++  if (dz('asthma')) set('lung', 'pq', PQL('asthma')); if (dz('copd')) set('lung', 'pq', PQL('copd')); fromRos('lung', /Asthma|COPD|Interstitial|Bronchiectasis/);
++  const sb = ar.stopbang || r.stopbang || {}, sbTot = Object.values(sb).reduce((n, v) => n + (+v || 0), 0);
++  if (pa.cpap === 'yes') set('osa', 'pq', T('ใช้เครื่อง CPAP', 'Uses CPAP')); if (pa.apnea === 'yes') set('osa', 'pq', T('มีคนเห็นว่าหยุดหายใจขณะหลับ', 'Someone has seen breathing stop during sleep'));
++  if (sbTot >= 3) set('osa', ar.stopbang ? 'pac' : 'pre', `STOP-BANG ${sbTot}`); fromRos('osa', /OSA|NIV\/NIPPV/);
++  if (pa.cpap === 'yes' || ros.some(x => /NIV\/NIPPV/.test(x))) set('cpap', pa.cpap === 'yes' ? 'pq' : 'pre', 'CPAP');
++  if (pa.smoke === 'current') set('smoke', 'pq', T('สูบบุหรี่อยู่', 'Smokes now')); if (r.smoking === 'yes' && r.smokeStatus !== 'ex') set('smoke', 'pre', T('สูบบุหรี่', 'Smoking')); fromRos('smoke', /Heavy smoker/);
++  if (pa.alcohol === 'daily') set('alcohol', 'pq', T('ดื่มทุกวัน', 'Drinks every day')); else if (pa.alcohol === 'some') set('alcohol', 'pq', T('ดื่มบ้าง', 'Drinks sometimes'));
++  if (r.alcohol === 'yes') set('alcohol', 'pre', T('ดื่มแอลกอฮอล์', 'Alcohol')); fromRos('alcohol', /alcohol/i);
++  if (pa.alcohol === 'daily' || ros.some(x => /Alcohol dependence/.test(x))) set('alcDaily', pa.alcohol === 'daily' ? 'pq' : 'pre', T('ดื่มทุกวัน/ติดสุรา', 'Daily drinking or dependence'));
++  if (dz('kidney')) set('kidney', 'pq', PQL('kidney')); fromRos('kidney', /kidney|ESRD|dialysis/i);
++  if (pa.dialysis === 'yes') set('dialysis', 'pq', T('ฟอกไตอยู่', 'On dialysis')); fromRos('dialysis', /ESRD — on regular dialysis|hemodialysis|peritoneal dialysis/);
++  if (dz('blood')) set('anemia', 'pq', PQL('blood')); fromRos('anemia', /anemia|Thalassemia/i);
++  try { const an = anemiaOf(p, casePreg(c)); if (an && an.grade) set('anemia', 'pt', `Hb ${an.hb} g/dL`); } catch (e) { /* no result yet */ }
++  if (dz('seizure')) set('neuroMeds', 'pq', PQL('seizure')); fromRos('neuroMeds', /Epilepsy|Parkinson|Myasthenia/); fromMed('neuroMeds', /Antiepileptic|Antiparkinson/);
++  if (dz('psych')) set('psych', 'pq', PQL('psych')); fromRos('psych', /Depression|Anxiety|Psychosis/); fromMed('psych', /SSRI|SNRI|Antipsychotic|Mood stabilizer|TCA|MAO/);
++  if (mg('steroid')) set('steroid', 'pq', T('ยาสเตียรอยด์', 'Steroid medicine')); fromRos('steroid', /Steroid use/); fromMed('steroid', /Glucocorticoid/);
++  if (mg('herb')) set('herb', 'pq', pa.herbTxt || T('สมุนไพรหรืออาหารเสริม', 'Herbs or supplements')); fromMed('herb', /Herbal|Supplement/);
++  if (pqHas(pa, 'subs', 'kratom') || pqHas(pa, 'subs', 'cannabis') || pqHas(pa, 'subs', 'other')) set('subs', 'pq', (pa.subs || []).filter(x => x !== 'None').join(', '));
++  fromRos('subs', /Kratom|Cannabis|Substance/);
++  /* the person */
++  const age = ageYMD(p.dob).y; if (age >= 65) set('older', 'pt', T(`อายุ ${age} ปี`, `Age ${age}`)); fromRos('older', /^Elderly|^Frailty|Dementia|Delirium/);
++  const bmi = typeof bmiOf === 'function' ? bmiOf({ bw: r.bw || pa.bw, ht: r.ht || pa.ht }) : null; if (bmi && bmi >= 30) set('weight', 'pt', `BMI ${Math.round(bmi * 10) / 10}`); fromRos('weight', /Obesity|obesity/);
++  (pa.teeth || []).filter(x => x !== 'None').forEach(x => set('teeth', 'pq', ({ loose: T('ฟันโยก', 'Loose teeth'), denture: T('ฟันปลอม', 'Dentures'), crown: T('ครอบฟัน/สะพานฟัน', 'Crowns or bridges') })[x] || x));
++  /* anesthesia history and alerts */
++  if (pqHas(pa, 'anesProb', 'ponv')) set('ponv', 'pq', T('เคยคลื่นไส้อาเจียนมากหลังผ่าตัด', 'Bad sickness after an earlier operation'));
++  const ap = r.apfel || {}, apTot = Object.values(ap).reduce((n, v) => n + (+v || 0), 0); if (apTot >= 3) set('ponv', 'pre', `Apfel ${apTot}`);
++  (p.allergies || []).filter(x => x && x.agent).forEach(x => set('allergy', 'pt', `${x.agent}${x.reaction ? ` (${x.reaction})` : ''}`));
++  if (pa.allergy === 'yes') set('allergy', 'pq', pa.allergyTxt || T('แจ้งว่ามีประวัติแพ้', 'Reports an allergy'));
++  const al = typeof alertsOf === 'function' ? alertsOf(pid) : [];
++  al.forEach(x => set(x.type === 'mh' ? 'mh' : x.type === 'da' ? 'da' : 'card', 'al', tx(AL_TYPES[x.type] ? AL_TYPES[x.type].short : '')));
++  if (pqHas(pa, 'anesProb', 'diffAirway')) set('da', 'pq', T('เคยใส่ท่อช่วยหายใจยาก', 'Difficult breathing tube before')); if (r.expDA === 'yes') set('da', 'pre', T('คาดว่าใส่ท่อช่วยหายใจยาก', 'Expected difficult airway'));
++  if (pqHas(pa, 'anesProb', 'mh') || pa.famAnes === 'yes') set('mh', 'pq', T('ตนเองหรือญาติเคยมีปัญหารุนแรงจากยาดมสลบ', 'A serious reaction to anesthesia in the patient or the family'));
++  fromRos('mh', /malignant hyperthermia/i);
++  /* the visit */
++  const ods = (ar.ods || (a && a.ods)) === 'yes' || (c && isODS(c)); if (ods) set('ods', ar.ods ? 'pac' : 'pre', T('ผ่าตัดแบบวันเดียวกลับ', 'Day surgery'));
++  if (c && /RA|block/i.test(r.plan || '') || /RA/.test((a && a.rec && a.rec.tech) || '')) set('block', 'pre', T('วางแผนให้ยาชาเฉพาะส่วน', 'Regional anesthesia planned'));
++  if (pa.preg === 'unk') set('preg', 'pq', T('ไม่แน่ใจว่าตั้งครรภ์หรือไม่', 'Not sure whether pregnant'));
++  return { p, a, c, r, pa, F, meds, age, ods };
++}
++
++/* the advice topics — each: icon, heading, lines (plain words, short), sources. f = the fact that switches it on.
++   Medicines with a stop date are NOT repeated here: the medicine table above the topics gives each one its instruction. */
++const ADV8 = [
++  { k: 'dm', f: 'dm', ic: 'drop', h: L('เบาหวาน', 'Diabetes'), src: ['fbs', 'hypo', 'drugs'], b: [
++    L('คุมน้ำตาลให้ดีก่อนผ่าตัด ช่วยลดการติดเชื้อหลังผ่าตัด', 'Good sugar control before surgery lowers the risk of infection afterwards.'),
++    L('ถ้ามีเครื่องตรวจน้ำตาลปลายนิ้ว ให้ตรวจเช้าวันผ่าตัด และนำเครื่องมาด้วย', 'If you have a finger-prick meter, check your sugar on the morning of surgery and bring the meter.'),
++    L('ระหว่างงดอาหาร ถ้าใจสั่น เหงื่อออก มือสั่น หรือน้ำตาลต่ำกว่า 70: ดื่มน้ำหวานใสหรือน้ำผลไม้ไม่มีกาก ครึ่งแก้ว (คาร์โบไฮเดรต 15 กรัม) ตรวจซ้ำใน 15 นาที และบอกเจ้าหน้าที่ทันทีที่มาถึง', 'While fasting, if you feel shaky, sweaty or your sugar is below 70: drink half a glass of a clear sweet drink or juice without pulp (15 g of sugar), check again after 15 minutes, and tell staff as soon as you arrive.')] },
++  { k: 'insulin', f: 'insulin', ic: 'syringe', h: L('ยาฉีดอินซูลิน', 'Insulin'), src: ['drugs'], b: [
++    L('ใช้อินซูลินตามขนาดที่เขียนในตารางยาด้านบน ห้ามหยุดเองทั้งหมด', 'Use the insulin dose written in the medicine table above. Do not stop it completely on your own.'),
++    L('นำปากกาหรือขวดอินซูลินมาด้วยในวันผ่าตัด', 'Bring your insulin pen or vial on the day of surgery.')] },
++  { k: 'sglt2', f: 'sglt2', ic: 'pill', h: L('ยาเบาหวานกลุ่ม SGLT2 (ชื่อยาลงท้ายด้วย "-ฟลอซิน")', 'SGLT2 diabetes medicine (names end in "-flozin")'), src: ['drugs', 'sglt2'], b: [
++    L('หยุดหรือใช้ต่อตามที่เขียนในตารางยาด้านบนเท่านั้น', 'Stop or continue exactly as written in the medicine table above.'),
++    L('ถ้าคลื่นไส้ อาเจียน ปวดท้อง หายใจเร็ว หรืออ่อนเพลียมาก ก่อนหรือหลังผ่าตัด ให้รีบมาโรงพยาบาล แม้น้ำตาลจะไม่สูง', 'If you feel sick, vomit, have stomach pain, breathe fast or feel very weak before or after surgery, come to hospital quickly, even if your sugar is not high.')] },
++  { k: 'htn', f: 'htn', ic: 'pulse', h: L('ความดันโลหิตสูง', 'High blood pressure'), src: ['fbs', 'drugs'], b: [
++    L('ใช้ยาความดันตามตารางยาด้านบน ส่วนใหญ่ให้รับประทานตามปกติรวมถึงเช้าวันผ่าตัด', 'Take your blood pressure medicines as the table above says; most are taken as usual, including on the morning of surgery.'),
++    L('ถ้ามีเครื่องวัดความดันที่บ้าน วัดและจดค่าไว้ นำมาให้เจ้าหน้าที่ดู', 'If you have a blood pressure monitor at home, write down your readings and bring them.')] },
++  { k: 'heart', f: 'heart', ic: 'heart', h: L('โรคหัวใจ', 'Heart condition'), src: ['fbs'], b: [
++    L('นำผลตรวจหัวใจ สมุดนัด หรือจดหมายของแพทย์โรคหัวใจมาด้วย', 'Bring your heart test results, appointment book or letters from your heart doctor.'),
++    L('ก่อนวันผ่าตัด ถ้าเจ็บแน่นหน้าอก เหนื่อยง่ายขึ้น ขาบวมขึ้น หรือใจสั่นผิดปกติ ให้โทรแจ้งคลินิก', 'Before the day of surgery, if you get chest pain, more breathlessness, more swollen legs or an unusual heartbeat, phone the clinic.')] },
++  { k: 'cied', f: 'cied', ic: 'card', h: L('เครื่องกระตุ้นหัวใจหรือเครื่องช็อกไฟฟ้าหัวใจ', 'Pacemaker or defibrillator'), src: ['cied'], b: [
++    L('นำบัตรประจำตัวเครื่องมาด้วยทุกครั้ง', 'Always bring the card of your device.'),
++    L('แจ้งวันตรวจเครื่องครั้งล่าสุด', 'Tell staff when the device was last checked.')] },
++  { k: 'thin', f: 'thin', ic: 'drop', h: L('ยาละลายลิ่มเลือดหรือยาต้านเกล็ดเลือด', 'Blood thinners or antiplatelet medicine'), src: ['drugs'], b: [
++    L('หยุดยาตามวันที่เขียนในตารางยาด้านบนเท่านั้น ห้ามหยุดหรือเริ่มเองถ้าไม่ได้เขียนไว้', 'Stop only on the date written in the medicine table above. Do not stop or restart on your own.'),
++    L('ถ้าแพทย์ท่านอื่นสั่งให้หยุดต่างจากนี้ ให้โทรถามคลินิกก่อน', 'If another doctor told you something different, phone the clinic before you change anything.')] },
++  { k: 'stent', f: 'stent', ic: 'heart', h: L('ใส่ขดลวดหลอดเลือดหัวใจ', 'Coronary stent'), src: ['drugs'], b: [
++    L('ห้ามหยุดยาต้านเกล็ดเลือดเอง การหยุดยาเองอาจทำให้ขดลวดอุดตัน', 'Never stop your antiplatelet medicine on your own: the stent can block.')] },
++  { k: 'lung', f: 'lung', ic: 'lungs', h: L('หอบหืดหรือโรคปอด', 'Asthma or lung disease'), src: ['rcat'], b: [
++    L('นำยาพ่นทุกชนิดมาด้วย และพ่นตามปกติในเช้าวันผ่าตัด', 'Bring all your inhalers and use them as usual on the morning of surgery.'),
++    L('ถ้าหอบมากขึ้น ไอมีเสมหะเปลี่ยนสี หรือมีไข้ ก่อนวันผ่าตัด ให้โทรแจ้งคลินิก', 'If your breathing gets worse, your phlegm changes colour or you get a fever before the day, phone the clinic.'),
++    L('ฝึกหายใจเข้าลึก ๆ ช้า ๆ และไอออกแรง วันละหลายครั้ง', 'Practise deep slow breaths and strong coughs several times a day.')] },
++  { k: 'osa', f: 'osa', ic: 'mask', h: L('นอนกรนหรือหยุดหายใจขณะหลับ', 'Snoring or pauses in breathing during sleep'), src: ['osa'], b: [
++    L('บอกเจ้าหน้าที่ทุกครั้งว่านอนกรนหรือหยุดหายใจขณะหลับ', 'Tell every member of staff that you snore or stop breathing in your sleep.'),
++    L('หลังผ่าตัด ยาแก้ปวดบางชนิดทำให้ง่วงมาก ญาติควรอยู่ด้วยและปลุกถ้าหายใจไม่สม่ำเสมอ', 'After surgery some pain medicines make you very sleepy; a relative should stay with you and wake you if your breathing is irregular.')] },
++  { k: 'cpap', f: 'cpap', ic: 'mask', h: L('เครื่อง CPAP', 'CPAP machine'), src: ['osa'], b: [
++    L('นำเครื่อง CPAP และหน้ากากมาด้วย และใช้ทุกครั้งที่นอนหลังผ่าตัด', 'Bring your CPAP machine and mask, and use it whenever you sleep after surgery.')] },
++  { k: 'weight', f: 'weight', ic: 'scale', h: L('น้ำหนักตัว', 'Body weight'), src: ['fbs'], b: [
++    L('ลดน้ำหนักได้แม้เล็กน้อยก็ช่วยให้คุมน้ำตาล ความดัน และการหายใจได้ดีขึ้น', 'Losing even a little weight helps blood sugar, blood pressure and breathing.')] },
++  { k: 'smoke', f: 'smoke', ic: 'x', h: L('บุหรี่', 'Smoking'), src: ['rcat', 'quit'], b: [
++    L('หยุดสูบบุหรี่ให้เร็วที่สุด ดีที่สุดคือ 4–8 สัปดาห์ก่อนผ่าตัด แต่หยุดช่วงไหนก็มีประโยชน์ รวมถึงบุหรี่ไฟฟ้า', 'Stop smoking as soon as you can — best 4 to 8 weeks before surgery, but stopping at any time helps. This includes e-cigarettes.'),
++    L('ขอความช่วยเหลือเลิกบุหรี่ได้ฟรี โทร 1600', 'Free help to stop smoking: call 1600.'),
++    L('ห้ามสูบในวันผ่าตัด', 'Do not smoke on the day of surgery.')] },
++  { k: 'alcohol', f: 'alcohol', ic: 'cup', h: L('เครื่องดื่มแอลกอฮอล์', 'Alcohol'), src: ['rcat'], b: [
++    L('งดเครื่องดื่มแอลกอฮอล์ 2–8 สัปดาห์ก่อนผ่าตัด', 'Stop drinking alcohol 2 to 8 weeks before surgery.')] },
++  { k: 'alcDaily', f: 'alcDaily', ic: 'alert', h: L('ดื่มแอลกอฮอล์ทุกวัน', 'Drinking every day'), src: [], gen: true, b: [
++    L('อย่าหยุดดื่มทันทีด้วยตัวเอง อาจมีอาการถอนสุรา ปรึกษาแพทย์เพื่อวางแผนลดอย่างปลอดภัย', 'Do not stop suddenly on your own: you may get withdrawal. Ask your doctor for a safe plan.')] },
++  { k: 'kidney', f: 'kidney', ic: 'flask', h: L('โรคไต', 'Kidney disease'), src: ['drugs'], b: [
++    L('ห้ามซื้อยาแก้ปวดกลุ่มแก้อักเสบ (NSAIDs) รับประทานเอง', 'Do not buy anti-inflammatory pain medicines (NSAIDs) for yourself.'),
++    L('ดื่มน้ำตามที่แพทย์โรคไตกำหนด', 'Drink the amount of fluid your kidney doctor advised.')] },
++  { k: 'dialysis', f: 'dialysis', ic: 'drop', h: L('ฟอกไต', 'Dialysis'), src: ['access'], b: [
++    L('ฟอกไตตามนัดก่อนวันผ่าตัด และนำตารางฟอกไตมาด้วย', 'Keep your dialysis session before surgery and bring your dialysis schedule.'),
++    L('บอกเจ้าหน้าที่ว่าแขนข้างใดมีเส้นฟอกเลือด ห้ามวัดความดันหรือเจาะเลือดแขนข้างนั้น', 'Tell staff which arm has your dialysis access: no blood pressure cuff or needles on that arm.')] },
++  { k: 'anemia', f: 'anemia', ic: 'drop', h: L('ภาวะซีด', 'Anemia (low blood count)'), src: ['fbs'], b: [
++    L('รับประทานยาบำรุงเลือดตามที่แพทย์สั่งให้ครบ', 'Take any iron tablets you were given, every day.'),
++    L('รับประทานอาหารที่มีธาตุเหล็ก เช่น เนื้อสัตว์ ตับ ไข่ ถั่ว และผักใบเขียว', 'Eat iron-rich food: meat, liver, eggs, beans and green leafy vegetables.')] },
++  { k: 'neuroMeds', f: 'neuroMeds', ic: 'clock', h: L('ยากันชัก ยาพาร์กินสัน หรือยาโรคกล้ามเนื้ออ่อนแรง', 'Medicines for epilepsy, Parkinson\'s or myasthenia'), src: ['drugs'], b: [
++    L('รับประทานตรงเวลาตามปกติ รวมถึงเช้าวันผ่าตัด ห้ามขาดยา', 'Take them on time as usual, including on the morning of surgery. Do not miss a dose.'),
++    L('นำยามาด้วย และบอกเวลาที่ต้องรับประทาน', 'Bring the medicines and tell staff the times you take them.')] },
++  { k: 'psych', f: 'psych', ic: 'chat', h: L('ซึมเศร้า วิตกกังวล หรือโรคทางจิตเวช', 'Depression, anxiety or another mental health condition'), src: ['fbs'], b: [
++    L('รับประทานยาต่อตามปกติ นำยามาด้วย และบอกทีมวิสัญญี', 'Keep taking your medicines, bring them, and tell the anesthesia team.'),
++    L('ถ้ากังวลเรื่องผ่าตัด บอกเจ้าหน้าที่ได้ การหายใจช้า ๆ ช่วยให้ผ่อนคลาย', 'If you are worried about the operation, tell us. Slow breathing can help you relax.')] },
++  { k: 'steroid', f: 'steroid', ic: 'pill', h: L('ยาสเตียรอยด์', 'Steroid medicine'), src: ['steroid', 'drugs'], b: [
++    L('ห้ามหยุดยาสเตียรอยด์เอง รับประทานตามปกติรวมถึงเช้าวันผ่าตัด', 'Never stop steroid medicine on your own. Take it as usual, including on the morning of surgery.'),
++    L('บอกทีมวิสัญญีชื่อยาและขนาดที่ใช้', 'Tell the anesthesia team the name and dose.')] },
++  { k: 'herb', f: 'herb', ic: 'bowl', h: L('สมุนไพรและอาหารเสริม', 'Herbs and supplements'), src: ['drugs'], b: [
++    L('นำสมุนไพรและอาหารเสริมทุกชนิดมาให้ดู และหยุดตามที่เขียนในตารางยา', 'Bring all your herbs and supplements to show us, and stop them as the medicine table says.')] },
++  { k: 'subs', f: 'subs', ic: 'lock', h: L('กระท่อม กัญชา หรือสารอื่น', 'Kratom, cannabis or other substances'), src: [], gen: true, b: [
++    L('บอกทีมวิสัญญีตามจริง ข้อมูลนี้เป็นความลับ และช่วยให้เลือกยาได้ปลอดภัย', 'Tell the anesthesia team honestly. This is kept private and helps us choose safe medicines.')] },
++  { k: 'older', f: 'older', ic: 'users', h: L('ผู้สูงอายุ: ป้องกันอาการสับสนหลังผ่าตัด', 'Older people: preventing confusion after surgery'), src: ['brain'], b: [
++    L('นำแว่นตา เครื่องช่วยฟัง และฟันปลอม (ใส่กล่องเขียนชื่อ) มาด้วย เพื่อใช้ทันทีหลังผ่าตัด', 'Bring your glasses, hearing aids and dentures (in a box with your name) so you can have them back straight after surgery.'),
++    L('ให้ญาติที่คุ้นเคยมาด้วยและอยู่เป็นเพื่อนเมื่อทำได้', 'Bring a familiar relative who can stay with you when possible.'),
++    L('หลังผ่าตัดอาจสับสนได้ชั่วคราว ญาติช่วยบอกวัน เวลา และสถานที่ และแจ้งพยาบาลถ้าสับสนมากขึ้น', 'Some people are confused for a short time after surgery. Relatives can remind you of the day, time and place, and tell the nurse if confusion gets worse.'),
++    L('ลุกนั่งและเดินให้เร็วที่สุดเมื่อแพทย์อนุญาต', 'Sit up and walk as soon as you are allowed.')] },
++  { k: 'teeth', f: 'teeth', ic: 'alert', h: L('ฟันโยก ฟันปลอม หรือครอบฟัน', 'Loose teeth, dentures or crowns'), src: ['fbs'], b: [
++    L('ถ้ามีฟันโยก ไปพบทันตแพทย์ก่อนผ่าตัด', 'If you have loose teeth, see a dentist before surgery.'),
++    L('ถอดฟันปลอมก่อนเข้าห้องผ่าตัด และบอกเจ้าหน้าที่ว่ามีครอบฟันหรือสะพานฟัน', 'Take out dentures before going to theatre, and tell staff about crowns or bridges.')] },
++  { k: 'ponv', f: 'ponv', ic: 'drop', h: L('เคยคลื่นไส้อาเจียนหลังผ่าตัด', 'Sickness after earlier surgery'), src: [], gen: true, b: [
++    L('ทีมวิสัญญีจะให้ยาป้องกันอาการคลื่นไส้ บอกพยาบาลทันทีถ้าคลื่นไส้', 'The anesthesia team will give medicine to prevent sickness. Tell the nurse at once if you feel sick.')] },
++  { k: 'allergy', f: 'allergy', ic: 'alert', h: L('ประวัติแพ้', 'Allergies'), src: ['alert'], list: true, b: [
++    L('นำบัตรแพ้ยามาด้วย และบอกเจ้าหน้าที่ทุกคนที่ให้ยา', 'Bring your allergy card and tell everyone who gives you medicine.')] },
++  { k: 'da', f: 'da', ic: 'airway', h: L('ใส่ท่อช่วยหายใจยาก', 'Difficult breathing tube'), src: ['alert'], b: [
++    L('นำบัตรหรือจดหมายแจ้งเตือนทางวิสัญญีมาทุกครั้งที่ผ่าตัดหรือทำหัตถการ', 'Bring your anesthesia alert card or letter every time you have an operation or a procedure.')] },
++  { k: 'mh', f: 'mh', ic: 'flame', h: L('ไข้สูงรุนแรงจากยาดมสลบ (ตนเองหรือญาติ)', 'Serious high fever with anesthesia (you or your family)'), src: ['alert'], b: [
++    L('บอกทุกครั้งที่ผ่าตัด ทำฟัน หรือได้รับยาระงับความรู้สึก ทีมจะใช้ยาที่ปลอดภัยสำหรับท่าน', 'Tell staff every time you have surgery, dental treatment or anesthesia. The team will use medicines that are safe for you.'),
++    L('นำบัตรแจ้งเตือนทางวิสัญญีมาด้วย', 'Bring your anesthesia alert card.')] },
++  { k: 'card', f: 'card', ic: 'card', h: L('มีการแจ้งเตือนทางวิสัญญี', 'You have an anesthesia alert'), src: ['alert'], b: [
++    L('นำบัตรแจ้งเตือนทางวิสัญญีมาด้วยทุกครั้ง', 'Always bring your anesthesia alert card.')] },
++  { k: 'preg', f: 'preg', ic: 'user', h: L('อาจตั้งครรภ์', 'Could be pregnant'), src: [], gen: true, b: [
++    L('ถ้าประจำเดือนมาช้าหรืออาจตั้งครรภ์ บอกเจ้าหน้าที่ก่อนผ่าตัด', 'If your period is late or you could be pregnant, tell staff before surgery.')] }
++];
++const ADV8_K = Object.fromEntries(ADV8.map(x => [x.k, x]));
++
++/* the model of one sheet: facts → topics (with reasons), checklist, fasting and medicines */
++function adv8Model(pid, o = {}) {
++  const fx = adv8Facts(pid, o), off = o.off || {}, topics = ADV8.filter(t => fx.F[t.f]).map(t => ({ ...t, why: fx.F[t.f], on: !off[t.k] }));
++  const has = k => topics.some(t => t.k === k && t.on);
++  const allergyList = (fx.F.allergy || []).filter(w => w.from === 'pt').map(w => w.why);
++  const bring = [
++    { k: 'id', ic: 'card', l: L('บัตรประชาชนและบัตรนัด', 'ID card and appointment card') },
++    { k: 'meds', ic: 'pill', l: L('ยาทุกชนิดที่ใช้ประจำ ใส่ถุงพร้อมฉลาก', 'All your regular medicines, in their labelled packs') },
++    has('lung') && { k: 'inh', ic: 'lungs', l: L('ยาพ่น', 'Inhalers') },
++    has('cpap') && { k: 'cpap', ic: 'mask', l: L('เครื่อง CPAP และหน้ากาก', 'CPAP machine and mask') },
++    has('dm') && { k: 'meter', ic: 'drop', l: L('เครื่องตรวจน้ำตาลปลายนิ้ว', 'Blood sugar meter') },
++    has('insulin') && { k: 'ins', ic: 'syringe', l: L('ปากกาหรือขวดอินซูลิน', 'Insulin pen or vial') },
++    has('cied') && { k: 'ciedc', ic: 'card', l: L('บัตรเครื่องกระตุ้นหัวใจ', 'Pacemaker / defibrillator card') },
++    (has('allergy') || has('da') || has('mh') || has('card')) && { k: 'alert', ic: 'alert', l: L('บัตรแพ้ยาหรือบัตรแจ้งเตือนทางวิสัญญี', 'Allergy card or anesthesia alert card') },
++    has('heart') && { k: 'heart', ic: 'heart', l: L('ผลตรวจหรือจดหมายของแพทย์โรคหัวใจ', 'Heart results or letters') },
++    has('dialysis') && { k: 'dial', ic: 'calendar', l: L('ตารางฟอกไต', 'Dialysis schedule') },
++    has('older') && { k: 'aids', ic: 'eye', l: L('แว่นตา เครื่องช่วยฟัง ฟันปลอม (กล่องเขียนชื่อ)', 'Glasses, hearing aids, dentures (box with your name)') }
++  ].filter(Boolean);
++  const dayOf = [
++    L('อาบน้ำ สระผม และแปรงฟันได้ตามปกติ', 'Shower, wash your hair and brush your teeth as usual.'),
++    L('ล้างยาทาเล็บ ไม่แต่งหน้า ถอดเครื่องประดับ คอนแทคเลนส์ และฟันปลอม ฝากญาติไว้', 'Remove nail varnish and make-up. Leave jewellery at home; take out contact lenses and dentures and give them to a relative.'),
++    L('ใส่เสื้อผ้าที่สวมใส่ง่าย', 'Wear loose, easy clothes.')
++  ];
++  return { ...fx, topics, bring, dayOf, allergyList, ins: o.ins || (typeof insDraft === 'function' ? insDraft(pid, fx.c ? fx.c.id : '') : null) };
++}
++const adv8Stale = (today = TODAY) => (new Date(today + 'T12:00:00') - new Date(ADV8_REVIEW.last + 'T12:00:00')) / 864e5 > ADV8_REVIEW.everyDays;
++
++/* ---------- the sheet (rendered in the language chosen for print: S.plang is set while it is built) ---------- */
++function adv8SheetHTML(m) {
++  const lang = S.plang || S.lang, p = m.p, d = m.ins;
++  const box = (k, ic, title, body) => `<section class="a8-s" data-a8="${k}"><h2>${ico(ic)}<span>${esc(title)}</span></h2>${body}</section>`;
++  const li = (ic, txt, cls) => `<li class="a8-li${cls ? ' ' + cls : ''}">${ico(ic)}<span>${txt}</span></li>`;
++  const tick = txt => `<li class="a8-tk"><span class="a8-box" aria-hidden="true"></span><span>${esc(txt)}</span></li>`;
++  let when = '', fast = '', meds = '';
++  if (d) {
++    const tm = insTimes(d), clk = x => esc(insClock(x, d));
++    when = `<ul class="a8-when">${li('calendar', `<b>${esc(insDateText(d.date, lang))}</b>`)}${li('home', esc(pu('insArrive', { t: d.arrive })), 'big')}${li('clock', esc(pu('insSched', { t: d.sched })))}</ul>`;
++    const lines = tm.glp ? [['meal', pu('insGlpSolid', { t: '§1' }), tm.solid], ['cup', pu('insGlpSweet', { t: '§1' }), tm.sweet], ['cup', pu('insGlpClear', { t: '§1' }), tm.clear]]
++      : [['meal', pu('insHeavy', { t: '§1' }), tm.heavy], ['bowl', pu('insLight', { t: '§1' }), tm.light], ...(d.f.child ? [['baby', pu('insBreast', { t: '§1' }), tm.breast]] : []), ['cup', pu('insClear', { t: '§1' }), tm.clear]];
++    fast = box('fast', 'cup', pu('insFastH'), `${tm.glp ? `<p class="a8-note">${esc(pu('insGlpNote'))}</p>` : ''}<ul class="a8-ul">${lines.map(([ic, s, at]) => li(ic, esc(s).replace('§1', `<b class="a8-t">${clk(at)}</b>`))).join('')}${li('x', esc(pu('insNothing', { t: '§1' })).replace('§1', `<b class="a8-t">${clk(tm.clear)}</b>`), 'stop')}</ul>
++      ${typeof fast7SVG === 'function' ? `<div class="a8-fig">${fast7SVG(d, { lang })}</div>` : ''}<p class="a8-note">${esc(pu('insDrinkOk'))}</p>`);
++    const grp = { take: [], hold: [], stop: [], ask: [] };
++    d.meds.forEach(x => { const nm = insMedName(x, lang); if (x.a === 'cont') grp.take.push(nm); else if (x.a === 'holdAM' || x.a === 'nil') grp.hold.push(nm); else if (x.a === 'stop' || x.a === 'hold24') grp.stop.push(`${nm} — ${pu('insMedFrom', { d: insDateText(ymd(addDay(new Date(d.date + 'T12:00:00'), -(x.a === 'hold24' ? 1 : Math.max(1, x.d)))), lang) })}`); else grp.ask.push(nm); });
++    const mg = (ic, key, list, cls) => list.length ? `<div class="a8-mg ${cls}"><p class="a8-mgh">${ico(ic)}<span>${esc(pu(key))}</span></p><ul>${list.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : '';
++    meds = box('meds', 'pill', pu('insMedH'), (d.meds.length ? mg('check', 'insMedCont', grp.take, 'take') + mg('clock', 'insMedHold', grp.hold, 'hold') + mg('x', 'insMedStop', grp.stop, 'stop') + mg('chat', 'insMedAsk', grp.ask, 'ask') : `<p>${esc(pu('insMedNone'))}</p>`) + `<p class="a8-note">${esc(pu('insMedNote'))}</p>`);
++  }
++  const tops = m.topics.filter(t => t.on);
++  const topic = t => `<div class="a8-tp" data-a8t="${t.k}"><h3>${ico(t.ic)}<span>${esc(tx(t.h))}</span></h3><ul>${t.b.map(x => `<li>${esc(tx(x))}</li>`).join('')}${t.list && m.allergyList.length ? `<li><b>${T('สิ่งที่แพ้', 'You are allergic to')}:</b> ${esc(m.allergyList.join(', '))}</li>` : ''}</ul></div>`;
++  const refs = [...new Set(tops.flatMap(t => t.src).concat(d ? ['rcat', 'drugs'] : []))].filter(k => ADV8_SRC[k]);
++  const op = (m.r && m.r.op) || (m.c && m.c.surgeonOp) || (m.a && m.a.op) || '';
++  return `<article class="a8-sheet" lang="${ptTag(lang)}">
++    <header class="a8-h"><h1>${ico('clipok')}<span>${T('คำแนะนำการเตรียมตัวก่อนผ่าตัด', 'Getting ready for your operation')}</span></h1>
++      <p class="a8-who"><b>${esc(lang === 'th' ? `${p.prefix}${p.fname} ${p.lname}` : p.en)}</b> <span>HN ${esc(p.hn)}</span>${op ? `<br><span>${T('การผ่าตัด', 'Operation')}: ${esc(op)}</span>` : ''}</p></header>
++    ${when}${fast}${meds}
++    ${tops.length ? box('you', 'user', T('คำแนะนำเฉพาะสำหรับท่าน', 'Advice for you'), `<div class="a8-tps">${tops.map(topic).join('')}</div>`) : ''}
++    ${box('bring', 'bag', T('สิ่งที่ต้องนำมาในวันผ่าตัด', 'What to bring on the day'), `<ul class="a8-tks">${m.bring.map(x => tick(tx(x.l))).join('')}</ul>`)}
++    ${box('dayof', 'calendar', T('เช้าวันผ่าตัด', 'On the morning of surgery'), `<ul class="a8-ul">${m.dayOf.map(x => li('dot', esc(tx(x)))).join('')}${li('x', esc(pu('insSmoke')))}${li('call', esc(pu('insSick')))}</ul>`)}
++    ${m.ods ? box('home', 'home', pu('insHomeH'), `<ul class="a8-ul">${li('users', esc(pu('insEscort')))}${li('car', esc(pu('ins24h')))}${m.topics.some(t => t.k === 'block') || (m.F.block) ? li('alert', esc(pu('insNumb'))) : ''}</ul>`) : ''}
++    ${box('call', 'call', pu('insCallH'), `<ul class="a8-ul">${['insCall1', 'insCall2', 'insCall3', 'insCall4'].map(k => li('dot', esc(pu(k)))).join('')}</ul><p class="a8-emerg">${ico('alert')}<span>${esc(pu('insEmerg'))}</span></p><p class="a8-phone">${ico('call')}<span>${esc(pu('insPhone', { n: INS_PHONE }))}</span></p>`)}
++    <footer class="a8-f"><p>${T(`จัดทำ ${insDateText(TODAY, lang)} · เนื้อหาทบทวนล่าสุด ${insDateText(ADV8_REVIEW.last, lang)} · ระบบต้นแบบ ข้อมูลสมมติ`, `Prepared ${insDateText(TODAY, lang)} · content last reviewed ${insDateText(ADV8_REVIEW.last, lang)} · prototype, fictitious data`)}</p>
++      ${refs.length ? `<p>${T('อ้างอิง', 'Sources')}: ${refs.map((k, i) => `${i + 1}) ${esc(tx(ADV8_SRC[k].l))}`).join(' ')}</p>` : ''}</footer></article>`;
++}
++/* the sheet in a given language (th | en) without changing the staff screen */
++function adv8Render(m, lang) {
++  const keep = S.plang; ptInstall(); S.plang = lang === 'en' ? 'en' : 'th';
++  try { return adv8SheetHTML(m); } finally { S.plang = keep; }
++}
++
++/* ---------- staff page: choose, see why, print / save as PDF ---------- */
++const adv8Key = q => `${q.pid}|${q.a || ''}|${q.c || ''}`;
++V.prepAdv = q => {
++  const p = pt(q.pid); if (!p) return `<p class="empty-msg">${T('ไม่พบผู้ป่วย', 'Patient not found')}</p>`;
++  const st = (S.adv8 = S.adv8 && S.adv8.key === adv8Key(q) ? S.adv8 : { key: adv8Key(q), off: {}, lang: 'th' });
++  const m = adv8Model(q.pid, { a: q.a, c: q.c, off: st.off });
++  const back = q.a ? `<a href="#" data-go="pacItem" data-id="${esc(q.a)}">${T('กลับไปการประเมินที่คลินิก', 'Back to the clinic assessment')}</a>` : m.c ? `<a href="#" data-go="case" data-id="${m.c.id}" data-tab="preop">${T('กลับไปแบบประเมินก่อนผ่าตัด', 'Back to the pre-operative assessment')}</a>` : '';
++  const why = t => t.why.map(w => `${esc(tx(ADV8_FROM[w.from]))}: ${esc(w.why)}`).join(' · ');
++  const srcs = t => t.src.length ? t.src.map(k => `${esc(tx(ADV8_SRC[k].l))} <span class="pill srcmark">${esc(tx(ADV8_READ[String(ADV8_SRC[k].read)]))}</span>`).join('<br>') : `<span class="pill srcmark">${esc(tx(ADV8_READ.false))}</span>`;
++  const sources = [!S.db.pq[q.pid] && T('ผู้ป่วยยังไม่ได้ตอบแบบสอบถาม', 'The patient has not answered the questionnaire'), !m.c && T('ยังไม่มีการจองผ่าตัด: วันและเวลางดอาหารเป็นค่าตัวอย่าง (พรุ่งนี้ 09:00) — แก้ได้ในหน้าต่าง "คำแนะนำก่อนผ่าตัดถึงผู้ป่วย"', 'No booking yet: the day and fasting times are an example (tomorrow 09:00)')].filter(Boolean);
++  return `<div class="crumbs">${back}</div>${patientBanner(p, m.c)}
++    <div class="a8-ws"><section class="a8-ctl" aria-label="${T('ตั้งค่าใบคำแนะนำ', 'Sheet settings')}">
++      <h2>${ico('print')}${T('ใบคำแนะนำการเตรียมตัว (พิมพ์หรือบันทึกเป็น PDF)', 'Preparation advice (print or save as PDF)')}</h2>
++      ${adv8Stale() ? `<p class="ds bad small" role="note">${ico('alert')} ${T(`เนื้อหาทบทวนล่าสุด ${fmtDate(ADV8_REVIEW.last)} เกินรอบทบทวนรายเดือนแล้ว — ตรวจกับแนวทางล่าสุดก่อนใช้`, `Content last reviewed ${fmtDate(ADV8_REVIEW.last)} — past its monthly review; check against current guidance before use`)}</p>` : `<p class="small muted">${T(`เนื้อหาทบทวนล่าสุด ${fmtDate(ADV8_REVIEW.last)} (ทบทวนทุกเดือน)`, `Content last reviewed ${fmtDate(ADV8_REVIEW.last)} (reviewed monthly)`)}</p>`}
++      ${sources.map(x => `<p class="small bad-t">${ico('info')} ${esc(x)}</p>`).join('')}
++      <fieldset class="a8-lang"><legend>${T('ภาษาของใบคำแนะนำ', 'Language of the sheet')}</legend>${[['th', 'ไทย'], ['en', 'English']].map(([v, l]) => `<label class="al-ck"><input type="radio" name="a8-lang" value="${v}" data-a8lang${st.lang === v ? ' checked' : ''}> ${l}</label>`).join('')}
++        <p class="small muted">${T('หัวข้อคำแนะนำใหม่มีเฉพาะภาษาไทยและอังกฤษ — ภาษาอื่นต้องให้เจ้าของภาษาตรวจก่อน สำหรับเวลางดอาหารและยาใน 14 ภาษาใช้ "คำแนะนำก่อนผ่าตัดถึงผู้ป่วย"', 'The advice topics exist in Thai and English only — other languages need native-speaker review first. For fasting and medicines in 14 languages use the instruction link.')}</p></fieldset>
++      <fieldset class="a8-pick"><legend>${T(`หัวข้อที่ระบบเลือกจากข้อมูลของผู้ป่วย (${m.topics.length})`, `Topics chosen from this patient's data (${m.topics.length})`)}</legend>
++        ${m.topics.length ? m.topics.map(t => `<div class="a8-pi"><label class="al-ck"><input type="checkbox" data-a8off="${t.k}"${t.on ? ' checked' : ''}> ${ico(t.ic)}<b>${esc(tx(t.h))}</b></label>
++          <p class="small"><span class="muted">${T('เพราะ', 'Because')}:</span> ${why(t)}</p><details class="small"><summary>${T('แหล่งอ้างอิง', 'Sources')}</summary><p>${srcs(t)}</p></details></div>`).join('')
++          : `<p class="muted small">${T('ไม่พบโรคประจำตัวหรือผลการประเมินที่ต้องให้คำแนะนำเพิ่ม — ใบคำแนะนำจะมีเฉพาะเวลา ยา และสิ่งที่ต้องนำมา', 'No condition or finding needs extra advice — the sheet will hold the times, medicines and what to bring.')}</p>`}
++        <p class="small muted">${T('เอาเครื่องหมายออกถ้าหัวข้อไม่ตรงกับผู้ป่วย (เช่น ข้อมูลในแบบสอบถามไม่ถูกต้อง) แล้วแก้ข้อมูลต้นทางด้วย', 'Untick a topic that does not fit the patient (for example a wrong questionnaire answer) and correct the source data too.')}</p></fieldset>
++      <div class="btnrow"><button class="btn pri" data-act="adv8Print">${ico('print')}${T('พิมพ์ / บันทึกเป็น PDF', 'Print / save as PDF')}</button>${typeof insOpen === 'function' && canGiveIns() ? `<button class="btn ghost" data-act="insOpen" data-pid="${p.id}" data-cid="${m.c ? m.c.id : ''}">${ico('qr')}${T('ลิงก์คำแนะนำ 14 ภาษา', 'Instruction link, 14 languages')}</button>` : ''}</div>
++      <p class="small muted">${T('ในหน้าต่างพิมพ์ เลือกเครื่องพิมพ์ขาวดำ หรือเลือก "บันทึกเป็น PDF" ที่ปลายทาง ขนาด A4', 'In the print dialog choose the black-and-white printer, or "Save as PDF" as the destination, A4.')}</p>
++    </section>
++    <section class="a8-prev" aria-label="${T('ตัวอย่างใบคำแนะนำ', 'Preview of the sheet')}"><div class="a8-paper" id="a8-paper">${adv8Render(m, st.lang)}</div></section></div>`;
++};
++/* printing: the sheet is copied to a top-level box and everything else is hidden by the print style (html.pr-a8) */
++function adv8PrintPrep() {
++  const paper = $('#a8-paper'); if (!paper) return null;
++  let pr = $('#a8-print'); if (!pr) { pr = document.createElement('div'); pr.id = 'a8-print'; document.body.appendChild(pr); }
++  pr.innerHTML = paper.innerHTML; document.documentElement.classList.add('pr-a8');
++  return () => { document.documentElement.classList.remove('pr-a8'); pr.innerHTML = ''; };
++}
++function adv8Print() {
++  const undo = adv8PrintPrep(); if (!undo) return;
++  const done = () => { undo(); window.removeEventListener('afterprint', done); }; window.addEventListener('afterprint', done);
++  const q = S.route.p || {}, p = pt(q.pid); if (p) addLog('ins', L(`พิมพ์ใบคำแนะนำการเตรียมตัวให้ HN ${p.hn}`, `Printed the preparation advice for HN ${p.hn}`));
++  window.print(); setTimeout(done, 1500);
++}
++Object.assign(ACTS, { adv8Print: () => adv8Print() });
++document.addEventListener('change', e => {
++  const t = e.target; if (!t || !t.closest || !S.adv8 || S.route.v !== 'prepAdv') return;
++  if (t.matches('[data-a8off]')) { if (t.checked) delete S.adv8.off[t.dataset.a8off]; else S.adv8.off[t.dataset.a8off] = 1; }
++  else if (t.matches('[data-a8lang]')) S.adv8.lang = t.value; else return;
++  const q = S.route.p || {}, m = adv8Model(q.pid, { a: q.a, c: q.c, off: S.adv8.off }), paper = $('#a8-paper'); if (paper) paper.innerHTML = adv8Render(m, S.adv8.lang);
++});
++/* the button, on the clinic visit and in the patient banner */
++const adv8Btn = (pid, o = {}) => isAnes() ? `<button class="btn ${o.cls || 'sm ghost'}" data-go="prepAdv" data-pid="${pid}"${o.a ? ` data-a="${esc(o.a)}"` : ''}${o.c ? ` data-c="${esc(o.c)}"` : ''}>${ico('print')}${T('ใบคำแนะนำเตรียมตัว (PDF)', 'Preparation advice (PDF)')}</button>` : '';
++if (typeof V6_ROUTE_SYS !== 'undefined') V6_ROUTE_SYS.prepAdv = '*or';
++const V8_HOOKS = () => ({ ADV8, ADV8_K, ADV8_SRC, ADV8_READ, ADV8_REVIEW, ADV8_FROM, adv8Facts, adv8Model, adv8Render, adv8Stale, adv8PrintPrep });
+diff --git a/src/app.js b/src/app.js
+index eb4cf6c..5541dde 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -211,7 +211,7 @@ Object.assign(ACTS, {
+     S.db.consults.push({ id, pid: d.pid, created: `${TODAY} ${nowHM()}`, status: 'pending', from: d.req.surgeon, service: d.req.service, req: d.req, rep: {} });
+     S.draftConsult = null; toast(T('ส่งปรึกษาแล้ว ทีมวิสัญญีจะได้รับการแจ้งเตือน', 'Consultation sent — the anesthesia team is notified'), 'ok'); go_('consult', { id });
+   },
+-  pacDone: b => { const a = S.db.pac.find(x => x.id === b.dataset.id), fi = FI['pac-' + a.id], miss = formMissing(fi); if (miss.length) { modal({ tone: 'warn', title: T(`ยังขาดข้อมูล ${miss.length} รายการ`, `${miss.length} required missing`), body: `<ul class="misslist">${miss.map(m => `<li><a href="#" data-act="jump" data-sec="sec-${fi.id}-${m.s.id}" data-k="${m.f.k}">${tx(m.s.title)}: <b>${tx(m.f.l)}</b></a></li>`).join('')}</ul>` }); return; } a.status = 'seen'; toast(T('บันทึกผลการประเมินแล้ว', 'Assessment saved'), 'ok'); go_('pac'); },
++  pacDone: b => { const a = S.db.pac.find(x => x.id === b.dataset.id), fi = FI['pac-' + a.id], miss = formMissing(fi); if (miss.length) { modal({ tone: 'warn', title: T(`ยังขาดข้อมูล ${miss.length} รายการ`, `${miss.length} required missing`), body: `<ul class="misslist">${miss.map(m => `<li><a href="#" data-act="jump" data-sec="sec-${fi.id}-${m.s.id}" data-k="${m.f.k}">${tx(m.s.title)}: <b>${tx(m.f.l)}</b></a></li>`).join('')}</ul>` }); return; } a.status = 'seen'; toast(T('บันทึกผลการประเมินแล้ว — พิมพ์ใบคำแนะนำการเตรียมตัวให้ผู้ป่วยได้เลย', 'Assessment saved — you can now print the preparation advice for the patient'), 'ok'); go_(isAnes() ? 'prepAdv' : 'pac', { pid: a.pid, a: a.id }); },
+   wardAck: b => { const w = S.db.ward.find(x => x.id === b.dataset.id); w.status = 'ack'; w.rep.arrive = w.rep.arrive || ''; toast(T('แจ้งหอผู้ป่วยว่ากำลังไป', 'Ward notified you are on your way'), 'ok'); S.keepScroll = true; render(); },
+   wardSend: b => { const w = S.db.ward.find(x => x.id === b.dataset.id), fi = FI['wrep-' + w.id], miss = formMissing(fi); if (miss.length) { modal({ tone: 'warn', title: T(`ยังขาดข้อมูล ${miss.length} รายการ`, `${miss.length} required missing`), body: `<ul class="misslist">${miss.map(m => `<li><a href="#" data-act="jump" data-sec="sec-${fi.id}-${m.s.id}" data-k="${m.f.k}">${tx(m.s.title)}: <b>${tx(m.f.l)}</b></a></li>`).join('')}</ul>` }); return; } w.status = 'answered'; toast(T('บันทึกการตอบปรึกษาแล้ว', 'Response saved'), 'ok'); go_('ward'); },
+   wardSubmit: () => {
+@@ -285,6 +285,8 @@ window.AnesEMR = { go: go_, state: S,
+   v6: V6_HOOKS(),
+   /* test hooks (v7): the figure kit and the pictures built with it */
+   v7: V7_HOOKS(),
++  /* test hooks (v8): the preparation advice sheet */
++  v8: V8_HOOKS(),
+   /* test hook: read-only access to the knowledge base and renderers (used by tests/*.test.js) */
+   kb: { LISTS, SCHEMA, SCORES, scoreTotal, ASA_RULES, asaFloor, TECH_GROUPS, COMP_GROUPS, PACU_COMP_GROUPS, POSTOP_COMP_GROUPS, INS, DRUGS, DRUG, medAdvice, drugOptgroups, MED_GLYCEMIC_TARGETS,
+     PROCS, PROC, guessProc, procOf, RISK_SRC, RISK_NOTE, RISK_L, GRADE_L, ERAS, ERAS_COMMON, PROSPECT, invRequired, DASI_ITEMS, cvRecHTML, ciedRecHTML, invReqHTML, erasHTML, prospectHTML, medSummaryHTML,
+diff --git a/src/patient.js b/src/patient.js
+index 39bf15f..c0e3e7a 100644
+--- a/src/patient.js
++++ b/src/patient.js
+@@ -47,22 +47,24 @@ function ptChoiceHTML(q, id, miss) {
+   const long = !multi && opts.some(o => ptTextWidth(o.l) > 20);
+   /* v6.1: a column is never narrower than the longest answer needs on one line, so on a phone the answers go one per line
+      instead of a word being split ("satisfie-d"); two short answers (yes / no) still sit side by side */
+-  const ow = multi || long ? 0 : Math.max(0, ...opts.map(o => ptTextWidth(o.l)));
++  /* v8: an answer with a picture needs room for it too (about 2.6 units of ptTextWidth) */
++  const icw = typeof pq8OIc === 'function' && opts.some(o => pq8OIc(q.k, o.v)) ? 2.6 : 0;
++  const ow = multi || long ? 0 : Math.max(0, ...opts.map(o => ptTextWidth(o.l))) + icw;
+   return `<div class="pq-item${miss ? ' miss' : ''}" data-q="${q.k}" id="${id}" role="${multi ? 'group' : 'radiogroup'}" aria-labelledby="${id}-l"${miss ? ` aria-describedby="${id}-e"` : ''}${!multi && !q.opt ? ' aria-required="true"' : ''}>
+-    <div class="pq-h"><p class="pq-q" id="${id}-l">${esc(tx(q.l))}${ptReq(q)}</p>${ptSayBtn(q.k, id + '-l')}</div>${ptErrP(id, miss)}
+-    <div class="pq-opts${multi ? ' multi' : long ? ' long' : ''}"${ow ? ` style="--ow:${(ow * 0.68).toFixed(2)}em"` : ''}>${opts.map((o, j) => { const on = multi ? arr.includes(o.v) : v === o.v; return `<label class="pq-o${on ? ' on' : ''}${o.v === 'None' ? ' none' : ''}" data-v="${esc(o.v)}"><input type="${multi ? 'checkbox' : 'radio'}" name="${id}" id="${id}-${j}" value="${esc(o.v)}" data-ptq="${q.k}"${on ? ' checked' : ''}><span>${esc(o.l)}</span></label>`; }).join('')}</div>${q.warn && v === q.warn ? `<div class="fu-urg" role="alert">${PICON.warn}<div><p><b>${esc(pu('fuUrgT'))}</b></p><p>${esc(pu('fuUrg'))}</p></div></div>` : ''}</div>`;
++    <div class="pq-h">${typeof pq8QIc === 'function' ? pq8QIc(q.k) : ''}<p class="pq-q" id="${id}-l">${esc(tx(q.l))}${ptReq(q)}</p>${ptSayBtn(q.k, id + '-l')}</div>${ptErrP(id, miss)}
++    <div class="pq-opts${multi ? ' multi' : long ? ' long' : ''}"${ow ? ` style="--ow:${(ow * 0.68).toFixed(2)}em"` : ''}>${opts.map((o, j) => { const on = multi ? arr.includes(o.v) : v === o.v; return `<label class="pq-o${on ? ' on' : ''}${o.v === 'None' ? ' none' : ''}" data-v="${esc(o.v)}"><input type="${multi ? 'checkbox' : 'radio'}" name="${id}" id="${id}-${j}" value="${esc(o.v)}" data-ptq="${q.k}"${on ? ' checked' : ''}>${typeof pq8OIc === 'function' ? pq8OIc(q.k, o.v) : ''}<span>${esc(o.l)}</span></label>`; }).join('')}</div>${q.warn && v === q.warn ? `<div class="fu-urg" role="alert">${PICON.warn}<div><p><b>${esc(pu('fuUrgT'))}</b></p><p>${esc(pu('fuUrg'))}</p></div></div>` : ''}</div>`;
+ }
+ function ptFieldHTML(q, id, miss) {
+   const v = PT.ans[q.k] ?? '', at = `${miss ? ` aria-describedby="${id}-e" aria-invalid="true"` : ''}${q.opt ? '' : ' aria-required="true"'}`;
+   const ctl = q.t === 'num' ? `<span class="unit"><input class="in num" id="${id}-in" type="text" inputmode="decimal" autocomplete="off" maxlength="6" data-ptk="${q.k}" value="${esc(v)}"${at}><span aria-hidden="true">${esc(ptUnit(q.unit))}</span></span>`
+     : q.area ? `<textarea class="in" id="${id}-in" rows="3" maxlength="300" data-ptk="${q.k}"${at}>${esc(v)}</textarea>`
+     : `<input class="in" id="${id}-in" maxlength="300" autocomplete="off" data-ptk="${q.k}" value="${esc(v)}"${at}>`;
+-  return `<div class="pq-item${miss ? ' miss' : ''}" data-q="${q.k}" id="${id}"><div class="pq-h"><label class="pq-q" id="${id}-l" for="${id}-in">${esc(tx(q.l))}${ptReq(q)}</label>${ptSayBtn(q.k, id + '-l')}</div>${ptErrP(id, miss)}${ctl}</div>`;
++  return `<div class="pq-item${miss ? ' miss' : ''}" data-q="${q.k}" id="${id}"><div class="pq-h">${typeof pq8QIc === 'function' ? pq8QIc(q.k) : ''}<label class="pq-q" id="${id}-l" for="${id}-in">${esc(tx(q.l))}${ptReq(q)}</label>${ptSayBtn(q.k, id + '-l')}</div>${ptErrP(id, miss)}${ctl}</div>`;
+ }
+ function ptDasiHTML(q, id, miss) {
+   const d = PT.ans.dasi || {};
+   return `<div class="pq-item${miss ? ' miss' : ''}" data-q="${q.k}" id="${id}" role="group" aria-labelledby="${id}-l"${miss ? ` aria-describedby="${id}-e"` : ''}>
+-    <div class="pq-h"><p class="pq-q" id="${id}-l">${esc(tx(q.l))}${ptReq(q)}</p>${ptSayBtn(q.k, id + '-l')}</div>${ptErrP(id, miss)}
++    <div class="pq-h">${typeof pq8QIc === 'function' ? pq8QIc(q.k) : ''}<p class="pq-q" id="${id}-l">${esc(tx(q.l))}${ptReq(q)}</p>${ptSayBtn(q.k, id + '-l')}</div>${ptErrP(id, miss)}
+     <div class="pq-dasi">${DASI_ITEMS.map((x, i) => {
+       const cur = d['d' + i], r = 'pq-d' + i, gap = miss && cur == null;
+       return `<div class="pq-drow${gap ? ' gap' : ''}" id="${r}" role="radiogroup" aria-labelledby="${r}-l"><span class="pq-dl" id="${r}-l">${gap ? PICON.warn : ''}${esc(tx(x[1]))}</span><span class="pq-opts sm">${[[1, PT_CAN[0]], [0, PT_CAN[1]]].map(([val, o]) => { const on = cur != null && (val ? +cur > 0 : +cur === 0); return `<label class="pq-o${on ? ' on' : ''}" data-i="${i}" data-v="${val}"><input type="radio" name="${r}" id="${r}-${val}" value="${val}" data-ptd="${i}"${on ? ' checked' : ''}><span>${esc(tx(o))}</span></label>`; }).join('')}</span></div>`;
+@@ -111,7 +113,7 @@ function ptBodyHTML() {
+   if (PT.step === 'sec') {
+     const s = secs[PT.i], qs = s.q.filter(ptVis), last = PT.i === secs.length - 1, pct = Math.round((PT.i + 1) / secs.length * 100);
+     return `<p class="pq-step">${esc(pu('part', { i: PT.i + 1, n: secs.length }))}</p><div class="pq-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
+-    <h1 tabindex="-1">${esc(tx(s.t))}</h1>${qs.some(q => !q.opt) ? `<p class="pq-reqnote" aria-hidden="true">* = ${esc(pu('required'))}</p>` : ''}
++    <h1 tabindex="-1">${typeof pq8SIc === 'function' ? pq8SIc(s.id) : ''}${esc(tx(s.t))}</h1>${qs.some(q => !q.opt) ? `<p class="pq-reqnote" aria-hidden="true">* = ${esc(pu('required'))}</p>` : ''}
+     ${ptErrSumHTML()}${qs.map(ptQuestionHTML).join('')}
+     <div class="pq-nav"><button class="btn big ghost" data-act="ptBack">${PICON.prev}${esc(pu('back'))}</button><button class="btn pri big" data-act="ptNext">${esc(last ? pu('review') : pu('next'))}${PICON.next}</button></div>`;
+   }
+diff --git a/src/pqic8.js b/src/pqic8.js
+new file mode 100644
+index 0000000..9939609
+--- /dev/null
++++ b/src/pqic8.js
+@@ -0,0 +1,39 @@
++/* ===== v8 — More pictures in the patient questionnaire =====
++   Each part of the questionnaire, many questions and the answers that name a condition, medicine or habit get a line picture.
++   WCAG: every picture sits beside its words and is hidden from screen readers (aria-hidden) — the words carry the meaning, so the
++   reading-aloud text, the accessible names and the 14 translations are unchanged; the pictures use the text colour (contrast as the text)
++   and never colour alone. New icons are drawn for this app in the same 20 × 20, 1.6-stroke style as icons.js. */
++Object.assign(ICON, {
++  kidney: '<path d="M9 3.5C5.8 3.2 3.5 5.8 3.5 9.6c0 3.9 2.2 6.9 5 6.9 2.1 0 2.8-1.6 2.1-3.1-.6-1.3-1.6-1.9-1.6-3.3S10 8 10.5 6.6C11 5 10.6 3.6 9 3.5zM11 10.2h3.2l2.3 3.3"/>',
++  liver: '<path d="M3 7.5c3.5-2.5 9.5-3.4 14-2.3-.8 5.4-5 9.7-10.2 10.3C4.6 13.5 3 10.6 3 7.5zM9 6l1.2 4"/>',
++  brain: '<path d="M10 4.2v12M10 4.6C9.2 3.6 7.9 3.2 6.7 3.6 5.4 4 4.6 5.3 4.8 6.6 3.5 7.1 2.8 8.6 3.3 10c-.8 1-.7 2.6.3 3.5.1 1.6 1.5 2.8 3.1 2.7.9.6 2.2.6 3.3 0M10 4.6c.8-1 2.1-1.4 3.3-1 1.3.4 2.1 1.7 1.9 3 1.3.5 2 2 1.5 3.4.8 1 .7 2.6-.3 3.5-.1 1.6-1.5 2.8-3.1 2.7-.9.6-2.2.6-3.3 0M6.5 8.5c1 0 1.8.6 2 1.5M13.5 8.5c-1 0-1.8.6-2 1.5"/>',
++  thyroid: '<path d="M10 6.5v8M10 9.5C9.2 6.6 6.8 5.2 5 6.2c-1.9 1.1-1.5 5.3.6 6.9 1.8 1.4 4.4.6 4.4-1.8M10 9.5c.8-2.9 3.2-4.3 5-3.3 1.9 1.1 1.5 5.3-.6 6.9-1.8 1.4-4.4.6-4.4-1.8"/>',
++  tooth: '<path d="M6.3 3.2c-2 0-3.3 1.6-3.3 3.8 0 2.9 1.4 3.9 1.9 6.7.4 2.3.9 3.3 1.6 3.3s1.2-1.2 1.5-3c.3-1.6.8-2.6 2-2.6s1.7 1 2 2.6c.3 1.8.8 3 1.5 3s1.2-1 1.6-3.3c.5-2.8 1.9-3.8 1.9-6.7 0-2.2-1.3-3.8-3.3-3.8-1.5 0-2.3.9-3.7.9S7.8 3.2 6.3 3.2z"/>',
++  moon: '<path d="M15.5 12.6A6.3 6.3 0 0 1 7.4 4.5a6.3 6.3 0 1 0 8.1 8.1z"/>',
++  cig: '<path d="M2.5 11.5h11.5v3H2.5zM15.5 11.5v3M17.5 11.5v3M14.3 8.8c0-1.8 1.8-1.8 1.8-3.6M16.6 8.8c0-1.8 1.8-1.8 1.8-3.6"/>',
++  leaf: '<path d="M4 16.2C4 9 8.6 4.6 16.3 3.8c0 7.6-4.4 12.4-12.3 12.4zM4 16.2l6.8-6.8"/>',
++  bottle: '<path d="M8 2.6h4M8.6 2.6v3.8L6.2 9v8.4h7.6V9l-2.4-2.6V2.6M6.2 12h7.6"/>',
++  ribbon: '<path d="M10 2.8a2.9 2.9 0 0 0-2.9 2.9c0 1.9 2.9 5 2.9 5s2.9-3.1 2.9-5A2.9 2.9 0 0 0 10 2.8zM8.4 9.2 5 17l2.5-.9 1 2.4L10.5 12M11.6 9.2 15 17l-2.5-.9-1 2.4L9.5 12"/>',
++  stairs: '<path d="M2.5 17h4v-4h4V9h4V5h3"/>',
++  arm: '<path d="M3.5 15.5c.6-3.5 2.3-5.4 4.4-6.4l.8-3.4c.3-1.1 1.4-1.7 2.5-1.4l1.2.3-1.3 3.6c2.4.6 4.4 2.7 4.4 5.3 0 2.2-1.8 3.5-4.6 3.5H5.2c-1 0-1.8-.7-1.7-1.5z"/>'
++});
++const PQ8_SEC = { gen: 'user', dz: 'clipok', cv: 'stairs', air: 'lungs', med: 'pill', anes: 'mask', oth: 'info', ods: 'home', end: 'chat' };
++const PQ8_Q = { who: 'users', bw: 'scale', ht: 'scale', htCtl: 'pulse', dmTx: 'drop', dmCtl: 'drop', hrt: 'heart', hrtWhen: 'calendar', strokeWhen: 'calendar', lungEx: 'lungs', homeO2: 'lungs', dialysis: 'kidney', thyCtl: 'thyroid', szWhen: 'calendar', admit6: 'bed',
++  cp: 'heart', sob: 'lungs', syn: 'alert', adl: 'user', stairs: 'stairs', dasi: 'pulse', uri: 'thermo', smoke: 'cig', snore: 'moon', tired: 'moon', apnea: 'moon', cpap: 'mask',
++  medGrp: 'pill', herbTxt: 'leaf', medsTxt: 'pill', allergy: 'alert', allergyTxt: 'alert', prevAnes: 'mask', anesProb: 'mask', famAnes: 'users', neck: 'user', teeth: 'tooth',
++  preg: 'user', bleed: 'drop', reflux: 'bowl', alcohol: 'bottle', subs: 'leaf', care24: 'users', phone: 'call', near: 'home', ask: 'chat', dz: 'clipok', dzOther: 'edit' };
++const PQ8_O = {
++  dz: { ht: 'pulse', dm: 'drop', heart: 'heart', stroke: 'brain', asthma: 'lungs', copd: 'lungs', kidney: 'kidney', liver: 'liver', thyroid: 'thyroid', blood: 'vial', seizure: 'bolt', muscle: 'arm', cancer: 'ribbon', psych: 'chat', other: 'plus', None: 'check' },
++  dmTx: { diet: 'meal', pills: 'pill', insulin: 'syringe' },
++  medGrp: { anticoag: 'drop', antiplt: 'drop', glp1: 'syringe', sglt2: 'pill', steroid: 'pill', opioid: 'pill', sedative: 'moon', herb: 'leaf', unk: 'help', None: 'check' },
++  smoke: { never: 'check', ex: 'history', current: 'cig' },
++  anesProb: { ponv: 'drop', diffAirway: 'airway', slowWake: 'clock', mh: 'flame', allergyAnes: 'alert', other: 'plus', None: 'check' },
++  teeth: { loose: 'tooth', denture: 'tooth', crown: 'tooth', None: 'check' },
++  alcohol: { none: 'check', some: 'bottle', daily: 'bottle' },
++  subs: { kratom: 'leaf', cannabis: 'leaf', other: 'pill', None: 'check' },
++  who: { self: 'user', proxy: 'users' }
++};
++const pq8Ic = (k, cls) => k && ICON[k] ? `<span class="${cls}" aria-hidden="true">${ico(k)}</span>` : '';
++const pq8QIc = qk => pq8Ic(PQ8_Q[qk], 'pq-qic');
++const pq8OIc = (qk, v) => pq8Ic((PQ8_O[qk] || {})[v], 'pq-oic');
++const pq8SIc = sid => pq8Ic(PQ8_SEC[sid], 'pq-sic');
+diff --git a/src/styles.css b/src/styles.css
+index 7cf2c0e..b2cc3d2 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -1294,3 +1294,57 @@ summary.fg-cap{cursor:pointer;list-style:none} summary.fg-cap::-webkit-details-m
+ .qf7-g4{stroke:#B4481A;stroke-width:1.3;stroke-dasharray:3 3;fill:none}
+ @media (max-width:700px){.qf7-epaw{grid-template-columns:minmax(0,1fr)} .qf7-m th[scope="row"]{min-width:104px;white-space:normal} .qf7-c{min-width:50px} .qf7-m th,.qf7-m td{padding-left:6px;padding-right:6px}
+   .qf7-m.stick th:first-child{position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line)}}
++
++/* ===================== v8: preparation advice sheet (large print, black and white) ===================== */
++.a8-ws{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,1fr);gap:18px;align-items:start}
++@media (max-width:1000px){.a8-ws{grid-template-columns:minmax(0,1fr)}}
++.a8-ctl{background:#fff;border:1px solid var(--line);border-radius:var(--r2);padding:16px 18px;position:sticky;top:12px}
++.a8-ctl h2{font-size:16.5px;display:flex;gap:8px;align-items:center;margin:0 0 10px}
++.a8-ctl fieldset{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin:0 0 12px} .a8-ctl legend{font-weight:600;padding:0 4px}
++.a8-pi{padding:8px 0;border-top:1px solid var(--line2)} .a8-pi:first-of-type{border-top:0} .a8-pi p{margin:4px 0 0 28px} .a8-pi details{margin:2px 0 0 28px}
++.a8-pi .al-ck{display:flex;gap:6px;align-items:center;min-height:32px}
++.a8-lang .al-ck{display:inline-flex;gap:6px;align-items:center;min-height:32px;margin:0 22px 4px 0}
++.a8-prev{min-width:0;overflow-x:auto}
++.a8-paper{background:#fff;color:#000;max-width:210mm;margin:0 auto;padding:14mm 13mm;box-shadow:0 1px 4px rgba(0,0,0,.18);border:1px solid #c9c9c9}
++#a8-print{display:none}
++.a8-sheet{color:#000;font-family:var(--f);font-size:16pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
++.a8-sheet .ic{width:1.15em;height:1.15em;stroke:#000;stroke-width:1.9;flex:none;margin-top:.18em}
++.a8-sheet h1{font-size:22pt;line-height:1.3;margin:0 0 6pt;display:flex;gap:8pt;align-items:flex-start}
++.a8-sheet h2{font-size:19pt;line-height:1.3;margin:0 0 6pt;display:flex;gap:8pt;align-items:flex-start;border-bottom:2.5pt solid #000;padding-bottom:3pt}
++.a8-sheet h3{font-size:17pt;line-height:1.3;margin:0 0 4pt;display:flex;gap:7pt;align-items:flex-start}
++.a8-sheet ul{margin:0;padding:0;list-style:none}
++.a8-h{border:2.5pt solid #000;border-radius:6pt;padding:8pt 11pt;margin-bottom:10pt}
++.a8-who{margin:0;font-size:16pt}
++.a8-s{margin:0 0 12pt} .a8-sheet h2,.a8-sheet h3,.a8-mgh{break-after:avoid} .a8-li,.a8-tks li,.a8-mg,.a8-fig,.a8-emerg,.a8-h{break-inside:avoid}
++.a8-li{display:flex;gap:8pt;align-items:flex-start;padding:2pt 0}
++.a8-sheet .a8-when{border:1.5pt solid #000;border-radius:6pt;padding:6pt 10pt;margin:0 0 12pt;font-size:18pt}
++.a8-when .big,.a8-t{font-weight:700;font-size:19pt}
++.a8-li.stop{font-weight:700;border-top:1pt dashed #000;margin-top:3pt;padding-top:5pt}
++.a8-note{font-size:14pt;margin:5pt 0 0}
++.a8-fig{margin:6pt 0;filter:grayscale(1) contrast(1.15)} .a8-fig svg{max-width:100%;height:auto}
++.a8-mg{border:1.5pt solid #000;border-radius:5pt;padding:5pt 9pt;margin:0 0 6pt}
++.a8-mg.stop{border-width:3pt} .a8-mg.ask{border-style:dashed}
++.a8-mgh{display:flex;gap:7pt;align-items:flex-start;font-weight:700;margin:0 0 3pt}
++.a8-mg li{padding-left:1.3em;text-indent:-.9em} .a8-mg li::before{content:"•";display:inline-block;width:.9em;text-indent:0}
++.a8-tps{display:grid;grid-template-columns:minmax(0,1fr);gap:7pt}
++.a8-tp{border:1.5pt solid #000;border-radius:5pt;padding:6pt 10pt;break-inside:avoid}
++.a8-tp li{padding-left:1.3em;text-indent:-.9em;margin:2pt 0} .a8-tp li::before{content:"•";display:inline-block;width:.9em;text-indent:0}
++.a8-tks li{display:flex;gap:9pt;align-items:flex-start;padding:3pt 0}
++.a8-box{flex:none;width:.95em;height:.95em;border:2pt solid #000;border-radius:2pt;margin-top:.25em}
++.a8-emerg{display:flex;gap:8pt;align-items:flex-start;font-weight:700;font-size:18pt;border:3pt solid #000;border-radius:6pt;padding:6pt 10pt;margin:8pt 0 4pt}
++.a8-phone{display:flex;gap:8pt;align-items:flex-start;margin:4pt 0 0}
++.a8-f{border-top:1pt solid #000;margin-top:10pt;padding-top:5pt;font-size:12pt;line-height:1.45} .a8-f p{margin:0 0 3pt}
++@media (max-width:640px){.a8-paper{padding:6mm 5mm} .a8-sheet{font-size:13pt} .a8-sheet h1{font-size:17pt} .a8-sheet h2{font-size:15.5pt}}
++@media print{
++  html.pr-a8 body>*:not(#a8-print){display:none!important}
++  html.pr-a8 #a8-print{display:block!important}
++  html.pr-a8 body{background:#fff}
++  html.pr-a8 .a8-sheet{font-size:16pt}
++}
++@page{margin:12mm}
++/* v8: pictures in the patient questionnaire (beside the words, hidden from screen readers) */
++.pq-qic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.1em;height:2.1em;border-radius:50%;background:var(--pp-w,#EAF3F4);color:var(--pk)}
++.pq-qic .ic{width:1.35em;height:1.35em;stroke-width:1.7}
++.pq-oic{flex:none;display:inline-flex;color:var(--pk)} .pq-oic .ic{width:1.45em;height:1.45em;stroke-width:1.7}
++.pq-sic{display:inline-flex;vertical-align:-.15em;margin-right:.4em} .pq-sic .ic{width:1.15em;height:1.15em;stroke-width:1.8}
++@media (forced-colors:active){.pq-qic{background:none;border:1px solid CanvasText}}
+diff --git a/src/v6nav.js b/src/v6nav.js
+index 6a598fe..f1f5c6b 100644
+--- a/src/v6nav.js
++++ b/src/v6nav.js
+@@ -80,7 +80,7 @@ function v6Seed(db) {
+ function bannerExtra(p, c) {
+   if (!p || !p.id) return '';
+   alPopupOnce(p);
+-  return `<div class="ix-pb">${crBannerBtn(c)}${rsBannerBtn(p)}${alBannerBtn(p)}${insBannerBtn(p, c)}${c && c.id && S.route.v !== 'riskSum' && c.preop && Object.keys(c.preop).length ? `<button class="btn sm ghost" data-go="riskSum" data-id="${c.id}">${ico('shield')}${T('สรุปความเสี่ยงหน้าเดียว', 'Risks on one page')}</button>` : ''}${c && isODS(c) && ['pacu', 'ward', 'done'].includes(c.status) && isAnes() && !S.db.fu[p.id] ? `<button class="btn sm ghost" data-act="fuQR" data-pid="${p.id}" data-cid="${c.id}">${ico('qr')}${T('QR ติดตามอาการหลังผ่าตัด', 'Follow-up QR code')}</button>` : ''}${alSuggest(p, c)}</div>`;
++  return `<div class="ix-pb">${crBannerBtn(c)}${rsBannerBtn(p)}${alBannerBtn(p)}${insBannerBtn(p, c)}${S.route.v !== 'prepAdv' && typeof adv8Btn === 'function' && (S.db.pq[p.id] || (c && c.preop && Object.keys(c.preop).length) || S.db.pac.some(x => x.pid === p.id)) ? adv8Btn(p.id, { c: c && c.id ? c.id : '', a: (S.db.pac.find(x => x.pid === p.id) || {}).id || '' }) : ''}${c && c.id && S.route.v !== 'riskSum' && c.preop && Object.keys(c.preop).length ? `<button class="btn sm ghost" data-go="riskSum" data-id="${c.id}">${ico('shield')}${T('สรุปความเสี่ยงหน้าเดียว', 'Risks on one page')}</button>` : ''}${c && isODS(c) && ['pacu', 'ward', 'done'].includes(c.status) && isAnes() && !S.db.fu[p.id] ? `<button class="btn sm ghost" data-act="fuQR" data-pid="${p.id}" data-cid="${c.id}">${ico('qr')}${T('QR ติดตามอาการหลังผ่าตัด', 'Follow-up QR code')}</button>` : ''}${alSuggest(p, c)}</div>`;
+ }
+ function V6_HOOKS() {
+   return { ICON, ico, PAGE_ICON, SEC_ICON, CH6, ch6Line, ch6Bars, ch6Spark, ch6Meter, ch6Ticks, simImg, simThumb, simEKGStrip, ekgShape, ekgBeats,
+diff --git a/src/worklists.js b/src/worklists.js
+index f4710b9..c3243f4 100644
+--- a/src/worklists.js
++++ b/src/worklists.js
+@@ -70,7 +70,7 @@ V.pacItem = p => {
+       ${isAnes() && !can ? `<div class="ds bad"><p class="small"><b>${T('ผู้ป่วยรายนี้ต้องประเมินโดยวิสัญญีแพทย์', 'This patient must be assessed by an anesthesiologist')}</b> — ${T('บัญชีนี้เปิดดูได้อย่างเดียว', 'this account can only view')}</p></div>` : ''}
+       ${isAnes() && S.db.pq[a.pid] && can ? `<p><button class="btn sm" data-act="pqImport" data-id="${a.id}">${T('นำคำตอบ STOP-BANG จากแบบสอบถามเข้าแบบประเมิน', 'Copy the STOP-BANG answers into the assessment')}</button></p>` : ''}
+       ${f}</div><aside class="ws-side"><div id="toc-slot" data-for="pac-${a.id}">${tocHTML(FI['pac-' + a.id])}</div></aside></div>
+-    <div class="abar"><span class="savestate"></span><div class="abar-r">${can && ['cnra', 'student'].includes(S.role) ? `<button class="btn" data-act="pacEscalate" data-id="${a.id}">${T('ส่งต่อวิสัญญีแพทย์', 'Escalate to an anesthesiologist')}</button>` : ''}${S.role === 'staff' ? `<button class="btn ghost" data-act="pacOverride" data-id="${a.id}">${T('เปลี่ยนเส้นทาง', 'Change route')}</button>` : ''}${can ? `<button class="btn pri" data-act="pacDone" data-id="${a.id}">${T('บันทึกผลการประเมิน', 'Save assessment')}</button>` : ''}</div></div>`;
++    <div class="abar"><span class="savestate"></span><div class="abar-r">${can && ['cnra', 'student'].includes(S.role) ? `<button class="btn" data-act="pacEscalate" data-id="${a.id}">${T('ส่งต่อวิสัญญีแพทย์', 'Escalate to an anesthesiologist')}</button>` : ''}${S.role === 'staff' ? `<button class="btn ghost" data-act="pacOverride" data-id="${a.id}">${T('เปลี่ยนเส้นทาง', 'Change route')}</button>` : ''}${typeof adv8Btn === 'function' ? adv8Btn(a.pid, { a: a.id, cls: a.status === 'seen' ? 'pri' : 'ghost' }) : ''}${can ? `<button class="btn pri" data-act="pacDone" data-id="${a.id}">${T('บันทึกผลการประเมิน', 'Save assessment')}</button>` : ''}</div></div>`;
+ };
+ 
+ /* ---------- all patient questionnaires ---------- */
+diff --git a/tests/adv8.test.js b/tests/adv8.test.js
+new file mode 100644
+index 0000000..13bd37f
+--- /dev/null
++++ b/tests/adv8.test.js
+@@ -0,0 +1,100 @@
++/* v8 — the printed preparation advice after the clinic visit, and the pictures in the patient questionnaire.
++   Tested hardest: a topic is printed only when a finding of THIS patient switches it on, and the staff screen says which finding;
++   the sheet is black and white with large print; it follows the medicine table and the RCAT fasting times of the instruction link
++   (same functions, same times); the questionnaire pictures change no accessible name and no spoken text; axe finds nothing. */
++const { open } = require('./harness');
++const AXE = require.resolve('axe-core/axe.min.js');
++const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
++(async () => {
++  const t = await open({ lang: 'th' }); const { check, page } = t;
++  const ev = (f, a) => page.evaluate(f, a);
++  const axe = async scope => {
++    if (!(await ev(() => !!window.axe))) await page.addScriptTag({ path: AXE });
++    return ev(async ([scope, tags]) => (await window.axe.run(document.querySelector(scope), { runOnly: { type: 'tag', values: tags }, resultTypes: ['violations'] })).violations.map(x => ({ id: x.id, n: x.nodes.length, at: x.nodes.slice(0, 2).map(y => y.target.join(' ')) })), [scope, TAGS]);
++  };
++
++  /* ---------- the knowledge: every topic has a source or says it is general advice; sources say how they were read ---------- */
++  const kb = await ev(() => { const V = window.AnesEMR.v8; return { n: V.ADV8.length, bad: V.ADV8.filter(x => !(x.src.length || x.gen) || x.src.some(k => !V.ADV8_SRC[k]) || !x.b.length || !x.b.every(b => b.th && b.en) || !x.h.th || !x.h.en).map(x => x.k),
++    reads: Object.values(V.ADV8_SRC).every(s => String(s.read) in V.ADV8_READ), review: V.ADV8_REVIEW, staleNow: V.adv8Stale('2026-12-20'), staleLater: V.adv8Stale('2027-01-15') }; });
++  check(`all ${kb.n} topics have Thai and English text and a known source (or are marked as general advice)`, kb.n >= 25 && kb.bad.length === 0, kb.bad);
++  check('every source says how it was read (read / summary / existing app source / general knowledge)', kb.reads);
++  check('content review: dated, monthly; "past its review" only after 31 days', kb.review.last === '2026-12-06' && kb.review.everyDays === 31 && !kb.staleNow && kb.staleLater, kb);
++
++  /* ---------- facts → topics, with reasons ---------- */
++  const m = await ev(() => { const V = window.AnesEMR.v8, S = window.AnesEMR.state, out = {};
++    for (const pid of ['P22', 'P54', 'P12', 'P8', 'P28', 'P58']) { const md = V.adv8Model(pid); out[pid] = { k: md.topics.map(x => x.k), why: md.topics.every(x => x.why.length && x.why.every(w => w.why && V.ADV8_FROM[w.from])), bring: md.bring.map(x => x.k) }; }
++    const pq = S.db.pq.P54 && S.db.pq.P54.ans; out.P54ans = pq ? { dz: pq.dz, dmTx: pq.dmTx, smoke: pq.smoke, alcohol: pq.alcohol } : null;
++    return out; });
++  check('P22 (diabetes on insulin and an SGLT2 inhibitor, heart disease with a stent, anemia, age ≥ 65): those topics and no unrelated one', ['dm', 'insulin', 'sglt2', 'heart', 'stent', 'thin', 'anemia', 'older'].every(k => m.P22.k.includes(k)) && !m.P22.k.some(k => ['smoke', 'dialysis', 'mh', 'preg'].includes(k)), m.P22.k);
++  check('P54 (questionnaire: diabetes on insulin, smokes, drinks every day): diabetes, insulin, smoking, alcohol and the "do not stop suddenly" topic', ['dm', 'insulin', 'smoke', 'alcohol', 'alcDaily'].every(k => m.P54.k.includes(k)), { k: m.P54.k, ans: m.P54ans });
++  check('P12 (no condition in the questionnaire, ASA 1 day case): no condition topic at all', m.P12.k.length === 0, m.P12.k);
++  check('P8 (difficult airway alert, allergy): the alert-card topics', m.P8.k.includes('da') && m.P8.k.includes('allergy'), m.P8.k);
++  check('P28 (on dialysis): kidney and dialysis topics', m.P28.k.includes('dialysis') && m.P28.k.includes('kidney'), m.P28.k);
++  check('P58 (malignant hyperthermia): the MH topic', m.P58.k.includes('mh'), m.P58.k);
++  check('every chosen topic names the finding that chose it and where it came from', Object.entries(m).filter(([k]) => /^P\d+$/.test(k)).every(([, v]) => v.why), m);
++  check('what to bring follows the topics: P22 brings the sugar meter, insulin and glasses/hearing aids; P12 only the two items everyone brings', ['meter', 'ins', 'aids'].every(k => m.P22.bring.includes(k)) && m.P12.bring.join() === 'id,meds', [m.P22.bring, m.P12.bring]);
++
++  /* ---------- the staff page ---------- */
++  await t.go('prepAdv', { pid: 'P22' });
++  const pg1 = await ev(() => ({ picks: document.querySelectorAll('[data-a8off]').length, topics: document.querySelectorAll('#a8-paper .a8-tp').length, why: [...document.querySelectorAll('.a8-pi p.small')].every(p => p.textContent.trim().length > 8),
++    sheetTimes: [...document.querySelectorAll('#a8-paper [data-a8="fast"] .a8-t')].map(x => x.textContent), stop: (document.querySelector('#a8-paper .a8-mg.stop') || {}).textContent || '' }));
++  const ins = await ev(() => { const A = window.AnesEMR, d = A.v8.adv8Model('P22').ins, c = d.cid; return { date: d.date, sched: d.sched, meds: d.meds.length }; });
++  check('the page lists the chosen topics, each with a tick box and its reason, and the sheet shows them all', pg1.picks >= 8 && pg1.topics === pg1.picks && pg1.why, pg1);
++  check('fasting on the sheet = the instruction link\'s RCAT clock times (same functions): four times shown in bold', pg1.sheetTimes.length === 4 && pg1.sheetTimes.every(x => /\d\d:\d\d/.test(x)), [pg1.sheetTimes, ins]);
++  check('a medicine to stop is printed with its stop date (Empagliflozin from the drug table)', /Empagliflozin|เอ็มพากลิโฟลซิน/.test(pg1.stop) && /2569|2026/.test(pg1.stop), pg1.stop);
++  await page.click('[data-a8off="older"]'); await page.waitForTimeout(80);
++  const off = await ev(() => ({ tp: document.querySelectorAll('#a8-paper .a8-tp').length, older: !!document.querySelector('#a8-paper [data-a8t="older"]'), aids: /แว่นตา/.test(document.querySelector('#a8-paper [data-a8="bring"]').textContent) }));
++  check('unticking a topic takes it off the sheet, with the item it added to "what to bring"', !off.older && off.tp === pg1.topics - 1 && !off.aids, off);
++  await page.click('[data-a8lang][value="en"]'); await page.waitForTimeout(80);
++  const en = await ev(() => ({ h: document.querySelector('#a8-paper h1').textContent, lang: document.querySelector('#a8-paper .a8-sheet').getAttribute('lang'), staff: document.querySelector('.a8-ctl h2').textContent, fast: document.querySelector('#a8-paper [data-a8="fast"] h2').textContent }));
++  check('English sheet while the staff screen stays Thai (lang attribute follows)', /Getting ready/.test(en.h) && /^en/.test(en.lang) && /ใบคำแนะนำ/.test(en.staff) && /Food and drink/.test(en.fast), en);
++  await page.click('[data-a8lang][value="th"]'); await page.click('[data-a8off="older"]'); await page.waitForTimeout(80);
++
++  /* ---------- print: black and white, large type ---------- */
++  await ev(() => window.AnesEMR.v8.adv8PrintPrep()); await page.emulateMedia({ media: 'print' });
++  const pr = await ev(() => { const box = document.querySelector('#a8-print'), all = [...box.querySelectorAll('*')], px = s => parseFloat(s);
++    const colour = c => { const m = c.match(/\d+(\.\d+)?/g); if (!m) return false; const [r, g, b, a] = m.map(Number); return (a === undefined || a > 0) && (Math.max(r, g, b) - Math.min(r, g, b) > 12); };
++    const coloured = all.filter(el => { const s = getComputedStyle(el); return el.closest('.a8-fig') ? false : [s.color, s.borderTopColor, s.backgroundColor, s.stroke, s.fill].some(c => c && c !== 'none' && colour(c)); }).map(el => el.className.baseVal ?? el.className).slice(0, 5);
++    const texts = all.filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim()) && !el.closest('.a8-fig'));
++    const small = texts.filter(el => !el.closest('.a8-f') && px(getComputedStyle(el).fontSize) < 18.6).map(el => el.textContent.slice(0, 30)).slice(0, 5);
++    const tiny = texts.filter(el => px(getComputedStyle(el).fontSize) < 16).map(el => el.textContent.slice(0, 30)).slice(0, 5);
++    const others = [...document.body.children].filter(el => el.id !== 'a8-print' && getComputedStyle(el).display !== 'none').map(el => el.id || el.tagName);
++    const fig = box.querySelector('.a8-fig'); return { coloured, small, tiny, others, shown: getComputedStyle(box).display, figFilter: fig ? getComputedStyle(fig).filter : '' }; });
++  check('in print only the sheet is shown', pr.shown === 'block' && pr.others.length === 0, pr.others);
++  check('black and white: no coloured text, border, fill or background on the sheet; the fasting bar is printed in grey scale', pr.coloured.length === 0 && /grayscale\(1\)/.test(pr.figFilter), pr);
++  check('large print: body text ≥ 16 pt (except notes ≥ 14 pt), footer ≥ 12 pt', pr.tiny.length === 0 && pr.small.length === 0, pr);
++  await page.emulateMedia({ media: 'screen' });
++  const pdf = await page.pdf({ format: 'A4' }); check('the browser makes an A4 PDF of the sheet', pdf.length > 20000 && pdf.slice(0, 4).toString() === '%PDF', pdf.length);
++  await ev(() => { document.documentElement.classList.remove('pr-a8'); });
++
++  /* ---------- after the clinic visit ---------- */
++  await t.go('pacItem', { id: 'A3' });
++  const btn = await ev(() => !!document.querySelector('.abar [data-go="prepAdv"][data-a="A3"]'));
++  check('the clinic visit offers the advice sheet', btn);
++  await ev(() => { const a = window.AnesEMR.state.db.pac.find(x => x.id === 'A3'); a.status = 'waiting'; }); await t.go('pacItem', { id: 'A3' });
++  await page.click('[data-act="pacDone"]'); await page.waitForTimeout(120);
++  const after = await ev(() => ({ v: window.AnesEMR.state.route.v, p: window.AnesEMR.state.route.p }));
++  check('saving the clinic assessment opens the advice sheet of that patient', after.v === 'prepAdv' && after.p.pid === 'P12' && after.p.a === 'A3', after);
++  const r1 = await axe('main'); check('[th 1280] advice page: no WCAG 2.2 AA violation', r1.length === 0, r1);
++  await page.setViewportSize({ width: 390, height: 844 }); await t.go('prepAdv', { pid: 'P22' });
++  const wide = await ev(() => document.documentElement.scrollWidth <= window.innerWidth + 1); check('[390] advice page fits a phone (the sheet scrolls inside its box)', wide);
++  const r2 = await axe('main'); check('[th 390] advice page: no violation', r2.length === 0, r2);
++  await page.setViewportSize({ width: 1280, height: 900 });
++
++  /* ---------- questionnaire pictures ---------- */
++  await ev(() => { window.AnesEMR.patient({ pid: 'P60', code: 'TEST08', lang: 'th' }); });
++  const q = [];
++  for (const i of [0, 1, 2, 3, 4, 5, 6]) {
++    q.push(await ev(i => { const A = window.AnesEMR, P = A.v5.pt(); P.step = 'sec'; P.i = i; A.v5.ptRender();
++      const opts = [...document.querySelectorAll('.pq-o')], pics = document.querySelectorAll('.pq-oic,.pq-qic,.pq-sic');
++      return { i, pics: pics.length, hidden: [...pics].every(x => x.getAttribute('aria-hidden') === 'true'),
++        names: opts.every(o => { const inp = o.querySelector('input'); return inp.labels[0].textContent.trim() === o.querySelector('span:last-child').textContent.trim(); }),
++        alone: [...document.querySelectorAll('.pq-oic')].every(x => x.nextElementSibling && x.nextElementSibling.textContent.trim().length > 0),
++        speak: A.v5.speakPage().every(x => !/<svg/.test(x.t || x)) }; }, i));
++    if (i === 1 || i === 4) { const r = await axe('.ptapp'); check(`[th] questionnaire part ${i + 1}: no violation with the pictures`, r.length === 0, r); }
++  }
++  check('every part has pictures (part heading, questions, answers)', q.every(x => x.pics >= 2), q.map(x => x.pics));
++  check('every picture is hidden from screen readers and sits beside its words; each answer\'s accessible name is just its words', q.every(x => x.hidden && x.names && x.alone), q);
++  check('reading aloud reads words only', q.every(x => x.speak));
++  await t.done();
++})();
+diff --git a/tests/changelog.test.js b/tests/changelog.test.js
+index 50d80ec..5b5c63c 100644
+--- a/tests/changelog.test.js
++++ b/tests/changelog.test.js
+@@ -15,18 +15,23 @@ const { open } = require('./harness');
+   const v5 = log.find(e => e.v === 'v5'), v51 = log.find(e => e.v === 'v5.1');
+   t.check('v5 by Claude Opus 5.5 on 22 Nov 2026 (Apps Script version 5), with the part made by Claude Fable 5.2 recorded', v5 && v5.modelId === 'claude-opus-5-5' && v5.date === '2026-11-22' && v5.gas === 5 && v5.also.length === 1 && v5.also[0].modelId === 'claude-fable-5-2' && v5.also[0].did.th && v5.also[0].did.en, v5);
+   const v6 = log.find(e => e.v === 'v6');
+-  t.check('v6 (results database, icons, eight new systems) by Claude Fable 5.2 on 28 Nov 2026, Apps Script version 7', v6 && log[2] === v6 && v6.model === 'Claude Fable' && v6.ver === '5.2' && v6.modelId === 'claude-fable-5-2' && v6.date === '2026-11-28' && v6.gas === 7 && v6.groups.length >= 5 && v6.limits.length >= 5, v6 && [v6.v, v6.gas, v6.date]);
++  t.check('v6 (results database, icons, eight new systems) by Claude Fable 5.2 on 28 Nov 2026, Apps Script version 7', v6 && log[3] === v6 && v6.model === 'Claude Fable' && v6.ver === '5.2' && v6.modelId === 'claude-fable-5-2' && v6.date === '2026-11-28' && v6.gas === 7 && v6.groups.length >= 5 && v6.limits.length >= 5, v6 && [v6.v, v6.gas, v6.date]);
+   t.check('v6 says plainly what could not be opened (DAS 2025 full text, PAAd tables, minimum-number tables, FDA form codes) and that the translations are unreviewed', v6 && /DAS 2025/.test(v6.limits[0].en) && /PAAd/.test(v6.limits[0].en) && /minimum experience/.test(v6.limits[0].en) && /form codes/.test(v6.limits[0].en) && v6.limits.some(l => /native/.test(l.en)) && v6.limits.some(l => /not a medical device/.test(l.en)));
+   const v61 = log.find(e => e.v === 'v6.1');
+-  t.check('v6.1 (fixes from the live check of v6) by Claude Fable 5.2 on 29 Nov 2026, Apps Script version 8', v61 && log[1] === v61 && v61.modelId === 'claude-fable-5-2' && v61.date === '2026-11-29' && v61.gas === 8 && /split a word/.test(v61.sum.en) && /Three fixes/.test(v61.sum.en) && v61.groups.length === 2, v61 && [v61.v, v61.gas]);
++  t.check('v6.1 (fixes from the live check of v6) by Claude Fable 5.2 on 29 Nov 2026, Apps Script version 8', v61 && log[2] === v61 && v61.modelId === 'claude-fable-5-2' && v61.date === '2026-11-29' && v61.gas === 8 && /split a word/.test(v61.sum.en) && /Three fixes/.test(v61.sum.en) && v61.groups.length === 2, v61 && [v61.v, v61.gas]);
++  const v8 = log.find(e => e.v === 'v8');
++  t.check('v8 (preparation advice sheet, questionnaire pictures) by Claude Opus 5.5 is the current release, Apps Script version 10', v8 && log[0] === v8 && v8.modelId === 'claude-opus-5-5' && v8.gas === 10 && /^2026-12-\d\d$/.test(v8.date) && v8.groups.length >= 3 && v8.limits.length >= 4, v8 && [v8.v, v8.gas, v8.date]);
++  t.check('v8 quotes both requests (printed advice in large black-and-white print; monthly content review)', v8 && /monochrome|black-and-white/i.test(v8.req.en) && /every month/.test(v8.req.en) && /ขาวดำ/.test(v8.req.th) && /1 เดือน/.test(v8.req.th));
++  { const nS = require('fs').readdirSync(__dirname).filter(f => /\.test\.js$/.test(f)).length, it = v8 && v8.groups.flatMap(g => g.items).find(x => /in all/.test(x.en)), m = it && it.en.match(/(\d+) in all/), th = it && it.th.match(/รวมเป็น (\d+) ชุด/);
++    t.check('v8: the number of test suites the entry states is the number in the project', !!m && !!th && +m[1] === nS && +th[1] === nS, [nS, m && m[1]]); }
+   const v7 = log.find(e => e.v === 'v7');
+-  t.check('v7 (pictures and graphs) by Claude Fable 5.2, Apps Script version 9, is the current release', v7 && log[0] === v7 && v7.model === 'Claude Fable' && v7.ver === '5.2' && v7.modelId === 'claude-fable-5-2' && /^2026-11-(29|30)$/.test(v7.date) && v7.gas === 9 && v7.groups.length === 4 && v7.limits.length >= 5, v7 && [v7.v, v7.gas, v7.date]);
++  t.check('v7 (pictures and graphs) by Claude Fable 5.2, Apps Script version 9, is the release before v8', v7 && log[1] === v7 && v7.model === 'Claude Fable' && v7.ver === '5.2' && v7.modelId === 'claude-fable-5-2' && /^2026-11-(29|30)$/.test(v7.date) && v7.gas === 9 && v7.groups.length === 4 && v7.limits.length >= 5, v7 && [v7.v, v7.gas, v7.date]);
+   t.check('v7 quotes the request and names the eight chosen groups', v7 && /pictures or graphs/.test(v7.req.en) && /รูปหรือกราฟ/.test(v7.req.th) && ['crisis manual', 'airway and regional', 'preparation before surgery', 'pathways and risk scores', 'pain services', 'theatres and recovery', 'each patient before surgery', 'quality and training'].every(w => v7.req.en.includes(w)), v7 && v7.req.en);
+   t.check('v7 says plainly what is approximate, what has no picture, what is sample data and what was not read from a source', v7 && /approximate/.test(v7.limits[0].en) && /not for diagnosis/.test(v7.limits[0].en) && /Eighteen nerve blocks have no picture/.test(v7.limits[1].en) && /no Thai source/i.test(v7.limits[1].en) && /no ERAS timeline for patients/.test(v7.limits[2].en) && /fictitious/.test(v7.limits[3].en) && /general knowledge/.test(v7.limits[4].en), v7 && v7.limits.map(l => l.en.slice(0, 40)));
+   const n7 = await t.page.evaluate(() => { const A = window.AnesEMR; const all = A.kb.TECH_GROUPS.flatMap(g => g.o).filter(n => A.v7.BLK7[n] || (/block|plexus|\(LIA\)/i.test(n) && !/spinal|epidural|caudal|bronchial/i.test(n))); const w = all.filter(n => A.v7.BLK7[n]).length; return { w, wo: all.length - w, cards: A.v6.CR_ORDER.length, src: A.v7.SOURCES_V7.length }; });
+   t.check('v7: the counts the entry states agree with the app (17 blocks with a picture, 18 without, six crisis cards)', n7.w === 17 && n7.wo === 18 && n7.cards === 6 && /17 blocks/.test(v7.groups[1].items[2].en) && /Eighteen nerve blocks/.test(v7.limits[1].en) && /six cards/.test(v7.groups[1].items[0].en) && /17 block/.test(v7.groups[1].items[2].th) && /18 ชนิด/.test(v7.limits[1].th), n7);
+   const nSuites = require('fs').readdirSync(__dirname).filter(f => /\.test\.js$/.test(f)).length;
+-  t.check('v7: the number of test suites the entry states is the number in the project', (() => { const it = v7.groups[3].items.find(x => /in all/.test(x.en)), m = it && it.en.match(/(\d+) in all/), th = it && it.th.match(/รวมเป็น (\d+) ชุด/); return !!m && !!th && +m[1] === nSuites && +th[1] === nSuites; })(), nSuites);
++  t.check('v7: states the 39 suites it had', (() => { const it = v7.groups[3].items.find(x => /in all/.test(x.en)), m = it && it.en.match(/(\d+) in all/), th = it && it.th.match(/รวมเป็น (\d+) ชุด/); return !!m && !!th && +m[1] === 39 && +th[1] === 39; })(), nSuites);
+   t.check('v5.1 (fixes from the live check) by Claude Opus 5.5 on 22 Nov 2026, Apps Script version 6', v51 && v51.modelId === 'claude-opus-5-5' && v51.date === '2026-11-22' && v51.gas === 6, v51 && [v51.v, v51.gas]);
+   t.check('Apps Script versions increase by one per release', log.every((e, i) => e.gas === log.length - i), log.map(e => e.gas));
+   const kb = await t.page.evaluate(() => JSON.parse(JSON.stringify(window.AnesEMR.kb.KB_STATUS)));

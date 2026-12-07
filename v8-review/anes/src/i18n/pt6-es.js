@@ -1,0 +1,38 @@
+/* Spanish — v6 texts: instruction sheet before surgery, follow-up after surgery. AI translation, not reviewed by a native speaker.
+   Clock times are given after "hora límite" / "hora de llegada" so that the article never has to agree with the hour (la 1:00 / las 2:00).
+   Wording avoids forms that change with the reader's gender. {d} = a date, {t} = a clock time, {n} = a telephone number. */
+Object.assign(PT_DICT.es, {
+  'u.insTitle': 'Sus instrucciones antes de la operación', 'u.insDate': 'Día de la operación: {d}', 'u.insArrive': 'Hora de llegada al hospital: {t}',
+  'u.insSched': 'Hora prevista de la operación: {t} aproximadamente (puede cambiar; el personal le avisará)', 'u.insPrev': '{t} del día anterior a la operación',
+  'u.insFastH': 'Comida y bebida',
+  'u.insHeavy': 'Comida completa, fritos o comida grasa: hora límite para comer, {t}', 'u.insLight': 'Comida ligera (por ejemplo, sopa de arroz o pan tostado), leche o leche de fórmula: hora límite, {t}', 'u.insBreast': 'Leche materna: hora límite, {t}',
+  'u.insClear': 'Agua, bebidas dulces claras, zumo sin pulpa, té o café solo: hora límite para beber, {t}', 'u.insNothing': 'Pasada esta hora ({t}): no coma ni beba nada',
+  'u.insDrinkOk': 'Pasar más tiempo sin beber no es más seguro. Siga tomando líquidos claros hasta la hora indicada.',
+  'u.insGlpNote': "Usted usa un medicamento GLP-1 (para la diabetes o para el peso). La comida permanece más tiempo en el estómago; por eso debe dejar de comer antes.", 'u.insGlpSolid': "Cualquier alimento, y la leche: hora límite para comer, {t}", 'u.insGlpSweet': "Bebidas claras con azúcar (bebidas dulces claras, zumo sin pulpa): hora límite, {t}", 'u.insGlpClear': "Agua, té o café solo sin azúcar: hora límite para beber, {t}",
+  'u.insMedH': 'Sus medicamentos', 'u.insMedCont': 'Tómelos como siempre, también la mañana de la operación (con un sorbo de agua)', 'u.insMedHold': 'No los tome la mañana de la operación', 'u.insMedStop': 'Suspéndalos antes de la operación',
+  'u.insMedFrom': 'suspender desde el {d}', 'u.insMedAsk': 'Siga las instrucciones especiales que le dio su médico. Pregunte si tiene dudas.', 'u.insMedNone': 'No hay que cambiar ningún medicamento habitual',
+  'u.insMedNote': 'No suspenda ningún otro medicamento por su cuenta y traiga todos sus medicamentos habituales el día de la operación. Los nombres aparecen como en la etiqueta.',
+  'u.insBeforeH': 'Antes del día de la operación', 'u.insSmoke': 'Deje de fumar y de beber alcohol. Cuanto antes, mejor.', 'u.insSick': 'Si tiene fiebre, tos, mocos o se encuentra mal, llame a la consulta antes del día de la operación.',
+  'u.insCpap': 'Traiga su aparato de CPAP.', 'u.insInhaler': 'Traiga sus inhaladores y úselos como siempre la mañana de la operación.',
+  'u.insHomeH': 'Vuelta a casa el mismo día', 'u.insEscort': 'Una persona adulta debe llevarle a casa y quedarse con usted la primera noche.',
+  'u.ins24h': 'Durante 24 horas después de la operación: no conduzca, no maneje máquinas, no firme documentos importantes y no beba alcohol ni fume.',
+  'u.insNumb': 'Si le durmieron una parte del cuerpo: proteja la zona dormida de la presión y de cosas muy calientes o muy frías.',
+  'u.insCallH': 'Después de la operación, llame al hospital si', 'u.insCall1': 'el dolor aumenta y el analgésico no le alivia', 'u.insCall2': 'vomita tanto que no puede beber ni comer', 'u.insCall3': 'no puede orinar', 'u.insCall4': 'la sangre empapa el apósito',
+  'u.insEmerg': 'Dificultad para respirar, dolor en el pecho o desmayo: llame al 1669 de inmediato.', 'u.insPhone': 'Consulta de anestesia, tel. {n} (número de ejemplo)',
+  'u.insFoot': 'Estas instrucciones se prepararon para usted. Si cambia la hora de la operación, el personal le dará las nuevas horas.', 'u.insBad': 'Este enlace de instrucciones no es válido. Pida uno nuevo al personal.',
+  'u.fuTitle': '¿Cómo se encuentra después de la operación?', 'u.fuIntro': 'Son unas pocas preguntas, unos 2 minutos. Sus respuestas llegan al personal de enfermería de anestesia.',
+  'u.fuDoneOk': 'Gracias. El equipo de anestesia ya tiene sus respuestas. Si más tarde algo le preocupa, llame al {n}.', 'u.fuDoneCall': 'Gracias. El personal de enfermería le llamará. Si empeora mientras espera, llame al {n} o al 1669.',
+  'u.fuUrgT': 'Necesita ayuda ahora', 'u.fuUrg': 'Esto puede ser peligroso. Llame al 1669 o vaya ahora al hospital más cercano. No espere a que le llamen.',
+  'fs.fa': 'Cómo se encuentra hoy', 'fs.fb': 'Después de la anestesia',
+  'fq.fPain': '¿Cuánto dolor tiene ahora en la herida o en la zona operada?', 'fo.fPain.none': 'Ningún dolor', 'fo.fPain.mild': 'Leve, se aguanta bien', 'fo.fPain.mod': 'Moderado', 'fo.fPain.sev': 'Fuerte',
+  'fq.fPainCtl': '¿El analgésico que le dieron baja el dolor hasta un nivel que puede aguantar?',
+  'fq.fNv': '¿Ha tenido náuseas o vómitos?', 'fo.fNv.none': 'No', 'fo.fNv.some': 'Náuseas, o vómitos una o dos veces', 'fo.fNv.cant': 'Vómitos repetidos, no retengo los líquidos',
+  'fq.fBleed': '¿Sangra la herida?', 'fo.fBleed.none': 'No', 'fo.fBleed.spot': 'Una mancha pequeña en el apósito', 'fo.fBleed.soak': 'La sangre empapa el apósito',
+  'fq.fFever': '¿Tiene fiebre (sensación de calor, escalofríos o temperatura de 38 °C o más)?',
+  'fq.fUrine': '¿Orina con normalidad?', 'fo.fUrine.ok': 'Con normalidad', 'fo.fUrine.hard': 'Con dificultad', 'fo.fUrine.none': 'Nada desde la operación',
+  'fq.fDizzy': '¿Tiene mucho sueño o mareo?', 'fo.fDizzy.none': 'No', 'fo.fDizzy.some': 'Un poco', 'fo.fDizzy.cant': 'Tanto que no puedo ponerme de pie',
+  'fq.fBreath': '¿Tiene dificultad para respirar, dolor en el pecho o hinchazón de la cara o los labios?', 'fq.fThroat': '¿Le duele tanto la garganta que le cuesta tragar, o tiene la voz muy ronca?',
+  'fq.fHead': '¿Tiene un dolor de cabeza que empeora al sentarse o ponerse de pie y mejora al acostarse?', 'fq.fNumb': '¿La parte que le durmieron (pierna, brazo u otra) sigue dormida o débil?',
+  'fq.fSat': '¿Cómo valora la atención de anestesia que recibió?', 'fo.fSat.good': 'Muy satisfactoria', 'fo.fSat.ok': 'Satisfactoria', 'fo.fSat.bad': 'Insatisfactoria',
+  'fq.fCall': '¿Quiere que le llame alguien de enfermería?', 'fq.fNote': '¿Quiere decir algo más al equipo de anestesia? (opcional)'
+});

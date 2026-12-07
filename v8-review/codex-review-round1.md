@@ -1,0 +1,7 @@
+- **WARNING — [src/adv8.js:105](/Users/tweeter042/Downloads/AnesEMR/v8-review/anes/src/adv8.js:105):** The diabetes advice tells patients to drink a sugary drink while fasting if they feel shaky or have glucose below 70, but doesn’t say to stop fasting instructions, contact the clinic urgently, or follow a clinician’s hypoglycemia plan. “Half a glass” also doesn’t reliably specify 15 g of carbohydrate. Give a clear, clinically reviewed action for suspected hypoglycemia during fasting, and align it with the hospital’s fasting instructions.
+
+- **WARNING — [src/adv8.js:175-176](/Users/tweeter042/Downloads/AnesEMR/v8-review/anes/src/adv8.js:175):** The nausea topic promises that the anesthesia team “will give” preventive medicine. That outcome is not guaranteed. Reword it to say the team will assess the history and discuss prevention.
+
+- **WARNING — [src/adv8.js:143-144](/Users/tweeter042/Downloads/AnesEMR/v8-review/anes/src/adv8.js:143):** The daily-alcohol topic advises against stopping suddenly because of withdrawal, but has no named source (`src: []`, `gen: true`) and no urgency guidance for someone at risk of severe withdrawal. Add a reviewed clinical source and direct patients to contact the care team promptly for an individualized plan.
+
+**VERDICT: REVISE**

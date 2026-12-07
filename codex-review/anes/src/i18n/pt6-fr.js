@@ -1,0 +1,38 @@
+/* French — v6 texts: instruction sheet before surgery, follow-up after surgery. AI translation, not reviewed by a native speaker.
+   Wording avoids forms that change with the reader's gender; the space before ? : ; ! is made non-breaking at install time.
+   {d} = a date, {t} = a clock time (or the "day before" phrase), {n} = a telephone number. */
+Object.assign(PT_DICT.fr, {
+  'u.insTitle': "Vos consignes avant l'opération", 'u.insDate': "Jour de l'opération : {d}", 'u.insArrive': "Arrivez à l'hôpital à {t}",
+  'u.insSched': "L'opération est prévue vers {t} (l'heure peut changer ; le personnel vous préviendra)", 'u.insPrev': "{t} la veille de l'opération",
+  'u.insFastH': "Manger et boire",
+  'u.insHeavy': "Repas complet, aliments frits ou gras : vous pouvez manger jusqu'à {t}", 'u.insLight': "Repas léger (par exemple soupe de riz ou pain grillé), lait ou lait infantile : jusqu'à {t}", 'u.insBreast': "Lait maternel : jusqu'à {t}",
+  'u.insClear': "Eau, boissons sucrées claires, jus sans pulpe, thé ou café noir : vous pouvez boire jusqu'à {t}", 'u.insNothing': "Après {t} : ne plus rien manger ni boire",
+  'u.insDrinkOk': "Rester plus longtemps sans boire n'apporte pas plus de sécurité. Continuez à boire des liquides clairs jusqu'à l'heure indiquée.",
+  'u.insGlpNote': "Vous prenez un médicament de type GLP-1 (pour le diabète ou pour le poids). Les aliments restent plus longtemps dans l'estomac : il faut donc arrêter de manger plus tôt.", 'u.insGlpSolid': "Tout aliment, et le lait : vous pouvez manger jusqu'à {t}", 'u.insGlpSweet': "Boissons claires sucrées (boissons sucrées claires, jus sans pulpe) : vous pouvez boire jusqu'à {t}", 'u.insGlpClear': "Eau, thé ou café noir sans sucre : vous pouvez boire jusqu'à {t}",
+  'u.insMedH': "Vos médicaments", 'u.insMedCont': "À prendre comme d'habitude, y compris le matin de l'opération (avec une gorgée d'eau)", 'u.insMedHold': "À ne pas prendre le matin de l'opération", 'u.insMedStop': "À arrêter avant l'opération",
+  'u.insMedFrom': "arrêt à partir du {d}", 'u.insMedAsk': "Suivez les consignes particulières données par votre médecin. En cas de doute, demandez.", 'u.insMedNone': "Aucun médicament habituel à modifier",
+  'u.insMedNote': "N'arrêtez aucun autre médicament de vous-même et apportez tous vos médicaments habituels le jour de l'opération. Les noms sont écrits comme sur l'étiquette.",
+  'u.insBeforeH': "Avant le jour de l'opération", 'u.insSmoke': "Arrêtez de fumer et de boire de l'alcool. Le plus tôt est le mieux.", 'u.insSick': "En cas de fièvre, de toux, de nez qui coule ou de malaise, téléphonez à la consultation avant le jour de l'opération.",
+  'u.insCpap': "Apportez votre appareil de PPC (CPAP).", 'u.insInhaler': "Apportez vos inhalateurs et utilisez-les comme d'habitude le matin de l'opération.",
+  'u.insHomeH': "Retour à la maison le jour même", 'u.insEscort': "Une personne adulte doit vous raccompagner et rester avec vous la première nuit.",
+  'u.ins24h': "Pendant 24 heures après l'opération : ne conduisez pas, n'utilisez pas de machines, ne signez pas de documents importants, ne buvez pas d'alcool et ne fumez pas.",
+  'u.insNumb': "Si une partie du corps a été endormie : protégez la zone endormie des pressions et de ce qui est très chaud ou très froid.",
+  'u.insCallH': "Après l'opération, téléphonez à l'hôpital si", 'u.insCall1': "la douleur augmente et le médicament contre la douleur ne soulage pas", 'u.insCall2': "vous vomissez au point de ne plus pouvoir boire ni manger", 'u.insCall3': "vous n'arrivez pas à uriner", 'u.insCall4': "le sang traverse le pansement",
+  'u.insEmerg': "Difficulté à respirer, douleur dans la poitrine ou perte de connaissance : appelez le 1669 tout de suite.", 'u.insPhone': "Consultation d'anesthésie, tél. {n} (numéro d'exemple)",
+  'u.insFoot': "Ces consignes ont été préparées pour vous. Si l'heure de l'opération change, le personnel vous donnera de nouveaux horaires.", 'u.insBad': "Ce lien de consignes n'est pas valable. Demandez-en un nouveau au personnel.",
+  'u.fuTitle': "Comment allez-vous après l'opération ?", 'u.fuIntro': "Quelques questions courtes, environ 2 minutes. Vos réponses sont transmises à l'équipe infirmière d'anesthésie.",
+  'u.fuDoneOk': "Merci. L'équipe d'anesthésie a reçu vos réponses. Si quelque chose vous inquiète plus tard, appelez le {n}.", 'u.fuDoneCall': "Merci. Un membre de l'équipe infirmière va vous rappeler. Si votre état s'aggrave en attendant, appelez le {n} ou le 1669.",
+  'u.fuUrgT': "Vous avez besoin d'aide maintenant", 'u.fuUrg': "Cela peut être dangereux. Appelez le 1669 ou allez tout de suite à l'hôpital le plus proche. N'attendez pas qu'on vous rappelle.",
+  'fs.fa': "Comment vous allez aujourd'hui", 'fs.fb': "Après l'anesthésie",
+  'fq.fPain': "Quelle douleur avez-vous maintenant à la plaie ou à l'endroit opéré ?", 'fo.fPain.none': "Aucune douleur", 'fo.fPain.mild': "Légère, facile à supporter", 'fo.fPain.mod': "Modérée", 'fo.fPain.sev': "Forte",
+  'fq.fPainCtl': "Le médicament contre la douleur qu'on vous a donné ramène-t-il la douleur à un niveau supportable ?",
+  'fq.fNv': "Avez-vous eu des nausées ou des vomissements ?", 'fo.fNv.none': "Non", 'fo.fNv.some': "Des nausées, ou un ou deux vomissements", 'fo.fNv.cant': "Des vomissements répétés, je ne garde pas les boissons",
+  'fq.fBleed': "La plaie saigne-t-elle ?", 'fo.fBleed.none': "Non", 'fo.fBleed.spot': "Une petite tache sur le pansement", 'fo.fBleed.soak': "Le sang traverse le pansement",
+  'fq.fFever': "Avez-vous de la fièvre (sensation de chaleur, frissons ou température de 38 °C ou plus) ?",
+  'fq.fUrine': "Urinez-vous normalement ?", 'fo.fUrine.ok': "Normalement", 'fo.fUrine.hard': "Avec difficulté", 'fo.fUrine.none': "Pas du tout depuis l'opération",
+  'fq.fDizzy': "Avez-vous une somnolence ou des vertiges ?", 'fo.fDizzy.none': "Non", 'fo.fDizzy.some': "Un peu", 'fo.fDizzy.cant': "Au point de ne pas pouvoir me lever",
+  'fq.fBreath': "Avez-vous du mal à respirer, une douleur dans la poitrine ou un gonflement du visage ou des lèvres ?", 'fq.fThroat': "Avez-vous mal à la gorge au point d'avoir du mal à avaler, ou la voix très enrouée ?",
+  'fq.fHead': "Avez-vous un mal de tête qui augmente en position assise ou debout et diminue en position allongée ?", 'fq.fNumb': "La partie endormie (jambe, bras ou autre) est-elle encore engourdie ou faible ?",
+  'fq.fSat': "Que pensez-vous de votre prise en charge en anesthésie ?", 'fo.fSat.good': "Très satisfaisante", 'fo.fSat.ok': "Satisfaisante", 'fo.fSat.bad': "Pas satisfaisante",
+  'fq.fCall': "Souhaitez-vous qu'un membre de l'équipe infirmière vous téléphone ?", 'fq.fNote': "Souhaitez-vous dire autre chose à l'équipe d'anesthésie ? (facultatif)"
+});

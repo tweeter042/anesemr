@@ -1,0 +1,38 @@
+/* Vietnamese — v6 texts: instruction sheet before surgery, follow-up after surgery. AI translation, not reviewed by a native speaker.
+   The reader is addressed as "quý vị"; yes/no questions are phrased "có … không" so that Có / Không answer them.
+   {d} = a date, {t} = a clock time (or the "day before" phrase), {n} = a telephone number. */
+Object.assign(PT_DICT.vi, {
+  'u.insTitle': 'Hướng dẫn trước phẫu thuật dành cho quý vị', 'u.insDate': 'Ngày phẫu thuật: {d}', 'u.insArrive': 'Có mặt tại bệnh viện lúc {t}',
+  'u.insSched': 'Giờ phẫu thuật dự kiến khoảng {t} (có thể thay đổi; nhân viên sẽ báo cho quý vị)', 'u.insPrev': '{t} của ngày trước ngày phẫu thuật',
+  'u.insFastH': 'Ăn và uống',
+  'u.insHeavy': 'Bữa ăn chính, đồ chiên rán hoặc nhiều dầu mỡ: được ăn đến {t}', 'u.insLight': 'Bữa ăn nhẹ (như cháo, bánh mì), sữa hoặc sữa công thức: đến {t}', 'u.insBreast': 'Sữa mẹ: đến {t}',
+  'u.insClear': 'Nước lọc, nước ngọt trong, nước trái cây không có xác, trà hoặc cà phê đen: được uống đến {t}', 'u.insNothing': 'Sau {t}: không ăn, không uống bất cứ thứ gì',
+  'u.insDrinkOk': 'Nhịn uống lâu hơn không làm quý vị an toàn hơn. Hãy tiếp tục uống nước trong cho đến giờ ghi ở trên.',
+  'u.insGlpNote': "Quý vị đang dùng thuốc nhóm GLP-1 (thuốc tiểu đường hoặc thuốc giảm cân). Thức ăn sẽ ở lại trong dạ dày lâu hơn, vì vậy quý vị cần ngừng ăn sớm hơn.", 'u.insGlpSolid': "Mọi loại thức ăn và sữa: được ăn đến {t}", 'u.insGlpSweet': "Đồ uống trong có đường (nước ngọt trong, nước trái cây không có xác): được uống đến {t}", 'u.insGlpClear': "Nước lọc, trà hoặc cà phê đen không đường: được uống đến {t}",
+  'u.insMedH': 'Thuốc của quý vị', 'u.insMedCont': 'Uống như thường lệ, kể cả sáng ngày phẫu thuật (với một ngụm nước nhỏ)', 'u.insMedHold': 'Không dùng vào sáng ngày phẫu thuật', 'u.insMedStop': 'Ngừng trước phẫu thuật',
+  'u.insMedFrom': 'ngừng từ {d}', 'u.insMedAsk': 'Làm theo hướng dẫn riêng mà bác sĩ đã dặn. Hãy hỏi lại nếu quý vị chưa rõ.', 'u.insMedNone': 'Không có thuốc dùng thường xuyên nào cần thay đổi',
+  'u.insMedNote': 'Đừng tự ý ngừng thuốc nào khác, và mang theo tất cả thuốc đang dùng thường xuyên vào ngày phẫu thuật. Tên thuốc được ghi theo tên trên nhãn.',
+  'u.insBeforeH': 'Trước ngày phẫu thuật', 'u.insSmoke': 'Ngừng hút thuốc và uống rượu bia. Ngừng càng sớm càng tốt.', 'u.insSick': 'Nếu quý vị bị sốt, ho, sổ mũi hoặc thấy không khỏe, hãy gọi điện cho phòng khám trước ngày phẫu thuật.',
+  'u.insCpap': 'Mang theo máy CPAP của quý vị.', 'u.insInhaler': 'Mang theo thuốc xịt, thuốc hít và dùng như thường lệ vào sáng ngày phẫu thuật.',
+  'u.insHomeH': 'Về nhà trong ngày', 'u.insEscort': 'Phải có một người lớn đưa quý vị về nhà và ở cùng quý vị trong đêm đầu tiên.',
+  'u.ins24h': 'Trong 24 giờ sau phẫu thuật: không lái xe, không vận hành máy móc, không ký giấy tờ quan trọng, không uống rượu bia và không hút thuốc.',
+  'u.insNumb': 'Nếu quý vị được gây tê một phần cơ thể: giữ cho vùng còn tê không bị đè ép và không chạm vào vật quá nóng hoặc quá lạnh.',
+  'u.insCallH': 'Sau phẫu thuật, hãy gọi điện cho bệnh viện nếu', 'u.insCall1': 'đau tăng lên và thuốc giảm đau không có tác dụng', 'u.insCall2': 'nôn nhiều đến mức không uống hoặc ăn được', 'u.insCall3': 'không đi tiểu được', 'u.insCall4': 'máu thấm ướt băng vết mổ',
+  'u.insEmerg': 'Khó thở, đau tức ngực hoặc ngất: gọi 1669 ngay.', 'u.insPhone': 'Phòng khám gây mê, điện thoại {n} (số ví dụ)',
+  'u.insFoot': 'Hướng dẫn này được soạn riêng cho quý vị. Nếu giờ phẫu thuật thay đổi, nhân viên sẽ báo giờ mới cho quý vị.', 'u.insBad': 'Đường liên kết hướng dẫn không hợp lệ. Vui lòng xin nhân viên một đường liên kết mới.',
+  'u.fuTitle': 'Quý vị thấy thế nào sau phẫu thuật?', 'u.fuIntro': 'Vài câu hỏi ngắn, mất khoảng 2 phút. Câu trả lời của quý vị sẽ được gửi đến điều dưỡng gây mê.',
+  'u.fuDoneOk': 'Xin cảm ơn. Nhóm gây mê đã nhận được câu trả lời của quý vị. Nếu sau này có điều gì làm quý vị lo lắng, hãy gọi {n}.', 'u.fuDoneCall': 'Xin cảm ơn. Điều dưỡng sẽ gọi lại cho quý vị. Nếu trong lúc chờ quý vị thấy nặng hơn, hãy gọi {n} hoặc 1669.',
+  'u.fuUrgT': 'Quý vị cần được giúp đỡ ngay', 'u.fuUrg': 'Tình trạng này có thể nguy hiểm. Hãy gọi 1669 hoặc đến bệnh viện gần nhất ngay. Đừng chờ điều dưỡng gọi lại.',
+  'fs.fa': 'Tình trạng của quý vị hôm nay', 'fs.fb': 'Sau khi gây mê, gây tê',
+  'fq.fPain': 'Hiện giờ vết mổ hoặc vùng phẫu thuật của quý vị đau đến mức nào?', 'fo.fPain.none': 'Không đau', 'fo.fPain.mild': 'Đau nhẹ, chịu được', 'fo.fPain.mod': 'Đau vừa', 'fo.fPain.sev': 'Đau nhiều',
+  'fq.fPainCtl': 'Thuốc giảm đau được cấp có giúp quý vị bớt đau đến mức chịu được không?',
+  'fq.fNv': 'Quý vị có buồn nôn hoặc nôn không?', 'fo.fNv.none': 'Không có', 'fo.fNv.some': 'Buồn nôn, hoặc nôn 1–2 lần', 'fo.fNv.cant': 'Nôn nhiều lần, không uống nước được',
+  'fq.fBleed': 'Vết mổ có chảy máu không?', 'fo.fBleed.none': 'Không chảy máu', 'fo.fBleed.spot': 'Thấm một ít ra băng', 'fo.fBleed.soak': 'Máu thấm ướt băng',
+  'fq.fFever': 'Quý vị có bị sốt (người nóng, rét run, hoặc đo được từ 38 °C trở lên) không?',
+  'fq.fUrine': 'Quý vị có đi tiểu bình thường không?', 'fo.fUrine.ok': 'Bình thường', 'fo.fUrine.hard': 'Tiểu khó', 'fo.fUrine.none': 'Chưa đi tiểu được lần nào từ sau phẫu thuật',
+  'fq.fDizzy': 'Quý vị có buồn ngủ lơ mơ hoặc chóng mặt không?', 'fo.fDizzy.none': 'Không có', 'fo.fDizzy.some': 'Hơi hơi', 'fo.fDizzy.cant': 'Nhiều đến mức không đứng dậy được',
+  'fq.fBreath': 'Quý vị có khó thở, đau tức ngực, hoặc sưng mặt, sưng môi không?', 'fq.fThroat': 'Quý vị có đau họng đến mức khó nuốt, hoặc khàn tiếng nhiều không?',
+  'fq.fHead': 'Quý vị có bị đau đầu tăng lên khi ngồi hoặc đứng và giảm khi nằm không?', 'fq.fNumb': 'Vùng được gây tê (chân, tay hoặc vùng khác) có còn tê hoặc yếu không?',
+  'fq.fSat': 'Quý vị hài lòng đến mức nào với việc chăm sóc gây mê?', 'fo.fSat.good': 'Rất hài lòng', 'fo.fSat.ok': 'Hài lòng', 'fo.fSat.bad': 'Không hài lòng',
+  'fq.fCall': 'Quý vị có muốn điều dưỡng gọi điện cho quý vị không?', 'fq.fNote': 'Quý vị có điều gì khác muốn nói với nhóm gây mê không? (không bắt buộc)'
+});
