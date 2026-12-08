@@ -111,6 +111,17 @@ build.py concatenates the files below, in this order, into one script inside dis
 - src/app.js              shell, navigation, actions, test hooks (window.AnesEMR.kb, .v4, .v5, .v6, .v7, .v8, .login, .logout, .patient)
 - src/styles.css          light minimal theme; desktop sidebar ≥ 1024, tablet icon rail 641–1023, phone drawer + bottom bar ≤ 640
 - src/index.template.html page skeleton; `/*__BOOT__*/` is replaced by Code.gs with the link's parameters (must appear exactly once)
+- src/v10.js, abx10.js    v10: positions and surgical-site picture, airway devices, fluids, monitoring, APS methods, one OR system filtered by
+  place, Premium system, antibiotic prophylaxis (abx10.js), diagnosis from the surgical team, local-anesthesia cases.
+- src/h10.js              v10: Brugada (lists, alert, ECG templates), mechanical circulatory support, the sample patients P105–P167
+  (h10Seed, called before the v6 pass) and the patients a user adds (kept in localStorage, key anesemr.userSamples.v10).
+- src/cp10.js             v10: chronic pain questionnaire answered by the patient through a QR link (`?c=1o` outpatient, `?c=1i` inpatient).
+  gas/Code.gs passes `c` and keeps `kind: 'cp'`, so Code.gs changed in v10.
+- src/info10.js           v10: SCALE_INFO (what each scale measures, how to read it, its source), the "about this scale" fold under every
+  scored field, and srcLinkHTML, which gives every source on the reference page a link.
+- src/k10.js              v10: the six systems of the proposals page: sedation outside the OR (`nora`), labour analgesia (`labour`), team
+  allocation (`team`, rules in db.team.rules, edited by the administrator), anemia before surgery (`anemia`), the equipment register
+  (`equip`) and the crisis drill log (`drills`), the last two inside the quality system. kSeedPre adds people before the v6 pass.
 - gas/Code.gs             doGet (serves the page, passes validated link parameters) and the questionnaire store: qPut, qList, qGet
 - gas/appsscript.json     manifest (web app: execute as the deploying user, anyone can open)
 
