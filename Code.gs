@@ -27,6 +27,8 @@ function doGet(e) {
          f = follow-up after surgery: "1" plus letters for the technique (s spinal/epidural, b nerve block, g airway device) */
   if (/^1[0-9a-z]{9,57}$/.test(p.i || '')) boot.i = p.i;
   if (/^1[sbg]{0,3}$/.test(p.f || '')) boot.f = p.f;
+  /* v10: c = chronic pain questionnaire answered by the patient: "1o" outpatient, "1i" inpatient */
+  if (/^1[oi]$/.test(p.c || '')) boot.c = p.c;
   var html = HtmlService.createHtmlOutputFromFile('Index').getContent()
     .replace('/*__BOOT__*/', 'window.__BOOT__=' + JSON.stringify(boot) + ';');
   return HtmlService.createHtmlOutput(html)
@@ -45,6 +47,7 @@ function qPut(json) {
   if (!r || !/^[A-Z0-9]{4,10}$/.test(r.code || '') || !/^P\d{1,4}$/.test(r.pid || '') || !r.ans || typeof r.ans !== 'object') return { ok: false, err: 'shape' };
   var rec = { code: r.code, pid: r.pid, at: new Date().toISOString(), ods: r.ods ? 1 : 0, lang: LANGS.indexOf(r.lang) >= 0 ? r.lang : 'th', via: r.via === 'kiosk' ? 'kiosk' : 'phone', ans: cleanAns_(r.ans) };
   if (r.kind === 'fu') rec.kind = 'fu';   // v6: follow-up after surgery (same store, same limits)
+  if (r.kind === 'cp') { rec.kind = 'cp'; rec.set = r.set === 'i' ? 'i' : 'o'; }   // v10: chronic pain questionnaire (same store, same limits)
   var body = JSON.stringify(rec);
   if (bytes_(body) > Q_BYTES) return { ok: false, err: 'size' };
   var lock = LockService.getScriptLock();
