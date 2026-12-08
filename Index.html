@@ -1447,6 +1447,59 @@ tr.sel td{background:#eef4ff}
 /* fields never spill out of their box */
 .fld,.fc{min-width:0} .fc .in{max-width:100%} .frow{flex-wrap:wrap} .tblwrap{max-width:100%;overflow-x:auto}
 
+/* ===== v9.1 ===== */
+/* folded help: one small "i" line instead of a paragraph under every field */
+.hlp{margin-top:4px;max-width:80ch}
+.hlp>summary{display:inline-flex;align-items:center;gap:5px;cursor:pointer;list-style:none;font-size:12.5px;color:var(--ink2);padding:2px 8px 2px 2px;border-radius:999px;min-height:24px}
+.hlp>summary::-webkit-details-marker{display:none}
+.hlp>summary:hover{background:var(--line2)} .hlp>summary:focus-visible{outline:2px solid var(--pri);outline-offset:1px}
+.hlp-i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--info-w,#e0f2fe);color:var(--info,#075985);font-weight:700;font-size:12px;font-style:normal;font-family:Georgia,serif}
+.hlp[open]>summary .hlp-t{font-weight:600}
+.hlp .help,.hlp .sec-intro{margin-top:3px}
+.hlp.gn>.gnote{margin-top:4px}
+/* long pick lists: chosen and commonest first */
+.chips.clp>.chip:not(.on):not(.m):nth-child(n+9){display:none}
+.cgroups.clp .cgrp .chip:not(.on):not(.m):nth-child(n+4){display:none}
+.pick-all{margin-top:6px}
+/* ICD search picker */
+.icdp{display:grid;gap:6px;max-width:720px}
+.icdp .icd-q{max-width:520px}
+.icd-sel .chip.on::before{content:none}
+.icd-sug{display:grid;gap:4px}
+.icd-res{display:grid;gap:2px;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:var(--r);padding:4px;background:#fff;max-width:720px}
+.icd-hit{display:flex;gap:10px;align-items:baseline;text-align:left;border:0;background:none;padding:7px 9px;border-radius:6px;cursor:pointer;font:inherit;min-height:36px}
+.icd-hit:hover,.icd-hit:focus-visible{background:var(--pri-w)} .icd-hit b{min-width:58px;color:var(--pri-d)}
+/* fee: where the units come from */
+.v91-feebar{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:2px 0 6px;max-width:640px}
+.v91-feebar span{display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;min-width:14px}
+.v91-feekey{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:0 0 10px;padding:0;font-size:12.5px;color:var(--ink2)}
+.v91-feekey i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+/* growth: percentile bar and banner strip */
+.v91-pbar{display:block;position:relative;height:8px;border-radius:4px;margin:5px 0 1px;background:linear-gradient(90deg,#dc2626 0 3%,#f59e0b 3% 10%,#22c55e 10% 90%,#f59e0b 90% 97%,#dc2626 97% 100%)}
+.v91-pbar i{position:absolute;top:-4px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px #fff}
+.v91-pbar-x{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink2)}
+.v9-gr.na{background:var(--line2)}
+.v91-gstrip{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;padding:6px 10px;border-radius:var(--r);background:#ecfdf5;color:#065f46;font-size:13.5px}
+.v91-gstrip .ic{width:18px;height:18px} .v91-gstrip .fl-l{font-weight:600}
+.v91-gs b{font-size:14.5px}
+/* severity per complication */
+.v91-sev{display:grid;gap:6px;max-width:640px}
+.v91-sevrow{display:grid;grid-template-columns:1fr minmax(180px,260px);gap:10px;align-items:center}
+@media (max-width:560px){.v91-sevrow{grid-template-columns:1fr}}
+/* colour icons in the menu, the system tiles and page tabs */
+.nav-i .ic,.systile .ic,.bnav .ic{--c:#0e7490;--b:#cffafe;color:var(--c);background:var(--b);border-radius:8px;padding:4px;box-sizing:content-box}
+.systile{grid-template-columns:38px 1fr}
+.systile .ic{padding:6px;border-radius:10px}
+.nav-i.on .ic{box-shadow:0 0 0 2px var(--c)}
+.i-clip,.i-clipok,.i-list,.i-log,.i-book{--c:#6d28d9!important;--b:#ede9fe!important}
+.i-steth,.i-pulse,.i-drop{--c:#be185d!important;--b:#fce7f3!important}
+.i-bolt,.i-alert,.i-bulb,.i-coin{--c:#b45309!important;--b:#fef3c7!important}
+.i-shield,.i-flask,.i-chartl,.i-growth{--c:#15803d!important;--b:#dcfce7!important}
+.i-bed,.i-users,.i-chat,.i-call,.i-phone,.i-card{--c:#1d4ed8!important;--b:#dbeafe!important}
+.i-wave,.i-baby{--c:#c2410c!important;--b:#ffedd5!important}
+.i-wrench,.i-lock,.i-cap{--c:#475569!important;--b:#e2e8f0!important}
+@media print{.hlp,.pick-all,.icd-q,.icd-res,.icd-sug{display:none!important}}
+
 </style>
 </head>
 <body>
@@ -1588,7 +1641,7 @@ const MME = { 'Morphine (oral)': 1, 'Oxycodone': 1.5, 'Codeine': 0.15, 'Tramadol
 const S = {
   lang: 'th',
   plang: null,  // v5: the patient's language while the patient questionnaire is open (never saved with the staff preferences)
-  guide: true,
+  guide: false,   /* v9.1: help is folded behind a small button unless guide mode is switched on */
   role: 'staff',
   user: null,   // signed-in user (v4)
   sys: null,    // system chosen after sign-in (v4)
@@ -1706,23 +1759,29 @@ function secHTML(fi, s) {
   const prog = fi.ro ? null : secProgress(fi, s);
   return `<section class="sec" id="sec-${fi.id}-${s.id}" data-sec="${s.id}">
     <header class="sec-h"><h3>${SEC_ICON[s.id] ? ico(SEC_ICON[s.id]) : ''}${tx(s.title)}</h3>${s.src ? `<span class="src">${tx(s.src)}</span>` : ''}${prog && prog.total ? `<span class="sec-count" title="${T('กรอกแล้ว', 'Filled')}">${prog.filled}/${prog.total}</span>` : ''}</header>
-    ${S.guide && s.intro && !fi.ro ? `<p class="sec-intro">${tx(s.intro)}</p>` : ''}
+    ${s.intro && !fi.ro ? hlpHTML(tx(s.intro), 'sec-intro') : ''}
     <div class="fields">${s.f.map(f => fieldHTML(fi, f)).join('')}</div>
   </section>`;
 }
 
+/* v9.1: explanatory text is folded behind a small "i" button; guide mode opens every one of them */
+function hlpHTML(html, cls) { return `<details class="hlp"${S.guide ? ' open' : ''}><summary><span class="hlp-i" aria-hidden="true">i</span><span class="hlp-t">${T('คำอธิบาย', 'Help')}</span></summary><p class="${cls || 'help'}">${html}</p></details>`; }
+/* v9.1: a long list of choices shows only what is chosen, with a search box and a "show all" button (S.pick remembers which lists are open) */
+const PICK_MIN = 24;
+const pickOpen = k => !!(S.pick && S.pick[k]);
+const pickBtn = (k, n) => `<button type="button" class="btn sm ghost pick-all" data-act="pickAll" data-pk="${k}" aria-expanded="${pickOpen(k)}">${pickOpen(k) ? T('ย่อรายการ', 'Show chosen only') : T(`ดูทั้งหมด ${n} รายการ`, `Show all ${n}`)}</button>`;
 function getV(fi, f) { return f.get ? f.get(fi.rec, fi.ctx) : fi.rec[f.k]; }
 function setV(fi, f, v) { if (f.set) f.set(fi.rec, fi.ctx, v); else fi.rec[f.k] = v; }
 const visible = (fi, f) => !f.w || f.w(fi.rec, fi.ctx);
 
 function fieldHTML(fi, f) {
   if (!visible(fi, f)) return '';
-  if (f.t === 'sub') return `<h4 class="sub-h">${tx(f.l)}</h4>${S.guide && f.h && !fi.ro ? `<p class="help">${tx(f.h)}</p>` : ''}`;
+  if (f.t === 'sub') return `<h4 class="sub-h">${tx(f.l)}</h4>${f.h && !fi.ro ? hlpHTML(tx(f.h)) : ''}`;
   if (f.t === 'row') return `<div class="frow">${f.f.map(x => fieldHTML(fi, x)).join('')}</div>`;
-  if (f.t === 'note') return S.guide && !fi.ro ? `<div class="gnote">${tx(f.l)}</div>` : '';
+  if (f.t === 'note') return !fi.ro ? `<details class="hlp gn"${S.guide ? ' open' : ''}><summary><span class="hlp-i" aria-hidden="true">i</span><span class="hlp-t">${T('หมายเหตุ', 'Note')}</span></summary><div class="gnote">${tx(f.l)}</div></details>` : '';
   const v = getV(fi, f);
   const lab = f.l ? `<label class="fl" ${f.k ? `for="${fi.id}-${f.k}"` : ''}>${tx(f.l)}${f.req && !fi.ro ? ' <span class="req" aria-label="required">*</span>' : ''}${f.src ? ` <span class="src">${tx(f.src)}</span>` : ''}</label>` : '';
-  const help = S.guide && f.h && !fi.ro ? `<p class="help">${tx(f.h)}</p>` : '';
+  const help = f.h && !fi.ro ? hlpHTML(tx(f.h)) : '';
   const ctl = fi.ro ? roHTML(fi, f, v) : ctlHTML(fi, f, v);
   const wide = ['table', 'checks', 'score', 'html', 'pics'].includes(f.t) || f.wide;
   return `<div class="fld${wide ? ' wide' : ''}${f.cls ? ' ' + f.cls : ''}" data-fk="${f.k || ''}">${lab}<div class="fc">${ctl}${help}</div></div>`;
@@ -1738,7 +1797,7 @@ function ctlHTML(fi, f, v0) {
     case 'num': return `<span class="unit"><input class="in num" id="${id}" data-k="${f.k}" type="number" inputmode="decimal" step="any" value="${esc(v)}"${ph}>${f.unit ? `<span>${tx(f.unit)}</span>` : ''}</span>`;
     case 'date': return `<input class="in" id="${id}" data-k="${f.k}" type="date" value="${esc(v)}">`;
     case 'time': return `<span class="tnow"><input class="in" id="${id}" data-k="${f.k}" type="time" value="${esc(v)}">${f.now !== false ? `<button type="button" class="btn sm ghost" data-now="${f.k}">${T('เวลานี้', 'Now')}</button>` : ''}</span>`;
-    case 'select': return `<select class="in" id="${id}" data-k="${f.k}"><option value="">${T('— เลือก —', '— Select —')}</option>${(f.o || []).map(opt).map(o => `<option value="${esc(o.v)}"${o.v === v ? ' selected' : ''}>${esc(o.l)}</option>`).join('')}</select>`;
+    case 'select': return `<select class="in" id="${id}" data-k="${f.k}"><option value="">${T('— เลือก —', '— Select —')}</option>${(f.o || []).map(opt).map(o => `<option value="${esc(o.v)}"${o.v === v ? ' selected' : ''}>${esc(o.l)}</option>`).join('')}${!isEmpty(v) && typeof v === 'string' && !(f.o || []).map(opt).some(o => o.v === v) ? `<option value="${esc(v)}" selected>${esc(v)}</option>` : ''}</select>`;
     case 'radio': {
       if (f.min) {
         const m = f.min(fi.rec, fi.ctx);
@@ -1763,11 +1822,12 @@ function ctlHTML(fi, f, v0) {
       const arr = Array.isArray(v) ? v : [];
       if (f.groups) {
         const chip = o => `<button type="button" class="chip${arr.includes(o.v) ? ' on' : ''}" aria-pressed="${arr.includes(o.v)}" data-chip data-k="${f.k}" data-v="${esc(o.v)}">${esc(o.l)}</button>`;
-        return `<input class="in chipfilter" type="search" placeholder="${T('พิมพ์เพื่อค้นหาในรายการ...', 'Type to filter this list...')}" aria-label="${T('ค้นหา', 'Filter')}"><div class="cgroups">${f.groups.map(g => `<div class="cgrp"><p class="cgrp-h">${tx(g.l)}<span>${g.o.filter(x => arr.includes(opt(x).v)).length || ''}</span></p><div class="chips" role="group">${g.o.map(opt).map(chip).join('')}</div></div>`).join('')}${f.other ? `<div class="cgrp"><div class="chips">${chip({ v: 'Other', l: T('อื่น ๆ', 'Other') })}</div></div>` : ''}</div>`
+        const nAll = f.groups.reduce((n, g) => n + g.o.length, 0), big = nAll > PICK_MIN;
+        return `<input class="in chipfilter" type="search" placeholder="${T('พิมพ์เพื่อค้นหาในรายการ...', 'Type to filter this list...')}" aria-label="${T('ค้นหา', 'Filter')}"><div class="cgroups${big && !pickOpen(f.k) ? ' clp' : ''}">${f.groups.map(g => `<div class="cgrp"><p class="cgrp-h">${tx(g.l)}<span>${g.o.filter(x => arr.includes(opt(x).v)).length || ''}</span></p><div class="chips" role="group">${g.o.map(opt).map(chip).join('')}</div></div>`).join('')}${f.other ? `<div class="cgrp"><div class="chips">${chip({ v: 'Other', l: T('อื่น ๆ', 'Other') })}</div></div>` : ''}</div>${big ? pickBtn(f.k, nAll) : ''}`
           + (f.other && arr.includes('Other') ? `<input class="in mt" data-k="${f.k}_other" value="${esc(fi.rec[f.k + '_other'])}" placeholder="${T('ระบุ...', 'Specify...')}">` : '');
       }
       const opts = (f.normal ? [{ v: 'Normal', th: 'ปกติ', en: 'Normal' }] : []).concat(f.o || []).concat(f.other ? [{ v: 'Other', th: 'อื่น ๆ', en: 'Other' }] : []);
-      return (opts.length > 18 ? `<input class="in chipfilter" type="search" placeholder="${T('พิมพ์เพื่อค้นหาในรายการ...', 'Type to filter this list...')}" aria-label="${T('ค้นหา', 'Filter')}">` : '') + `<div class="chips" role="group">${opts.map(opt).map(o => `<button type="button" class="chip${arr.includes(o.v) ? ' on' : ''}${o.v === 'Normal' ? ' norm' : ''}${f.lock && f.lock(o.v) ? ' locked' : ''}" aria-pressed="${arr.includes(o.v)}" data-chip data-k="${f.k}" data-v="${esc(o.v)}"${f.lock && f.lock(o.v) ? ' disabled' : ''}>${esc(o.l)}${f.tag ? ` <small class="chip-tag">${esc(f.tag(o.v))}</small>` : ''}</button>`).join('')}</div>`
+      return (opts.length > 18 ? `<input class="in chipfilter" type="search" placeholder="${T('พิมพ์เพื่อค้นหาในรายการ...', 'Type to filter this list...')}" aria-label="${T('ค้นหา', 'Filter')}">` : '') + `<div class="chips${opts.length > PICK_MIN && !pickOpen(f.k) ? ' clp' : ''}" role="group">${opts.map(opt).map(o => `<button type="button" class="chip${arr.includes(o.v) ? ' on' : ''}${o.v === 'Normal' ? ' norm' : ''}${f.lock && f.lock(o.v) ? ' locked' : ''}" aria-pressed="${arr.includes(o.v)}" data-chip data-k="${f.k}" data-v="${esc(o.v)}"${f.lock && f.lock(o.v) ? ' disabled' : ''}>${esc(o.l)}${f.tag ? ` <small class="chip-tag">${esc(f.tag(o.v))}</small>` : ''}</button>`).join('')}</div>${opts.length > PICK_MIN ? pickBtn(f.k, opts.length) : ''}`
         + (f.other && arr.includes('Other') ? `<input class="in mt" data-k="${f.k}_other" value="${esc(fi.rec[f.k + '_other'])}" placeholder="${T('ระบุ...', 'Specify...')}">` : '')
         + (f.d ? f.d.filter(x => !x.w || x.w(fi.rec, fi.ctx)).map(x => `<div class="subf">${fieldHTML(fi, x)}</div>`).join('') : '');
     }
@@ -1978,7 +2038,8 @@ document.addEventListener('input', e => {
   const el = e.target;
   if (el.classList.contains('chipfilter')) {
     const q = el.value.trim().toLowerCase();
-    $$('.chip', el.nextElementSibling).forEach(c => { c.hidden = !!q && !c.classList.contains('on') && !c.textContent.toLowerCase().includes(q); });
+    const box = el.nextElementSibling; box.classList.toggle('flt', !!q);
+    $$('.chip', box).forEach(c => { const hit = !!q && c.textContent.toLowerCase().includes(q); c.classList.toggle('m', hit); c.hidden = !!q && !c.classList.contains('on') && !hit; });
     return;
   }
   const fi = fiOf(el); if (!fi || fi.ro) return;
@@ -2126,7 +2187,7 @@ const ICON = {
   down: '<path d="M10 15.5 4 5h12z" fill="currentColor"/>',
   dot: '<circle cx="10" cy="10" r="2.2" fill="currentColor"/>'
 };
-const ico = (k, cls) => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">${ICON[k] || ICON.dot}</svg>`;
+const ico = (k, cls) => `<svg class="ic i-${k}${cls ? ' ' + cls : ''}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">${ICON[k] || ICON.dot}</svg>`;
 /* a word with its icon, for buttons and labels */
 const icoT = (k, text) => `${ico(k)}<span>${text}</span>`;
 
@@ -5317,7 +5378,7 @@ SCHEMA.pacu = { id: 'pacu', sections: [
       { k: 'bromage', t: 'pics', big: true, l: 'Bromage score', w: (r, c) => usedRA(c.c), o: [{ v: '0', th: '0 ขยับขาได้ปกติ', en: '0 Full movement' }, { v: '1', th: '1 งอเข่าได้เล็กน้อย', en: '1 Just flexes knees' }, { v: '2', th: '2 งอเข่าไม่ได้ ขยับเท้าได้', en: '2 Moves feet only' }, { v: '3', th: '3 ขยับขาและเท้าไม่ได้', en: '3 Complete block' }].map(o => ({ ...o, svg: bromageSVG(o.v), d: L(o.th.slice(2), o.en.slice(2)) })) },
       { k: 'sensLevel', t: 'text', l: L('ระดับการชา', 'Sensory level'), ph: 'e.g. T10', w: (r, c) => usedRA(c.c) },
       /* v7: the level typed above, drawn on the body, with the highest level recorded in theatre for comparison */
-      { t: 'calc', k: 'sensLevelFig', f: (r, c) => derm7HTML({ level: derm7Parse(r.sensLevel), peak: c.c.intra.blockLevel, hint: (r.sensLevel || '').trim() ? T('อ่านระดับจากข้อความไม่ได้ — พิมพ์เป็นรูปแบบ เช่น T10 หรือ L1 เพื่อแสดงบนภาพ', 'The level could not be read from the text — type it like T10 or L1 to show it in the picture') : '' }), w: (r, c) => rg7Nx(c.c.intra.tech) },
+      { t: 'calc', k: 'sensLevelFig', f: (r, c) => derm7HTML({ level: derm7Parse(r.sensLevel), peak: c.c.intra.blockLevel, hint: (r.sensLevel || '').trim() ? T('ค่านี้ไม่ใช่ระดับที่แสดงบนภาพได้ — เลือกระดับ เช่น T10 หรือ L1', 'This is not a level the figure can show — choose a level such as T10 or L1') : '' }), w: (r, c) => rg7Nx(c.c.intra.tech) },
       { k: 'blockTime', t: 'time', now: false, l: L('เวลาให้ยาชาทาง neuraxial ครั้งสุดท้าย', 'Time of the last neuraxial dose'), w: (r, c) => SC_neuraxial(c), get: (r, c) => SC_blockT(r, c), h: L('ระบบดึงจากบันทึกยาระหว่างผ่าตัด (ทาง IT/epidural) แก้ไขได้ block ที่ไม่ถอยภายใน 4 ชม. อาจเป็นอาการแรกของ vertebral canal haematoma', 'Taken from the intra-op drug log (IT / epidural route); edit if needed. A block that has not regressed by 4 h can be the first sign of a vertebral canal haematoma.') },
       { t: 'calc', k: 'blockReg', l: L('การฟื้นของ motor block', 'Motor-block recovery'), f: (r, c) => SC_blockReg(r, c), w: (r, c) => SC_neuraxial(c) },
       { k: 'confNew', t: 'yn', l: L('สับสนเกิดขึ้นใหม่ / พฤติกรรมเปลี่ยน', 'New confusion or change in behaviour'), h: L('เลือก "มี" เพื่อเปิดแบบคัดกรอง 4AT (แสดงอัตโนมัติเมื่ออายุ ≥ 65 ปี)', 'Choose "Yes" to open the 4AT screen (shown automatically at age ≥ 65).') },
@@ -6854,6 +6915,48 @@ function resSeed(db) {
    `gas` = version number of the Apps Script deployment (the web app URL never changes). */
 const CHANGELOG = [
   {
+    v: 'v9.1', date: '2026-12-08', model: 'Claude Fable', ver: '5.2', modelId: 'claude-fable-5-2', gas: 13,
+    req: L('"ฉันอยากให้วิเคราะห์ด้วย fable 5.2 อีกครั้ง ว่ามีอะไรที่ต้องปรับปรุงบ้าง โดยเฉพาะอย่างยิ่ง สิ่งที่ไม่ตรงกับ prompt หรือความต้องการที่ฉันเขียน" แล้วสั่งว่า "แก้ทั้งหมดเลย"',
+      'An independent review of v9 against the original requests ("analyse again with Fable 5.2 ... especially what does not match what I wrote"), then "fix all of it"'),
+    sum: L('แก้ทุกข้อจากผลตรวจ v9: หน้าบันทึกสั้นลงและพิมพ์น้อยลง ค้นหารหัส ICD ได้ มีผู้ป่วยเด็กในคลินิกก่อนผ่าตัดทั้ง IPD และ ODS ไอคอนเมนูมีสี และค่าตอบแทนนอกเวลาคิดจากวันและเวลาจริง',
+      'Every finding of the v9 review fixed: shorter forms with less typing, searchable ICD codes, children in the pre-anesthesia clinic lists (inpatient and day surgery), coloured menu icons, and the after-hours fee worked out from the real date and time'),
+    groups: [
+      { t: L('ข้อที่ไม่ตรงกับคำขอเดิม (3 ข้อ)', 'What did not match the request (3 items)'), items: [
+        L('ลดข้อความ: คำอธิบายใต้ช่องและใต้หัวข้อพับเป็นปุ่ม "i คำอธิบาย" เปิดดูเมื่อต้องการ (โหมดแนะนำเปิดให้ทั้งหมด และตอนนี้ปิดเป็นค่าเริ่มต้น) รายการตัวเลือกที่ยาวเกิน 24 ข้อแสดงเฉพาะข้อที่เลือกและข้อที่ใช้บ่อย มีช่องค้นหาและปุ่ม "ดูทั้งหมด"', 'Less text: help under fields and sections folds into an "i Help" button (guide mode opens them all and is now off by default). Pick lists longer than 24 options show the chosen and the commonest ones, with a search box and a "Show all" button'),
+        L('ผลที่วัดได้กับผู้ป่วยตัวอย่างเดิม: แบบประเมินก่อนผ่าตัด ข้อความบนจอลดจากประมาณ 36,300 เหลือ 24,400 ตัวอักษร บันทึกระหว่างผ่าตัดลดจากประมาณ 16,900 เหลือ 10,200 ตัวอักษร และหน้าสั้นลงประมาณหนึ่งในสี่', 'Measured on the same sample patients: the pre-op assessment went from about 36,300 to 24,400 characters on screen, the anesthesia record from about 16,900 to 10,200, and that page is about a quarter shorter'),
+        L('ลดการพิมพ์: ระยะเวลาที่หยุดบุหรี่/สมุนไพร/สารเสพติด ระยะเวลาใช้ยา GLP-1 แผนทางเดินหายใจ A–D ตำแหน่งวัด TOF ระดับชาในห้องพักฟื้น เหตุผลที่ไม่ได้เยี่ยม ชุดสายและจุดศูนย์ของ lumbar drain เปลี่ยนจากช่องพิมพ์เป็นตัวเลือก การสัมภาษณ์ภาวะรู้ตัว (Brice) ตอบข้อเดียวเมื่อผู้ป่วยไม่จำอะไร', 'Less typing: time since stopping smoking/herbs/substances, GLP-1 duration, airway plans A–D, TOF site, sensory level in recovery, reason for no visit, lumbar-drain kit and zero point are now choices. The awareness interview (Brice) is one answer when nothing was remembered'),
+        L('ภาพสรุป: แถบสีแสดงที่มาของหน่วยค่าตอบแทน แถบ percentile ของการเจริญเติบโต และแถบการเจริญเติบโตในส่วนหัวผู้ป่วยเด็กทุกหน้า', 'Pictures: a coloured bar of where the fee units come from, a percentile bar on the growth card, and a growth strip in the header of every page of a child'),
+        L('คลินิกก่อนผ่าตัด: เพิ่มเด็กในรายการนัดคลินิก 4 ราย (ODS 3 ราย นอนโรงพยาบาล 1 ราย) คำขอปรึกษา OPD แบบ ODS 2 ราย และ IPD 2 ราย รวมกับของเดิมเป็นเด็ก 9 รายในรายการก่อนผ่าตัด (ข้อมูลสมมติ)', 'Pre-anesthesia clinic: four children on the clinic list (three day-surgery, one admission), two OPD day-surgery requests and two IPD requests; with the earlier one there are nine children in the pre-op lists (fictitious)'),
+        L('ไอคอนเมนูด้านข้าง การ์ดเลือกระบบ และแถบล่างบนมือถือ มีสีตามกลุ่มงาน', 'Icons in the side menu, the system tiles and the phone bottom bar are coloured by kind of work')
+      ] },
+      { t: L('ข้อที่ทำไว้บางส่วน (11 ข้อ)', 'What was only partly done (11 items)'), items: [
+        L('ค่าตอบแทน premium: นอกเวลาคิดเองจากวันและเวลาเริ่มระงับความรู้สึก (วันทำการตั้งแต่ 16:30 ถึงก่อน 08:00, เสาร์–อาทิตย์, วันหยุดราชการที่วันที่ตายตัว 15 วัน) แก้ด้วยมือได้ ไม่ขึ้นกับช่อง "เวลาให้บริการ" อีก รายการแสดงเวลาเริ่มและเหตุผล · เพิ่มคำที่ระบบจับเป็นหมวดความเสี่ยง (carotid endarterectomy, VATS, pneumonectomy)', 'Premium fee: after hours is worked out from the date and time anesthesia started (working days from 16:30 until before 08:00, weekends, 15 public holidays with a fixed date), can be set by hand, and no longer depends on the "service time" field. The list shows the start time and the reason · more operations are recognised for the risk category (carotid endarterectomy, VATS, pneumonectomy)'),
+        L('รหัส ICD: เปลี่ยนจากปุ่ม 84 ปุ่มเป็นช่องค้นหา (พิมพ์รหัส ชื่ออังกฤษ หรือคำไทยที่ใช้บ่อย) มี 104 รหัสวินิจฉัยและ 99 รหัสหัตถการ ใส่รหัสอื่นเองได้ ระบบเสนอรหัสจากข้อความวินิจฉัยที่พิมพ์ไว้ เลือกรหัสแล้วเติมชื่อให้เมื่อช่องว่าง ใช้ได้ในแบบประเมินก่อนผ่าตัด บันทึกระหว่างผ่าตัด คำขอปรึกษา และคลินิกปวดเรื้อรัง', 'ICD codes: a search box (code, English name or common Thai words) replaces 84 chips; 104 diagnosis and 99 procedure codes, any other code can be typed; codes are suggested from the diagnosis text, and picking one fills an empty diagnosis box. Now in the pre-op assessment, the anesthesia record, the consult request and the chronic pain form'),
+        L('ปวดเรื้อรัง: เลือกผู้ป่วยนอก/ผู้ป่วยในได้ในแบบฟอร์ม ผู้ป่วยในมีหอผู้ป่วย เตียง และทีมที่ส่งปรึกษา ผู้ป่วยตัวอย่าง 3 รายมีประวัติของตัวเอง ไม่ใช่สำเนาของรายแรก', 'Chronic pain: outpatient or inpatient is chosen in the form; inpatients have ward, bed and referring team; the three sample patients now have their own histories instead of copies of the first'),
+        L('การเจริญเติบโต: เด็กเล็กกว่า 2 ปีหรือเตี้ยกว่า 90 ซม. แสดงข้อความว่าตารางน้ำหนักตามส่วนสูงชุดนี้ไม่ครอบคลุม แทนที่จะเว้นว่าง เด็กไม่แสดงเกณฑ์ BMI ของผู้ใหญ่ และแถบการเจริญเติบโตแสดงในทุกหน้าของผู้ป่วยเด็ก', 'Growth: under 2 years or under 90 cm the card says the weight-for-height table does not cover the child instead of showing nothing; the adult BMI class is not shown for children; the growth strip appears on every page of a child'),
+        L('ภาวะแทรกซ้อนในการเยี่ยมหลังผ่าตัด: ระบุความรุนแรงแยกแต่ละภาวะ มีระดับขั้นต่ำบังคับแบบเดียวกับบันทึกระหว่างผ่าตัด ระดับสูงสุดบันทึกเป็นของการเยี่ยมครั้งนั้น', 'Complications at the post-operative visit: a severity for each one, with the same forced minimum levels as the anesthesia record; the highest is saved for the visit'),
+        L('หัตถการที่หอผู้ป่วย: ช่องพิมพ์ชื่อหัตถการ ตำแหน่ง และขนาดสาย ไม่ซ้ำกับช่องเฉพาะของ LP, lumbar drain, A-line, CVC แล้ว เพิ่มผู้ทำ ผู้ควบคุม ยาชาและปริมาณ ภาวะแทรกซ้อนเป็นภาษาไทย A-line และ CVC เป็นชนิดคำขอ และมีคำขอตัวอย่างครบ 4 หัตถการ', 'Ward procedures: the free-text name, site and size no longer repeat the fields of LP, lumbar drain, arterial line and CVC; operator, supervisor, local anesthetic and volume added; complications in Thai; arterial line and CVC are request types, with a sample request for each of the four procedures'),
+        L('WHO checklist: ทุกข้อมีข้อความภาษาไทย และหัวข้อบอกจังหวะเวลา (ก่อนให้ยา ก่อนลงมีด ก่อนออกจากห้อง)', 'WHO checklist: every item has Thai wording, and each part says when it is done (before induction, before incision, before leaving the room)'),
+        L('ห้องพักฟื้น: เกณฑ์จำหน่ายหลัง spinal/epidural อยู่ถัดจากผลความพร้อมจำหน่าย ก่อนช่องอื่น และข้อของ ODS บอกชัดว่าเป็นข้อเพิ่ม', 'Recovery: the discharge criteria after spinal/epidural sit right under the readiness result, and the day-surgery items are labelled as extra checks'),
+        L('PONV: เมื่อยังไม่ได้ประเมิน Apfel/POVOC แสดงว่า "ยังไม่ได้ประเมิน" ไม่สรุปว่าความเสี่ยงต่ำ', 'PONV: when Apfel/POVOC has not been scored the card says so instead of "low risk"'),
+        L('เครื่องเฝ้าระวัง: ปุ่ม Processed EEG ไม่ระบุยี่ห้อ BIS แล้ว เคสตัวอย่างที่ผ่าตัดเสร็จมีชนิด pEEG, cardiac output, ส่วนประกอบเลือด และภาวะแทรกซ้อนพร้อมความรุนแรงให้ดูเป็นตัวอย่าง', 'Monitors: the processed-EEG chip no longer names BIS; finished sample cases carry a pEEG type, cardiac output monitor, blood components and complications with severity as worked examples'),
+        L('ใบคำแนะนำ ODS: ไม่มีการเปลี่ยนแปลงในรุ่นนี้ (ดูข้อจำกัด)', 'Day-surgery advice sheet: unchanged in this release (see limits)')
+      ] },
+      { t: L('อื่น ๆ', 'Other'), items: [
+        L('เวลาของนัดที่ยังมาไม่ถึงแสดงเป็นเวลานาฬิกา ไม่เป็น "-257 นาทีที่แล้ว" · README ใช้ชื่อ Anes EMR · ตัวเลือกที่เคยบันทึกเป็นข้อความยังแสดงได้ในช่องที่เปลี่ยนเป็นรายการ', 'A time still to come shows as a clock time, not "-257 min ago" · README uses the name Anes EMR · text stored before stays visible in fields that became lists'),
+        L('ชุดทดสอบอัตโนมัติ 43 ชุด (เพิ่มชุด v91) ผ่านทั้งหมด', '43 automated suites (new suite v91), all passing')
+      ] }
+    ],
+    limits: [
+      L('หมวดความเสี่ยงของค่าตอบแทนยังเลือกได้หมวดเดียว (ใช้หมวดสูงสุด) และห้องสวนหัวใจยังนับเป็น interventional +4: ทั้งสองข้อรอเจ้าของระบบยืนยันกับประกาศแพทยสภา 2563 ตารางที่ 4 · carotid endarterectomy ถูกจัดเป็น cerebral revascularization (+12) ตามการตีความของผู้พัฒนา', 'The fee risk category is still one choice (the highest) and the cath lab still counts as interventional +4: both wait for the owner to confirm against the Medical Council announcement 2563, table 4 · carotid endarterectomy is placed under cerebral revascularization (+12) by the developer\'s reading'),
+      L('วันหยุดที่เลื่อนตามปฏิทินจันทรคติ (มาฆบูชา วิสาขบูชา อาสาฬหบูชา เข้าพรรษา) และวันหยุดชดเชย ไม่อยู่ในรายการ ต้องเลือก "นอกเวลา" เอง', 'Holidays that follow the lunar calendar (Makha Bucha, Visakha Bucha, Asalha Bucha, Buddhist Lent) and substitute holidays are not in the list: choose "after hours" by hand'),
+      L('รหัส ICD เป็นชุดย่อที่ใช้บ่อยในงานวิสัญญี (ICD-10 ฉบับ WHO และ ICD-9-CM) เขียนจากความรู้ของ model ไม่ได้ตรวจกับตารางรหัสฉบับเต็มของไทย ผู้ลงรหัสต้องตรวจ', 'The ICD set is a short list common in anesthesia (WHO ICD-10 and ICD-9-CM), written from the model\'s knowledge and not checked against the full Thai code tables: a coder must check'),
+      L('ค่าในตารางการเจริญเติบโตยังไม่ได้เทียบกับต้นฉบับของสมาคมต่อมไร้ท่อเด็กฯ ในรอบนี้ (เข้าเว็บไซต์จากเครื่องที่ใช้พัฒนาไม่ได้)', 'The growth tables were not compared with the Thai Pediatric Endocrine Society originals in this round (the site could not be reached from the build machine)'),
+      L('การดูแลที่บ้านหลัง ODS ยังอยู่ในใบคำแนะนำภาษาไทย/อังกฤษเท่านั้น ยังไม่อยู่ในลิงก์ผู้ป่วย 14 ภาษา เพราะคำแปลทางการแพทย์ 12 ภาษาต้องให้เจ้าของภาษาตรวจก่อน และยังไม่ได้เทียบเนื้อหากับเอกสาร RCoA ทีละบรรทัด', 'Day-surgery home care is still only on the Thai/English advice sheet, not in the 14-language patient link, because medical translations into 12 languages need native review first; the content has not been checked line by line against the RCoA leaflets'),
+      L('ช่องพิมพ์อิสระที่เหลือ (เช่น รายละเอียดเมื่อเลือก "อื่น ๆ" คำถามถึงทีมวิสัญญี แผน) ตั้งใจคงไว้ เนื้อหาทางคลินิกทั้งหมดเป็นต้นแบบ แพทย์ต้องทบทวนก่อนใช้จริง ผู้ป่วยทั้งหมดเป็นข้อมูลสมมติ', 'The remaining free-text boxes (details after "Other", questions to the anesthesia team, plans) are kept on purpose. All clinical content is a mock-up for a clinician to review; all patients are fictitious')
+    ]
+  },
+  {
     v: 'v9', date: '2026-12-07', model: 'Claude Opus', ver: '5.5', modelId: 'claude-opus-5-5', gas: 12,
     req: L('"ทั้งหมดนี้เก็บไว้เป็น task ก่อน" แล้วสั่งทำทุกงานในรอบเดียว: ใบคำแนะนำ ODS การดูแลหลังระงับความรู้สึกแต่ละแบบเป็นภาษาบ้านๆ แบ่งหน้า A4, ผู้ป่วยเด็กตัวอย่าง และงาน 16 ข้อ (UI ง่ายขึ้น, ผู้ป่วยตัวอย่าง ASA 1–6 ใน/นอกห้องผ่าตัด, ค่าตอบแทน premium, ชื่อ Anes EMR, pain IPD/OPD, ward procedure, เครื่องและ monitor, nerve block, PONV, ส่วนประกอบเลือด, จุดวัดอุณหภูมิ, WHO checklist ตามบทบาท, ภาวะแทรกซ้อนตามระบบ, ICD, เกณฑ์ spinal ใน PACU, percentile เด็ก)',
       'All pending tasks in one release: day-surgery after-care per anesthesia type in plain Thai on an A4 PDF, pediatric sample patients, and the 16-item list (simpler UI, sample patients ASA 1–6 in and outside the OR, premium fee, the name Anes EMR, pain IPD/OPD, ward procedures, machines and monitors, nerve blocks, PONV, blood components, temperature site, WHO checklist by role, complications by system, ICD codes, spinal criteria in recovery, child growth percentiles)'),
@@ -7333,6 +7436,7 @@ const relTime = s => {
   if (!s) return '';
   const d = new Date(s.replace(' ', 'T'));
   const m = Math.round((NOW - d) / 60000);
+  if (m < 0) return m > -1440 ? T(`เวลา ${hm(d)}`, `at ${hm(d)}`) : fmtDate(ymd(d));   /* a time still to come (an appointment) is shown as a clock time, never as minus minutes */
   if (m < 60) return T(`${m} นาทีที่แล้ว`, `${m} min ago`);
   if (m < 1440) return T(`${Math.round(m / 60)} ชม.ที่แล้ว`, `${Math.round(m / 60)} h ago`);
   return T(`${Math.round(m / 1440)} วันที่แล้ว`, `${Math.round(m / 1440)} d ago`);
@@ -7415,7 +7519,7 @@ function patientBanner(p, c) {
       <div class="flag ${sev ? 'danger' : al.length ? 'warn' : ''}"><span class="fl-l">${T('แพ้', 'Allergy')}</span><span>${al.length ? al.map(a => `<span class="${severeRx(a.reaction) ? 'sevtxt' : ''}">${esc(a.agent)}${a.reaction ? ` (${esc(a.reaction)})` : ''}</span>`).join(', ') : T('ไม่มีประวัติแพ้', 'No known allergy')}</span></div>
       ${p.flags && p.flags.da ? `<div class="flag danger"><span class="fl-l">Airway</span><span class="sevtxt">${T('เคยใส่ท่อช่วยหายใจยาก', 'Difficult airway history')}</span></div>` : ''}${alFlags(p)}
       ${c && c.preop.asa ? `<div class="flag"><span class="fl-l">ASA</span><b>${c.preop.asa}${(c.preop.asaE || []).includes('E') ? 'E' : ''}</b></div>` : ''}
-    </div></section>`;
+    </div>${typeof v91GrowthStrip === 'function' ? v91GrowthStrip(p, c) : ''}</section>`;
 }
 function phaseState(c, k) {
   if (k === 'summary') return '';
@@ -7538,7 +7642,7 @@ function summaryView(c) {
     <section class="sum-s"><h3>${T('ห้องพักฟื้น', 'Recovery room')}</h3><dl class="kvgrid">
       ${kv(T('เวลา', 'Time'), a.arrive ? `${a.arrive}–${a.dcTime || '…'} (${hmDur(minsBetween(a.arrive, a.dcTime || nowHM()))})` : '')}${kv(T('ค่าล่าสุด', 'Latest obs'), lastObs ? `${lastObs.t} BP ${lastObs.sbp}/${lastObs.dbp}, HR ${lastObs.hr}, SpO₂ ${lastObs.spo2}, pain ${lastObs.pain}` : '')}
       ${kv('Modified Aldrete', a.aldrete && Object.keys(a.aldrete).length ? `${scoreTotal(SCORES.aldrete, a.aldrete)} / 10` : '')}${isODS(c) ? kv('Modified PADSS', a.padss ? `${scoreTotal(SCORES.padss, a.padss)} / 10` : '') : ''}
-      ${kv(T('ภาวะแทรกซ้อน', 'Complications'), a.comp === 'yes' ? (a.comps || []).map(x => esc(x.name)).join(', ') : a.comp === 'no' ? T('ไม่มี', 'None') : '')}${kv(T('จำหน่ายไป', 'Discharged to'), a.dest ? `${optLabel(SCHEMA.pacu.sections[5].f[2].o, a.dest)}${a.dcBy ? ` — ${esc(a.dcBy)}` : ''}` : '')}
+      ${kv(T('ภาวะแทรกซ้อน', 'Complications'), a.comp === 'yes' ? (a.comps || []).map(x => esc(x.name)).join(', ') : a.comp === 'no' ? T('ไม่มี', 'None') : '')}${kv(T('จำหน่ายไป', 'Discharged to'), a.dest ? `${optLabel(SCHEMA.pacu.sections[5].f.find(f => f.k === 'dest').o, a.dest)}${a.dcBy ? ` — ${esc(a.dcBy)}` : ''}` : '')}
     </dl></section>
     <section class="sum-s"><h3>${T('หลังผ่าตัด', 'Post-operative')}</h3><dl class="kvgrid">
       ${kv(T('เยี่ยม', 'Visit'), po.vType ? `${fmtDate(po.vDate)} ${po.vTime || ''} ${optLabel(SCHEMA.postop.sections[0].f[1].o, po.vType)}` : '')}${kv(T('ปวด', 'Pain'), po.nrsRest != null && po.nrsRest !== '' ? `NRS ${po.nrsRest} / ${po.nrsMove}` : '')}
@@ -7681,7 +7785,7 @@ V.chronicItem = p => {
   Object.assign(k.assess, { inter: k.assess.inter ?? k.plan.inter, nonph: k.assess.nonph ?? k.plan.nonph, fuDate: k.assess.fuDate ?? k.next });
   const tabs = [['assess', L('การประเมินและแผน', 'Assessment & plan')], ['meds', L('ยาและ MME', 'Medications & MME')], ['visits', L('ประวัติการติดตาม', 'Visit history')]];
   let body = '', fid = '';
-  if (tab === 'assess') { fid = 'chr-' + k.id; body = formHTML(SCHEMA.chronic, k.assess, { p: pat }, { id: fid, ro: !anes }); }
+  if (tab === 'assess') { fid = 'chr-' + k.id; body = formHTML(SCHEMA.chronic, k.assess, { p: pat, k }, { id: fid, ro: !anes }); }
   if (tab === 'meds') { fid = 'chrm-' + k.id; body = formHTML(SCHEMA.chronicMeds, k, { p: pat }, { id: fid, ro: !anes }); }
   if (tab === 'visits') body = `<section class="sec"><header class="sec-h"><h3>${T('ประวัติการติดตาม', 'Visit history')}</h3></header>${typeof pain7ChronicHTML === 'function' ? pain7ChronicHTML(k) : `<div class="trendrow">${spark(k.visits.map(x => x.nrs), { w: 260, h: 48 })}</div>`}
     <div class="tblwrap"><table class="tbl ro"><thead><tr><th>${T('วันที่', 'Date')}</th><th>NRS</th><th>${T('MME/วัน', 'MME/day')}</th><th>${T('บันทึก', 'Note')}</th></tr></thead><tbody>${k.visits.slice().reverse().map(v => `<tr><td>${fmtDate(v.date)}</td><td><b>${v.nrs}</b></td><td>${v.mme != null ? v.mme : '<span class="muted">—</span>'}</td><td>${esc(v.note)}</td></tr>`).join('')}</tbody></table></div>
@@ -11985,6 +12089,7 @@ function buildDB3() {
   mkCase(db, { id: 'C25', pid: 'P60', an: an(8875), anNo: an(4165), date: day(-1), or: '503/2', ward: 'ODS', status: 'ward', startDate: s25, dur: 65, dest: 'home', surgeon: nm('surg01'), dx: 'Right inguinal hernia', op: 'Open right inguinal hernia repair (ODS)', proc: 'inguinal', svc: 'General surgery', asa: 1,
     plan: 'GA combined RA', tech: ['Laryngeal mask airway', 'Ilioinguinal/iliohypogastric block', 'Ultrasound'], pain: ['Peripheral nerve block (single)', 'Oral analgesics'], site: ['Intra-abdomen (lower-open)'], base: { sbp: 122, dbp: 76, hr: 68 }, seed: 89 });
   if (typeof v9Seed === 'function') v9Seed(db);   /* v9: about 40 more sample patients (ASA 1–6, OR and NORA, children) */
+  if (typeof v91Clinic === 'function') v91Clinic(db, { mk, A, O, lg, pq, at, day, ODS });   /* v9.1: children in the pre-anesthesia clinic lists */
   if (typeof v6Seed === 'function') v6Seed(db);   /* v6: results repository, blood bank, alerts, quality data … */
   if (typeof v7Seed === 'function') v7Seed(db);   /* v7: sample values behind the new pictures and graphs */
   return db;
@@ -14449,12 +14554,12 @@ const V9_PONV = [
 ];
 function v9PonvSuggest(r, c) {
   const pre = (c.c && c.c.preop) || {}, age = c.p ? ageYMD(c.p.dob).y : 30, w = num(pre.bw) || num((c.p && c.p.vitals || {}).bw);
-  const kid = age < 18, sc = kid ? (pre.povoc || {}) : (pre.apfel || {}), n = Object.values(sc).reduce((s, v) => s + (+v || 0), 0);
+  const kid = age < 18, sc = kid ? (pre.povoc || {}) : (pre.apfel || {}), n = Object.values(sc).reduce((s, v) => s + (+v || 0), 0), none = !Object.keys(sc).length;
   const want = kid ? (n >= 2 ? 2 : n === 1 ? 1 : 0) : (n >= 3 ? 3 : n >= 1 ? 2 : 0);
   const pick = kid ? ['ond', 'dex', 'dim', 'dro', 'gra'] : ['dex', 'ond', 'tiva', 'apr', 'dro', 'sco'];
   const dose = x => { if (!kid) return tx(x.a); if (!x.p) return T('ไม่มีขนาดยาเด็กในแนวทาง', 'no paediatric dose in the guideline'); if (!w) return `${x.p[0]} ${x.p[2]}/kg (max ${x.p[1]} ${x.p[2]})`; return `${Math.min(x.p[1], +(x.p[0] * w).toFixed(2))} ${x.p[2]} (${x.p[0]} ${x.p[2]}/kg, max ${x.p[1]})`; };
   const rows = pick.map(k => V9_PONV.find(x => x.k === k)).filter(Boolean);
-  return `<div class="v9-ponv"><p><b>${kid ? 'POVOC' : 'Apfel'} ${n}</b> → ${want ? T(`แนะนำยาป้องกัน ${want} ชนิดขึ้นไป ต่างกลุ่มกัน`, `give ${want} or more agents from different classes`) : T('ความเสี่ยงต่ำ: ไม่ต้องให้ยาป้องกันประจำ', 'low risk: routine prophylaxis not needed')}${kid && w ? ` · ${T('น้ำหนัก', 'weight')} ${w} kg` : ''}</p>
+  return `<div class="v9-ponv"><p>${none ? `<span class="pill warn">${T(`ยังไม่ได้ประเมิน ${kid ? 'POVOC' : 'Apfel'} ในแบบประเมินก่อนผ่าตัด: ยังสรุประดับความเสี่ยงไม่ได้ ตารางด้านล่างเป็นขนาดยาอ้างอิง`, `${kid ? 'POVOC' : 'Apfel'} not scored in the pre-op assessment: risk unknown. The table below is a dose reference`)}</span>` : `<b>${kid ? 'POVOC' : 'Apfel'} ${n}</b> → ${want ? T(`แนะนำยาป้องกัน ${want} ชนิดขึ้นไป ต่างกลุ่มกัน`, `give ${want} or more agents from different classes`) : T('ความเสี่ยงต่ำ: ไม่ต้องให้ยาป้องกันประจำ', 'low risk: routine prophylaxis not needed')}`}${kid && w ? ` · ${T('น้ำหนัก', 'weight')} ${w} kg` : ''}</p>
     <table class="tbl ro compact"><thead><tr><th>${T('ยา', 'Drug')}</th><th>${T('ขนาด', 'Dose')}</th><th>${T('เวลาให้', 'When')}</th></tr></thead><tbody>${rows.slice(0, Math.max(want + 1, 3)).map((x, i) => `<tr${i < want ? ' class="v9-hl"' : ''}><td>${i < want ? ico('check') : ''} ${esc(x.d)}</td><td>${esc(dose(x))}</td><td>${esc(tx(x.when))}</td></tr>`).join('')}</tbody></table>
     <p class="small muted">${T('ที่มา: Fourth Consensus Guidelines for PONV (Gan 2020, PMID 32467512) — ตรวจบัญชียาของโรงพยาบาลก่อนใช้', 'Source: Fourth Consensus Guidelines for PONV (Gan 2020, PMID 32467512) — check the hospital formulary')}</p></div>`;
 }
@@ -14540,8 +14645,8 @@ const V9_SPINAL_DC = [SC_o('Sensory regression to T10 or lower', 'ระดั�
 function v9GrowthHTML(sex, dob, w, h, ref) {
   const g = growthOf(sex, dob, num(w), num(h), ref); if (!g) return '';
   const tone = (k, pm) => { const i = GR_CUT[k].findIndex(c => pm < c[0]), n = GR_CUT[k].length; if (k === 'wfh') return i === 3 ? '' : i === 2 || i === 4 ? 'warn' : 'bad'; return i === n - 1 ? '' : i === n - 2 ? 'warn' : 'bad'; };
-  const cell = (k, l, a) => a && a.pm != null ? `<div class="v9-gr ${tone(k, a.pm)}"><span class="small">${tx(l)}</span><b>${esc(a.pct)}</b><span>${a.pm}% ${T('ของค่ามัธยฐาน', 'of median')}</span><span class="small">${esc(grCut(k, a.pm))}</span></div>` : '';
-  return `<div class="v9-grs">${cell('wfa', L('น้ำหนักตามอายุ', 'Weight-for-age'), g.wfa)}${cell('hfa', L(g.inf ? 'ความยาวตามอายุ' : 'ส่วนสูงตามอายุ', g.inf ? 'Length-for-age' : 'Height-for-age'), g.hfa)}${cell('wfh', L('น้ำหนักตามส่วนสูง', 'Weight-for-height'), g.wfh)}</div><p class="small muted">${ico('growth')} ${esc(tx(GROWTH.src))}</p>`;
+  const cell = (k, l, a) => a && a.pm != null ? `<div class="v9-gr ${tone(k, a.pm)}"><span class="small">${tx(l)}</span><b>${esc(a.pct)}</b>${v91PctBar(a)}<span>${a.pm}% ${T('ของค่ามัธยฐาน', 'of median')}</span><span class="small">${esc(grCut(k, a.pm))}</span></div>` : '';
+  return `<div class="v9-grs">${cell('wfa', L('น้ำหนักตามอายุ', 'Weight-for-age'), g.wfa)}${cell('hfa', L(g.inf ? 'ความยาวตามอายุ' : 'ส่วนสูงตามอายุ', g.inf ? 'Length-for-age' : 'Height-for-age'), g.hfa)}${cell('wfh', L('น้ำหนักตามส่วนสูง', 'Weight-for-height'), g.wfh) || (g.wfa || g.hfa ? `<div class="v9-gr na"><span class="small">${T('น้ำหนักตามส่วนสูง', 'Weight-for-height')}</span><span class="small muted">${T('ตารางอ้างอิงชุดนี้เริ่มที่อายุ 2 ปีและส่วนสูง 90 ซม. เด็กเล็กกว่านี้ให้ใช้น้ำหนักตามอายุและความยาวตามอายุ', 'This reference starts at 2 years and 90 cm. For smaller children use weight-for-age and length-for-age')}</span></div>` : '')}</div><p class="small muted">${ico('growth')} ${esc(tx(GROWTH.src))}</p>`;
 }
 (function patchPreopGrowth() {
   SCHEMA.preop.sections.forEach(s => { const i = s.f.findIndex(f => f.t === 'row' && f.f.some(x => x.k === 'bw') && f.f.some(x => x.k === 'bmi')); if (i >= 0) s.f.splice(i + 1, 0, { t: 'calc', k: 'growth', l: L('การเจริญเติบโต (เด็ก)', 'Growth (child)'), w: (r, c) => c.p && ageYMD(c.p.dob).y < 19, f: (r, c) => v9GrowthHTML(c.p.sex, c.p.dob, r.bw, r.ht, c.c && c.c.date ? new Date(c.c.date + 'T12:00') : NOW) || `<span class="muted">${T('ใส่น้ำหนักและส่วนสูง', 'Enter weight and height')}</span>` }); });
@@ -14598,7 +14703,7 @@ SYSTEMS.chronic.nav = [{ v: 'chronicOpd', l: L('ปวดเรื้อรั�
 SYSTEMS.chronic.stat = db => [[db.chronic.filter(k => (k.setting || 'opd') === 'opd').length, L('ผู้ป่วยนอก', 'outpatients')], [db.chronic.filter(k => k.setting === 'ipd').length, L('ผู้ป่วยใน', 'inpatients')]];
 const _v9Chronic = V.chronic;
 function v9ChronicList(set) {
-  const keep = S.db.chronic; S.db.chronic = keep.filter(k => (k.setting || 'opd') === set);
+  const keep = S.db.chronic; S.db.chronic = keep.filter(k => (k.setting || 'opd') === set).map(k => (set === 'ipd' && k.assess && k.assess.ward ? { ...k, dx: `${k.dx} · ${k.assess.ward}${k.assess.bed ? ` ${T('เตียง', 'bed')} ${k.assess.bed}` : ''}` } : k));
   try { return _v9Chronic().replace(/<h1>[^<]*<\/h1>/, `<h1>${set === 'ipd' ? T('ปวดเรื้อรัง — ผู้ป่วยใน (IPD)', 'Chronic pain — inpatients (IPD)') : T('ปวดเรื้อรัง — ผู้ป่วยนอก (OPD)', 'Chronic pain — outpatients (OPD)')}</h1>`); } finally { S.db.chronic = keep; }
 }
 V.chronicOpd = () => v9ChronicList('opd');
@@ -14612,9 +14717,9 @@ const FEE_RISK = [SC_o('none', 'ไม่เข้าเกณฑ์ความ
 const NORA_RE = /cath|CT|MRI|X-ray|IR suite|interventional|angio/i;
 function feeRiskAuto(c) {
   const i = c.intra || {}, pre = c.preop || {}, tech = (i.tech || []).concat(pre.tech || []).join(' | '), site = (i.site || []).join(' | '), op = `${c.surgeonOp || ''} ${i.opDone || ''}`;
-  if (/Cardiopulmonary bypass/i.test(tech) || /CABG|valve replacement|aort|AAA|aneurysm repair|transplant(?!.*(kidney|cornea))|revasculari[sz]ation|EC-IC bypass/i.test(op) && !/kidney transplant/i.test(op)) return 'vhigh';
+  if (/Cardiopulmonary bypass/i.test(tech) || /CABG|valve replacement|aort|AAA|aneurysm repair|carotid endarterectomy|transplant(?!.*(kidney|cornea))|revasculari[sz]ation|EC-IC bypass/i.test(op) && !/kidney transplant/i.test(op)) return 'vhigh';
   if (/craniotomy/i.test(op) && !/head injury|subdural|epidural hematoma|trauma/i.test(op) || /craniofacial|off-pump|closed heart/i.test(op)) return 'high';
-  if (/Intrathoracic|Open heart/i.test(site) || /thoracotomy|lobectomy|esophag|laryng|trache|craniotomy/i.test(op) || NORA_RE.test(c.or || '') || (i.comps || []).some(x => /Massive blood loss/.test(x.name))) return 'mod';
+  if (/Intrathoracic|Open heart/i.test(site) || /thoracotomy|lobectomy|pneumonectomy|thoracoscop|VATS|esophag|oesophag|laryng|trache|craniotomy/i.test(op) || NORA_RE.test(c.or || '') || (i.comps || []).some(x => /Massive blood loss/.test(x.name))) return 'mod';
   return 'none';
 }
 /* times are clock times that may pass midnight: each is placed relative to the anesthesia start (up to 12 h before or after) */
@@ -14623,9 +14728,9 @@ const feeStart = c => { const i = c.intra || {}; if (!i.anesStart) return null; 
 const feeEnd = c => { const i = c.intra || {}, out = (i.events || []).find(e => e.c === 'out'); return out ? toMin(out.t) : i.anesEnd ? toMin(i.anesEnd) : null; };
 function feeCalc(c) {
   const f = c.fee || {}, pre = c.preop || {}, i = c.intra || {}, asa = +(pre.asa || 0), st = pre.serviceTime || '';
-  const ot = /_ot$/.test(st), duty = f.duty === 'yes', emerg = (pre.asaE || []).includes('E') || /^em_/.test(st);
+  const when = feeWhen(c), ot = feeIsOt(c), duty = f.duty === 'yes', emerg = (pre.asaE || []).includes('E') || /^em_/.test(st);
   const why = [];
-  if (!ot) why.push(T('ไม่ใช่นอกเวลาราชการ', 'Not after hours'));
+  if (!ot) why.push(f.ot === 'no' ? T('ระบุเองว่าในเวลาราชการ', 'Set by hand: office hours') : T('ในเวลาราชการ', 'Office hours'));
   if (duty) why.push(T('อยู่ในเวรของโรงพยาบาล', 'Within a hospital duty shift'));
   if (asa === 6) why.push(T('ASA 6 ไม่คิดค่าตอบแทน premium', 'ASA 6 is never a premium case'));
   const s = feeStart(c), e = feeEnd(c); const mins = s != null && e != null ? ((e - s) % 1440 + 1440) % 1440 : null;
@@ -14636,31 +14741,32 @@ function feeCalc(c) {
   const extra = mins == null ? 0 : Math.max(0, mins - FEE.freeMin), tu = Math.round(extra / FEE.block);
   rows.push([T(`เวลา ${mins == null ? '—' : mins} นาที (เกิน 30 นาที ${extra} นาที ปัดเป็นช่วง 15 นาทีที่ใกล้ที่สุด)`, `Time ${mins == null ? '—' : mins} min (${extra} min over 30, rounded to the nearest 15-min block)`), tu]);
   const units = rows.reduce((n, r) => n + r[1], 0), ok = !why.length && mins != null;
-  return { ok, why, rows, units: ok ? units : 0, doc: ok ? units * FEE.baht : 0, nurse: ok ? Math.round(units * FEE.baht * FEE.nurse) : 0, mins, risk, auto: !f.risk };
+  return { ok, why, rows, when, ot, units: ok ? units : 0, doc: ok ? units * FEE.baht : 0, nurse: ok ? Math.round(units * FEE.baht * FEE.nurse) : 0, mins, risk, auto: !f.risk };
 }
 SCHEMA.fee = { id: 'fee', sections: [{ id: 'f', reactive: true, title: L('ข้อมูลสำหรับคิดค่าตอบแทน', 'Fee inputs'), f: [
-  { t: 'info', l: L('เวลาให้บริการ', 'Service time'), f: (r, c) => esc(optLabel(LISTS.serviceTime, c.c.preop.serviceTime)) + ` <span class="muted small">${T('(แก้ไขได้ในแบบประเมินก่อนผ่าตัด)', '(edit in the pre-op assessment)')}</span>` },
+  { t: 'info', l: L('วันและเวลาเริ่มระงับความรู้สึก', 'Date and time anesthesia started'), f: (r, c) => { const w = feeWhen(c.c); return `<b>${T('วัน', '')}${esc(tx(w.dayL))} ${fmtDate(w.date)} · ${w.clock}</b> <span class="pill ${w.ot ? 'ok' : ''}">${esc(tx(w.why))}</span>`; } },
+  { k: 'ot', t: 'radio', l: L('นอกเวลาราชการหรือไม่', 'After hours?'), o: [SC_o('auto', 'ตามวันและเวลา (อัตโนมัติ)', 'From date and time (automatic)'), SC_o('yes', 'นอกเวลา (เช่น วันหยุดนักขัตฤกษ์ที่ไม่อยู่ในรายการ)', 'After hours (e.g. a holiday not in the list)'), SC_o('no', 'ในเวลาราชการ', 'Office hours')], get: r => r.ot || 'auto' },
   { k: 'duty', t: 'radio', l: L('อยู่ในเวรของโรงพยาบาลหรือไม่', 'Within a hospital duty shift?'), o: [SC_o('no', 'ไม่ใช่เวร (premium)', 'Not a duty shift (premium)'), SC_o('yes', 'อยู่ในเวร (ไม่คิด premium)', 'Duty shift (no premium)')] },
-  { k: 'risk', t: 'radio', l: L('หมวดความเสี่ยงของการผ่าตัด', 'Risk category of the operation'), o: FEE_RISK, get: (r, c) => r.risk || feeRiskAuto(c.c), h: L('ระบบเลือกให้จากตำแหน่งผ่าตัด ชื่อการผ่าตัด สถานที่ และภาวะแทรกซ้อน — ตรวจและแก้ได้', 'Pre-selected from site, operation, location and complications — check and change') },
+  { k: 'risk', t: 'select', l: L('หมวดความเสี่ยงของการผ่าตัด (เลือกได้หมวดเดียว ใช้หมวดสูงสุด)', 'Risk category of the operation (one only: the highest that applies)'), o: FEE_RISK, get: (r, c) => r.risk || feeRiskAuto(c.c), h: L('ระบบเลือกให้จากตำแหน่งผ่าตัด ชื่อการผ่าตัด สถานที่ และภาวะแทรกซ้อน — ตรวจและแก้ได้', 'Pre-selected from site, operation, location and complications — check and change') },
   { k: 'sp', t: 'html', l: L('หัตถการพิเศษ (+2 หน่วยต่อรายการ)', 'Special procedures (+2 units each)'), f: fi => { const c = fi.ctx.c, tech = ((c.intra.tech || []).concat(c.intra.awDevice ? [c.intra.awDevice] : [])).join(' | '), sp = (fi.rec.sp = fi.rec.sp || {}); return `<div class="chips">${FEE_SPECIAL.map(([k, l, re]) => { const on = sp[k] != null ? sp[k] === 'yes' : re.test(tech); return `<button type="button" class="chip${on ? ' on' : ''}" aria-pressed="${on}" data-act="feeSp" data-id="${c.id}" data-k="${k}" data-v="${on ? 'no' : 'yes'}">${esc(tx(l))}</button>`; }).join('')}</div>`; } },
   { t: 'calc', k: 'feeRes', l: L('ผลการคำนวณ', 'Result'), f: (r, c) => feeHTML(c.c) }
 ] }] };
 function feeHTML(c) {
   const m = feeCalc(c), b = n => n.toLocaleString('th-TH');
-  return `<div class="v9-fee">${m.why.length ? `<p class="pill warn">${ico('info')} ${m.why.map(esc).join(' · ')}</p>` : ''}${m.mins == null ? `<p class="pill warn">${T('ยังไม่มีเวลาเริ่ม/สิ้นสุด', 'No start or end time yet')}</p>` : ''}
+  return `<div class="v9-fee">${feeBar(m)}${m.why.length ? `<p class="pill warn">${ico('info')} ${m.why.map(esc).join(' · ')}</p>` : ''}${m.mins == null ? `<p class="pill warn">${T('ยังไม่มีเวลาเริ่ม/สิ้นสุด', 'No start or end time yet')}</p>` : ''}
     <table class="tbl ro compact"><tbody>${m.rows.map(([l, u]) => `<tr><td>${esc(l)}</td><td class="num">${u}</td></tr>`).join('')}<tr class="v9-tot"><td>${T('รวม', 'Total')}</td><td class="num"><b>${m.rows.reduce((n, r) => n + r[1], 0)}</b> ${T('หน่วย', 'units')}</td></tr></tbody></table>
     <div class="v9-fee-big"><div>${ico('steth')}<span>${T('วิสัญญีแพทย์', 'Anesthesiologist')}</span><b>${b(m.doc)} ฿</b></div><div>${ico('users')}<span>${T('วิสัญญีพยาบาล (20%)', 'Nurse anesthetist (20%)')}</span><b>${b(m.nurse)} ฿</b></div></div>
     <p class="small muted">${T(`หน่วยละ ${FEE.baht} บาท · เริ่มนับเวลาเมื่อให้ยาระงับความรู้สึกหรือทำหัตถการแรก สิ้นสุดเมื่อออกจากห้องผ่าตัด · ที่มา: ประกาศแพทยสภา 2563 ตารางที่ 4`, `${FEE.baht} baht per unit · time starts at the first anesthetic drug or procedure and ends on leaving the OR · Source: Medical Council of Thailand announcement 2563, table 4`)}</p></div>`;
 }
 ACTS.feeSp = b => { const c = caseById(b.dataset.id); c.fee = c.fee || {}; c.fee.sp = c.fee.sp || {}; c.fee.sp[b.dataset.k] = b.dataset.v; markDirty && markDirty(); S.keepScroll = true; render(); };
 V.fee = q => {
-  const list = S.db.cases.filter(c => c.intra && c.intra.anesStart && /_ot$/.test((c.preop || {}).serviceTime || '')).sort((a, b) => (b.date + b.start).localeCompare(a.date + a.start));
+  const list = S.db.cases.filter(c => c.intra && c.intra.anesStart && (feeIsOt(c) || c.fee)).sort((a, b) => (b.date + b.start).localeCompare(a.date + a.start));
   const sel = list.find(c => c.id === (q && q.id)) || list[0];
-  const rows = list.map(c => { const m = feeCalc(c); return `<tr class="click${sel && c.id === sel.id ? ' sel' : ''}" data-go="fee" data-id="${c.id}"><td>${fmtDate(c.date)}</td><td>${pName(c.pid)}<br><span class="muted small">${esc(c.surgeonOp)}</span></td><td>ASA ${esc(c.preop.asa)}${(c.preop.asaE || []).length ? 'E' : ''}</td><td>${m.mins ?? '—'}</td><td class="num">${m.ok ? m.units : '—'}</td><td class="num">${m.ok ? m.doc.toLocaleString('th-TH') : `<span class="muted small">${esc(m.why[0] || '—')}</span>`}</td></tr>`; }).join('');
+  const rows = list.map(c => { const m = feeCalc(c); return `<tr class="click${sel && c.id === sel.id ? ' sel' : ''}" data-go="fee" data-id="${c.id}"><td>${fmtDate(c.date)}<br><span class="muted small">${m.when.clock} · ${esc(tx(m.when.why)).replace(/ \(.*/, '')}</span></td><td>${pName(c.pid)}<br><span class="muted small">${esc(c.surgeonOp)}</span></td><td>ASA ${esc(c.preop.asa)}${(c.preop.asaE || []).length ? 'E' : ''}</td><td>${m.mins ?? '—'}</td><td class="num">${m.ok ? m.units : '—'}</td><td class="num">${m.ok ? m.doc.toLocaleString('th-TH') : `<span class="muted small">${esc(m.why[0] || '—')}</span>`}</td></tr>`; }).join('');
   let form = '';
   if (sel) { sel.fee = sel.fee || { duty: 'no' }; form = formHTML(SCHEMA.fee, sel.fee, { c: sel, p: pt(sel.pid) }, { id: 'fee-' + sel.id }); }
   return `${pageHead(T('ค่าตอบแทนวิสัญญีนอกเวลา (Premium)', 'After-hours anesthesia fee (premium)'), T('คำนวณอัตโนมัติจากบันทึกระงับความรู้สึก ตามเกณฑ์แพทยสภา', 'Calculated from the anesthesia record, Medical Council rules'))}
-    <div class="ws"><div class="ws-main"><div class="tblwrap"><table class="tbl list"><thead><tr><th>${T('วันที่', 'Date')}</th><th>${T('ผู้ป่วย', 'Patient')}</th><th>ASA</th><th>${T('นาที', 'Min')}</th><th>${T('หน่วย', 'Units')}</th><th>${T('แพทย์ (บาท)', 'Doctor (฿)')}</th></tr></thead><tbody>${rows || `<tr><td colspan="6" class="muted">${T('ไม่มีเคสนอกเวลา', 'No after-hours cases')}</td></tr>`}</tbody></table></div>
+    <div class="ws"><div class="ws-main"><div class="tblwrap"><table class="tbl list"><thead><tr><th>${T('วันที่ · เวลาเริ่ม', 'Date · start')}</th><th>${T('ผู้ป่วย', 'Patient')}</th><th>ASA</th><th>${T('นาที', 'Min')}</th><th>${T('หน่วย', 'Units')}</th><th>${T('แพทย์ (บาท)', 'Doctor (฿)')}</th></tr></thead><tbody>${rows || `<tr><td colspan="6" class="muted">${T('ไม่มีเคสนอกเวลา', 'No after-hours cases')}</td></tr>`}</tbody></table></div>
     ${sel ? `<h2 class="formtitle">${pName(sel.pid)} · ${esc(sel.surgeonOp)}</h2>${form}` : ''}</div></div>`;
 };
 SYSTEMS.or.nav.push({ v: 'fee', l: L('ค่าตอบแทนนอกเวลา', 'After-hours fee'), ic: 'coin' });
@@ -14716,7 +14822,7 @@ function v9Seed(db) {
   ];
   /* spread across days: ready = booked with pre-op done (future), done = finished cases with times (past and today) */
   const done = new Set(['P66', 'P71', 'P77', 'P79', 'P81', 'P82', 'P85', 'P86', 'P87', 'P88', 'P89', 'P90', 'P91', 'P99', 'P72', 'P76', 'P83']);
-  const startOf = { P66: [-2, '19:10', 65], P77: [-3, '22:40', 95], P79: [-2, '20:15', 50], P81: [-3, '18:30', 120], P82: [-4, '23:05', 150], P85: [-5, '02:20', 55], P86: [-2, '09:00', 210], P87: [-5, '08:30', 340], P88: [-2, '21:30', 240], P89: [-6, '01:10', 135], P90: [-3, '20:00', 180], P91: [-4, '09:30', 95], P99: [-7, '18:45', 40], P71: [-6, '08:30', 70], P72: [-7, '09:10', 85], P76: [-8, '08:15', 130], P83: [-8, '17:40', 35] };
+  const startOf = { P66: [-2, '19:10', 65], P77: [-3, '22:40', 95], P79: [-2, '20:15', 50], P81: [-3, '18:30', 120], P82: [-4, '23:05', 150], P85: [-5, '02:20', 55], P86: [-2, '17:00', 210], P87: [-5, '16:45', 340], P88: [-2, '21:30', 240], P89: [-6, '01:10', 135], P90: [-3, '20:00', 180], P91: [-4, '09:30', 95], P99: [-7, '18:45', 40], P71: [-6, '08:30', 70], P72: [-7, '09:10', 85], P76: [-8, '08:15', 130], P83: [-8, '17:40', 35] };
   let n = 26, ai = 9001; const slots = {}, slot = (d, or) => { const k = d + '|' + String(or).split('/')[0], j = (slots[k] = (slots[k] || 0) + 1) - 1; return hm(addMin(new Date(`${d}T08:30:00`), j * 180)); };
   L9.forEach(([id, hn, pre, fn, ln, en, sex, dob, bw, ht, o], i) => {
     pat(id, hn, pre, fn, ln, en, sex, dob, bw, ht, o.icu ? { admission: o.dx } : {});
@@ -14732,7 +14838,7 @@ function v9Seed(db) {
     if (isDone && /_ot$/.test(base.st)) c.fee = { duty: id === 'P79' ? 'yes' : 'no' };
   });
   /* after-hours elective cases for the fee demo */
-  ['P86', 'P87'].forEach(id => { const c = db.cases.find(x => x.pid === id); c.preop.serviceTime = 'el_ot'; c.fee = { duty: 'no' }; });
+  ['P86', 'P87', 'P83'].forEach(id => { const c = db.cases.find(x => x.pid === id); c.preop.serviceTime = 'el_ot'; c.fee = { duty: 'no' }; });
   /* chronic pain: label settings, add inpatients */
   db.chronic.forEach(k => { k.setting = k.setting || 'opd'; });
   const tmpl = db.chronic[0];
@@ -14743,8 +14849,295 @@ function v9Seed(db) {
   const T0 = new Date(NOW), atm = m => { const d = addMin(T0, -m); return `${ymd(d)} ${hm(d)}`; };
   db.ward.push({ id: 'W91', pid: 'P96', created: atm(55), status: 'pending', ward: 'อายุรกรรมประสาท', bed: '12', by: 'นพ.ปกรณ์ (Neuro R1)', urgency: 'urgent', req: { type: 'lp', reason: 'ไข้ ปวดศีรษะ คอแข็ง สงสัยเยื่อหุ้มสมองอักเสบ CT ปกติ เจาะหลังไม่สำเร็จ 2 ครั้ง (ผู้ป่วยสมมติ)', antico: 'no', plt: '210', inr: '1.0', consentDone: 'yes' }, rep: {} },
     { id: 'W92', pid: 'P88', created: atm(200), status: 'pending', ward: 'ICU ศัลยกรรม', bed: '3', by: 'นพ.วิชัย (CVT fellow)', urgency: 'routine', req: { type: 'ld', reason: 'นัดทำ TEVAR ครอบคลุมหลอดเลือดแดงช่วงอก ขอใส่ lumbar drain ป้องกันไขสันหลังขาดเลือด (ผู้ป่วยสมมติ)', antico: 'no', plt: '180', inr: '1.1', consentDone: 'yes' }, rep: {} });
+  if (typeof v91Seed === 'function') v91Seed(db, { day, yrs, atm, pat });
 }
 /* v9Seed is called from buildDB3 (data3.js) before the v6/v7 sample-data passes, so the new cases get their theatre plans and recovery observations too */
+
+/* ---- v91.js ---- */
+/* ===== v9.1: fixes after the independent review of v9 against the original requests =====
+   Less text and typing (folded help, short pick lists, ICD search), children in the pre-op clinic lists, colour icons,
+   after-hours fee from date and time, chronic pain setting, growth card everywhere, severity per complication after surgery,
+   ward-procedure clean-up, WHO checklist in Thai, spinal discharge criteria first, PONV "not assessed" state. */
+
+/* ---------- long pick lists: show the chosen and the commonest first; the rest on request ---------- */
+ACTS.pickAll = b => { S.pick = S.pick || {}; S.pick[b.dataset.pk] = !S.pick[b.dataset.pk]; const fi = fiOf(b), sec = b.closest('[data-sec]'); if (fi && sec) rerenderSec(fi, sec); else { S.keepScroll = true; render(); } };
+
+/* ---------- ICD search picker (replaces the long chip lists; also beside diagnosis/operation in every form) ---------- */
+const V91_ICD10_MORE = [['K81.0', 'Acute cholecystitis'], ['K56.6', 'Other and unspecified intestinal obstruction'], ['K25.5', 'Gastric ulcer, chronic or unspecified with perforation'], ['K26.5', 'Duodenal ulcer, chronic or unspecified with perforation'], ['K43.9', 'Ventral hernia without obstruction or gangrene'], ['K42.9', 'Umbilical hernia without obstruction or gangrene'], ['K60.3', 'Anal fistula'], ['K61.0', 'Anal abscess'], ['I84.9', 'Haemorrhoids, unspecified'], ['C16.9', 'Malignant neoplasm of stomach, unspecified'], ['C22.0', 'Liver cell carcinoma'], ['C25.9', 'Malignant neoplasm of pancreas, unspecified'], ['C53.9', 'Malignant neoplasm of cervix uteri, unspecified'], ['C56', 'Malignant neoplasm of ovary'], ['C61', 'Malignant neoplasm of prostate'], ['C67.9', 'Malignant neoplasm of bladder, unspecified'], ['C73', 'Malignant neoplasm of thyroid gland'], ['C32.9', 'Malignant neoplasm of larynx, unspecified'], ['E04.2', 'Nontoxic multinodular goitre'], ['E05.0', 'Thyrotoxicosis with diffuse goitre'], ['E66.8', 'Other obesity'], ['G56.0', 'Carpal tunnel syndrome'], ['G90.5', 'Complex regional pain syndrome type I'], ['G50.0', 'Trigeminal neuralgia'], ['B02.2', 'Zoster with other nervous system involvement (postherpetic neuralgia)'], ['M54.5', 'Low back pain'], ['M54.4', 'Lumbago with sciatica'], ['M51.1', 'Lumbar and other intervertebral disc disorders with radiculopathy'], ['M48.0', 'Spinal stenosis'], ['M16.1', 'Other primary coxarthrosis'], ['M20.1', 'Hallux valgus (acquired)'], ['M23.2', 'Derangement of meniscus due to old tear or injury'], ['M79.7', 'Fibromyalgia'], ['R52.1', 'Chronic intractable pain'], ['R52.2', 'Other chronic pain'], ['S82.2', 'Fracture of shaft of tibia'], ['S52.5', 'Fracture of lower end of radius'], ['S42.2', 'Fracture of upper end of humerus'], ['S06.4', 'Epidural haemorrhage'], ['S36.0', 'Injury of spleen'], ['T81.0', 'Haemorrhage and haematoma complicating a procedure'], ['N20.0', 'Calculus of kidney'], ['N20.1', 'Calculus of ureter'], ['N81.4', 'Uterovaginal prolapse, unspecified'], ['N83.2', 'Other and unspecified ovarian cysts'], ['O00.1', 'Tubal pregnancy'], ['O34.2', 'Maternal care due to uterine scar from previous surgery'], ['O72.1', 'Other immediate postpartum haemorrhage'], ['Q21.0', 'Ventricular septal defect'], ['Q21.1', 'Atrial septal defect'], ['Q25.0', 'Patent ductus arteriosus'], ['Q40.0', 'Congenital hypertrophic pyloric stenosis'], ['Q54.9', 'Hypospadias, unspecified'], ['K40.3', 'Unilateral or unspecified inguinal hernia, with obstruction, without gangrene'], ['J35.0', 'Chronic tonsillitis'], ['J34.2', 'Deviated nasal septum'], ['J32.9', 'Chronic sinusitis, unspecified'], ['H26.9', 'Cataract, unspecified'], ['H33.0', 'Retinal detachment with retinal break'], ['I35.0', 'Aortic (valve) stenosis'], ['I34.0', 'Mitral (valve) insufficiency'], ['I71.4', 'Abdominal aortic aneurysm, without mention of rupture'], ['I70.2', 'Atherosclerosis of arteries of extremities'], ['I65.2', 'Occlusion and stenosis of carotid artery'], ['I21.9', 'Acute myocardial infarction, unspecified'], ['I62.0', 'Subdural haemorrhage (acute)(nontraumatic)'], ['F32.2', 'Severe depressive episode without psychotic symptoms'], ['K21.9', 'Gastro-oesophageal reflux disease without oesophagitis'], ['Z01.8', 'Other specified special examinations']];
+const V91_ICD9_MORE = [['51.22', 'Cholecystectomy (open)'], ['53.00', 'Unilateral repair of inguinal hernia, not otherwise specified'], ['53.41', 'Repair of umbilical hernia with prosthesis'], ['54.11', 'Exploratory laparotomy'], ['54.21', 'Laparoscopy'], ['44.41', 'Suture of gastric ulcer site'], ['44.42', 'Suture of duodenal ulcer site'], ['43.82', 'Laparoscopic vertical (sleeve) gastrectomy'], ['45.76', 'Sigmoidectomy'], ['49.46', 'Excision of hemorrhoids'], ['49.12', 'Anal fistulectomy'], ['06.4', 'Complete thyroidectomy'], ['06.2', 'Unilateral thyroid lobectomy'], ['85.21', 'Local excision of lesion of breast'], ['85.43', 'Unilateral extended simple mastectomy'], ['40.11', 'Biopsy of lymphatic structure (sentinel node)'], ['28.2', 'Tonsillectomy without adenoidectomy'], ['28.3', 'Tonsillectomy with adenoidectomy'], ['20.01', 'Myringotomy with insertion of tube'], ['21.5', 'Submucous resection of nasal septum'], ['30.4', 'Radical laryngectomy'], ['31.1', 'Temporary tracheostomy'], ['27.62', 'Correction of cleft palate'], ['23.2', 'Restoration of tooth by filling'], ['62.5', 'Orchiopexy'], ['43.3', 'Pyloromyotomy'], ['04.43', 'Release of carpal tunnel'], ['77.51', 'Bunionectomy with soft tissue correction and osteotomy of the first metatarsal'], ['80.6', 'Excision of semilunar cartilage of knee'], ['81.52', 'Partial hip replacement'], ['79.36', 'Open reduction of fracture with internal fixation, tibia and fibula'], ['79.32', 'Open reduction of fracture with internal fixation, radius and ulna'], ['78.65', 'Removal of implanted devices from bone, femur'], ['78.63', 'Removal of implanted devices from bone, radius and ulna'], ['03.09', 'Other exploration and decompression of spinal canal (laminectomy)'], ['81.08', 'Lumbar and lumbosacral fusion, posterior technique'], ['80.51', 'Excision of intervertebral disc'], ['01.24', 'Other craniotomy'], ['01.59', 'Other excision or destruction of lesion or tissue of brain'], ['02.34', 'Ventricular shunt to abdominal cavity and organs'], ['36.13', 'Aortocoronary bypass of three coronary arteries'], ['35.22', 'Other replacement of aortic valve'], ['35.24', 'Other replacement of mitral valve'], ['38.12', 'Endarterectomy, other vessels of head and neck (carotid)'], ['39.71', 'Endovascular implantation of graft in abdominal aorta'], ['39.73', 'Endovascular implantation of graft in thoracic aorta'], ['39.27', 'Arteriovenostomy for renal dialysis'], ['74.1', 'Low cervical cesarean section'], ['66.32', 'Other bilateral ligation and division of fallopian tubes'], ['68.49', 'Other and unspecified total abdominal hysterectomy'], ['65.25', 'Other laparoscopic local excision or destruction of ovary'], ['69.09', 'Other dilation and curettage'], ['57.49', 'Other transurethral excision or destruction of lesion or tissue of bladder'], ['56.0', 'Transurethral removal of obstruction from ureter and renal pelvis'], ['55.04', 'Percutaneous nephrostomy with fragmentation'], ['13.41', 'Phacoemulsification and aspiration of cataract'], ['14.74', 'Other mechanical vitrectomy'], ['45.13', 'Other endoscopy of small intestine (EGD)'], ['45.23', 'Colonoscopy'], ['51.10', 'Endoscopic retrograde cholangiopancreatography (ERCP)'], ['88.91', 'Magnetic resonance imaging of brain and brain stem'], ['87.03', 'Computerized axial tomography of head'], ['03.31', 'Spinal tap (lumbar puncture)'], ['03.91', 'Injection of anesthetic into spinal canal for analgesia'], ['03.92', 'Injection of other agent into spinal canal (epidural steroid)'], ['04.81', 'Injection of anesthetic into peripheral nerve for analgesia'], ['05.31', 'Injection of anesthetic into sympathetic nerve for analgesia'], ['04.2', 'Destruction of cranial and peripheral nerves (radiofrequency ablation)'], ['38.91', 'Arterial catheterization'], ['38.93', 'Venous catheterization, not elsewhere classified'], ['96.04', 'Insertion of endotracheal tube']];
+const icdAdd = (list, more) => more.forEach(([c, d]) => { if (!list.some(x => x.c === c)) list.push({ c, d }); });
+icdAdd(V9_ICD10, V91_ICD10_MORE); icdAdd(V9_ICD9, V91_ICD9_MORE);
+/* Thai words people type, mapped to the English term used in the code titles */
+const ICD_TH = { 'นิ่วถุงน้ำดี': 'gallbladder', 'ถุงน้ำดี': 'cholecyst', 'ไส้ติ่ง': 'append', 'ไส้เลื่อน': 'hernia', 'ข้อเข่าเสื่อม': 'gonarthrosis', 'เข่า': 'knee', 'สะโพก': 'hip', 'สะโพกหัก': 'femur', 'กระดูกหัก': 'fracture', 'มะเร็ง': 'malignant', 'เต้านม': 'breast', 'ปอด': 'lung', 'ลำไส้': 'colon', 'ทวารหนัก': 'rect', 'มดลูก': 'uter', 'รังไข่': 'ovar', 'ต่อมลูกหมาก': 'prostat', 'ไทรอยด์': 'thyroid', 'ต้อกระจก': 'cataract', 'ทอนซิล': 'tonsil', 'ผ่าคลอด': 'cesarean', 'ครรภ์': 'pregnan', 'ครรภ์เป็นพิษ': 'pre-eclampsia', 'คลอด': 'deliver', 'สมอง': 'brain', 'กะโหลก': 'cranio', 'หัวใจ': 'coronary', 'หลอดเลือดโป่งพอง': 'aneurysm', 'ไต': 'kidney', 'นิ่ว': 'calculus', 'ริดสีดวง': 'hemorrhoid', 'ฝี': 'abscess', 'ปวดหลัง': 'back pain', 'ปวดเรื้อรัง': 'chronic', 'งูสวัด': 'zoster', 'อ้วน': 'obesity', 'ลมชัก': 'epilepsy', 'เพดานโหว่': 'cleft', 'ฟันผุ': 'caries', 'อัณฑะ': 'test', 'ส่องกล้อง': 'scop', 'เจาะหลัง': 'spinal', 'ท่อช่วยหายใจ': 'endotracheal', 'ตัดมดลูก': 'hysterectomy', 'ตัดเต้านม': 'mastectomy', 'เปลี่ยนข้อ': 'replacement' };
+const ICD_SETS = { icd10: V9_ICD10, icd9: V9_ICD9 };
+const ICD_STOP = /^(with|without|other|unspecified|left|right|acute|chronic|primary|total|open|repair|removal|and|the|for|from|type|part|site|under|bilateral|unilateral|partial|emergency|elective|severe|mild|patient|status|post|pain|disease|disorder|syndrome|surgery|operation|procedure|excision|injury|multiple|upper|lower|stage|grade|history|side|abdominal|laparoscopic|endoscopic|endovascular|thoracic|lumbar|cervical|percutaneous|transurethral|internal|external|implantation|insertion|injection)$/;
+function icdFind(set, q, max) {
+  q = String(q || '').trim().toLowerCase(); if (!q) return [];
+  const alt = Object.keys(ICD_TH).filter(k => q.includes(k)).map(k => [ICD_TH[k], k.length]);
+  const hay = x => (x.c + ' ' + x.d).toLowerCase().replace(/haem/g, 'hem').replace(/oesoph/g, 'esoph');
+  const qq = q.replace(/haem/g, 'hem').replace(/oesoph/g, 'esoph'), words = qq.split(/\s+/).filter(Boolean);
+  const out = ICD_SETS[set].map(x => { const h = hay(x); let s = 0; if (x.c.toLowerCase().startsWith(qq)) s += 10; if (words.every(w => h.includes(w))) s += 5; alt.forEach(([a, w]) => { if (h.includes(a)) s += 2 + w; }); return [s, x]; }).filter(a => a[0] > 0).sort((a, b) => b[0] - a[0] || a[1].c.localeCompare(b[1].c));
+  return out.slice(0, max || 12).map(a => a[1]);
+}
+function icdSuggest(set, text, have) {
+  const t = String(text || '').toLowerCase().replace(/haem/g, 'hem').replace(/oesoph/g, 'esoph'); if (t.length < 4) return [];
+  const words = [...new Set(t.split(/[^a-z]+/).filter(w => w.length >= 5 && !ICD_STOP.test(w)))].map(w => w.slice(0, Math.max(5, w.length - 3)));
+  const alt = Object.keys(ICD_TH).filter(k => t.includes(k)).map(k => ICD_TH[k]);
+  const keys = [...words, ...alt]; if (!keys.length) return [];
+  /* only the best matches: a code that shares fewer words with the text than the best one is noise */
+  const all = ICD_SETS[set].map(x => { const h = x.d.toLowerCase().replace(/haem/g, 'hem').replace(/oesoph/g, 'esoph'); return [keys.filter(w => h.includes(w)).length, x]; }).filter(a => a[0] > 0), best = Math.max(0, ...all.map(a => a[0]));
+  return all.filter(a => a[0] === best && !have.includes(a[1].c)).slice(0, 3).map(a => a[1]);
+}
+const icdLabel = (set, c) => { const x = ICD_SETS[set].find(y => y.c === c); return x ? `${x.c} ${x.d}` : c; };
+/* a schema field: k = record key (array of codes), set = icd10 | icd9, src = record key(s) of the free text it sits beside */
+function icdField(k, set, l, src, x) {
+  const srcText = fi => [].concat(src || []).map(s => fi.rec[s] || '').join(' ');   /* "from", not "src": the form engine prints f.src as a source badge */
+  return Object.assign({ k, t: 'html', l, icd: set, from: src,
+    count: r => (r[k] || []).length > 0,
+    ro: fi => { const a = (fi.rec[k] || []).filter(c => c !== 'Other'); return a.length ? a.map(c => `<span class="pill">${esc(icdLabel(set, c))}</span>`).join(' ') : '<span class="muted">—</span>'; },
+    f: fi => {
+      const a = (Array.isArray(fi.rec[k]) ? fi.rec[k] : []).filter(c => c !== 'Other'), sug = icdSuggest(set, srcText(fi), a);
+      const ex = set === 'icd10' ? T('เช่น K80 หรือ นิ่วถุงน้ำดี', 'e.g. K80 or gallstone') : T('เช่น 51.23 หรือ cholecystectomy', 'e.g. 51.23 or cholecystectomy');
+      return `<div class="icdp" data-icdp="${k}" data-set="${set}">
+        ${a.length ? `<div class="chips icd-sel">${a.map(c => `<button type="button" class="chip on" data-act="icdDel" data-k="${k}" data-v="${esc(c)}" aria-label="${T('ลบ', 'Remove')} ${esc(c)}">${esc(icdLabel(set, c))} <span aria-hidden="true">✕</span></button>`).join('')}</div>` : ''}
+        ${sug.length ? `<div class="icd-sug"><span class="small muted">${ico('search')} ${T('ตรงกับข้อความที่พิมพ์ไว้ แตะเพื่อเลือก', 'Matches the text entered: tap to pick')}</span><div class="chips">${sug.map(x => `<button type="button" class="chip" data-act="icdAdd" data-k="${k}" data-v="${esc(x.c)}">${esc(x.c)} ${esc(x.d)}</button>`).join('')}</div></div>` : ''}
+        <input class="in icd-q" type="search" autocomplete="off" placeholder="${T('ค้นหารหัสหรือชื่อ', 'Search code or name')} (${ex})" aria-label="${esc(tx(l))}: ${T('ค้นหา', 'search')}">
+        <div class="icd-res" hidden></div></div>`;
+    } }, x || {});
+}
+function icdSet(b, fn) {
+  const fi = fiOf(b); if (!fi || fi.ro) return; const k = b.dataset.k, f = fi.fmap[k];
+  const arr = (Array.isArray(fi.rec[k]) ? fi.rec[k] : []).filter(c => c !== 'Other'); fi.rec[k] = fn(arr);
+  /* picking a code fills an empty diagnosis/operation box, so nothing has to be typed twice */
+  const s0 = f && [].concat(f.from || [])[0];
+  if (s0 && b.dataset.act === 'icdAdd' && !String(fi.rec[s0] || '').trim()) { const x = ICD_SETS[f.icd].find(y => y.c === b.dataset.v); if (x) fi.rec[s0] = x.d; }
+  markDirty(); const sec = b.closest('[data-sec]'); if (sec) rerenderSec(fi, sec);
+  const q = $(`[data-form="${fi.id}"] [data-icdp="${k}"] .icd-q`); if (q && b.dataset.act === 'icdAdd') q.focus({ preventScroll: true });
+}
+ACTS.icdAdd = b => icdSet(b, a => a.includes(b.dataset.v) ? a : [...a, b.dataset.v]);
+ACTS.icdDel = b => icdSet(b, a => a.filter(c => c !== b.dataset.v));
+document.addEventListener('input', e => {
+  const el = e.target; if (!el.classList || !el.classList.contains('icd-q')) return;
+  const box = el.closest('.icdp'), res = $('.icd-res', box), k = box.dataset.icdp, set = box.dataset.set, q = el.value.trim();
+  const hits = icdFind(set, q), codeLike = set === 'icd10' ? /^[A-Za-z]\d{2}(\.\d{1,2})?$/.test(q) : /^\d{2}(\.\d{1,2})?$/.test(q);
+  const free = codeLike && !hits.some(x => x.c.toLowerCase() === q.toLowerCase()) ? `<button type="button" class="icd-hit" data-act="icdAdd" data-k="${k}" data-v="${esc(q.toUpperCase())}"><b>${esc(q.toUpperCase())}</b> <span>${T('ใช้รหัสนี้ตามที่พิมพ์ (ไม่อยู่ในรายการย่อ)', 'Use this code as typed (not in the short list)')}</span></button>` : '';
+  res.hidden = !q;
+  res.innerHTML = hits.map(x => `<button type="button" class="icd-hit" data-act="icdAdd" data-k="${k}" data-v="${esc(x.c)}"><b>${esc(x.c)}</b> <span>${esc(x.d)}</span></button>`).join('') + free || `<p class="small muted">${T('ไม่พบ ลองพิมพ์รหัสเต็ม เช่น K80.2', 'Nothing found. Try the full code, e.g. K80.2')}</p>`;
+});
+(function patchIcd() {
+  const put = (schema, secId, after, field) => { const s = SCHEMA[schema].sections.find(x => x.id === secId); if (!s) return; const i = s.f.findIndex(f => f.k === after); if (i >= 0 && !s.f.some(f => f.k === field.k)) s.f.splice(i + 1, 0, field); };
+  const dx = SCHEMA.intra.sections.find(s => s.id === 'dx');
+  const rep = (k, f) => { const i = dx.f.findIndex(x => x.k === k); if (i >= 0) dx.f[i] = f; };
+  rep('icd10', icdField('icd10', 'icd10', L('รหัส ICD-10 การวินิจฉัย', 'ICD-10 diagnosis codes'), 'postDx'));
+  rep('icd9', icdField('icd9', 'icd9', L('รหัส ICD-9-CM หัตถการ', 'ICD-9-CM procedure codes'), 'opDone'));
+  put('preop', 'dx', 'preDx', icdField('icd10', 'icd10', L('รหัส ICD-10 การวินิจฉัย', 'ICD-10 diagnosis codes'), 'preDx'));
+  put('preop', 'dx', 'op', icdField('icd9', 'icd9', L('รหัส ICD-9-CM การผ่าตัดที่วางแผน', 'ICD-9-CM planned procedure codes'), 'op'));
+  put('consultReq', 'op', 'dx', icdField('icd10', 'icd10', L('รหัส ICD-10 การวินิจฉัย', 'ICD-10 diagnosis codes'), 'dx'));
+  put('consultReq', 'op', 'op', icdField('icd9', 'icd9', L('รหัส ICD-9-CM การผ่าตัด', 'ICD-9-CM procedure codes'), 'op'));
+  put('chronic', 'dx', 'dx', icdField('icd10', 'icd10', L('รหัส ICD-10 การวินิจฉัย', 'ICD-10 diagnosis codes'), 'dx'));
+  /* the diagnosis and operation boxes can now be filled by picking a code */
+  const h = L('พิมพ์เอง หรือเลือกรหัสด้านล่างแล้วระบบเติมชื่อให้', 'Type it, or pick a code below and the name is filled in');
+  [['preop', 'dx', ['preDx', 'op']], ['consultReq', 'op', ['dx', 'op']], ['chronic', 'dx', ['dx']]].forEach(([sc, sid, ks]) => { const s = SCHEMA[sc].sections.find(x => x.id === sid); if (!s) return; s.reactive = s.reactive || false; ks.forEach(k => { const f = s.f.find(x => x.k === k); if (f) f.h = h; }); });
+})();
+/* the anesthesia record starts with the codes already chosen before surgery */
+function v91IcdCarry(c) { if (!c || !c.intra || !c.preop) return; ['icd10', 'icd9'].forEach(k => { if (!(c.intra[k] || []).length && (c.preop[k] || []).length) c.intra[k] = c.preop[k].slice(); }); }
+
+/* ---------- premium fee: after hours is worked out from the date and the time anesthesia started ---------- */
+/* public holidays with a fixed date; holidays that follow the lunar calendar or are announced each year are set by hand on the fee page */
+const TH_HOLIDAY = { '01-01': L('วันขึ้นปีใหม่', 'New Year\'s Day'), '04-06': L('วันจักรี', 'Chakri Day'), '04-13': L('วันสงกรานต์', 'Songkran'), '04-14': L('วันสงกรานต์', 'Songkran'), '04-15': L('วันสงกรานต์', 'Songkran'), '05-01': L('วันแรงงาน', 'Labour Day'), '05-04': L('วันฉัตรมงคล', 'Coronation Day'), '06-03': L('วันเฉลิมพระชนมพรรษาพระราชินี', 'Queen\'s Birthday'), '07-28': L('วันเฉลิมพระชนมพรรษา ร.10', 'King\'s Birthday'), '08-12': L('วันแม่แห่งชาติ', 'Mother\'s Day'), '10-13': L('วันนวมินทรมหาราช', 'King Bhumibol Memorial Day'), '10-23': L('วันปิยมหาราช', 'Chulalongkorn Day'), '12-05': L('วันพ่อแห่งชาติ', 'Father\'s Day'), '12-10': L('วันรัฐธรรมนูญ', 'Constitution Day'), '12-31': L('วันสิ้นปี', 'New Year\'s Eve') };
+const FEE_OFFICE = [480, 990];   /* a working day's list: 08:00–16:30 (a first case that starts at 08:00–08:30 is still the day list) */
+function feeWhen(c) {
+  const s = feeStart(c), date = c.date || TODAY, t = s != null ? ((s % 1440) + 1440) % 1440 : c.start ? toMin(c.start) : null;
+  const d = new Date(date + 'T12:00:00'), dow = d.getDay(), hol = TH_HOLIDAY[date.slice(5)];
+  const clock = t == null ? '—' : `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+  const dayL = [L('อาทิตย์', 'Sunday'), L('จันทร์', 'Monday'), L('อังคาร', 'Tuesday'), L('พุธ', 'Wednesday'), L('พฤหัสบดี', 'Thursday'), L('ศุกร์', 'Friday'), L('เสาร์', 'Saturday')][dow];
+  let ot = false, why = L('วันทำการ ในเวลา 08:00–16:30', 'Working day, 08:00–16:30');
+  if (hol) { ot = true; why = L(`วันหยุดราชการ (${hol.th})`, `Public holiday (${hol.en})`); }
+  else if (dow === 0 || dow === 6) { ot = true; why = L('วันเสาร์–อาทิตย์', 'Weekend'); }
+  else if (t != null && (t < FEE_OFFICE[0] || t >= FEE_OFFICE[1])) { ot = true; why = L('นอกเวลาราชการ (ตั้งแต่ 16:30 ถึงก่อน 08:00)', 'After hours (16:30 until before 08:00)'); }
+  return { ot, why, clock, date, dayL, known: t != null };
+}
+const feeIsOt = c => { const f = c.fee || {}; return f.ot === 'yes' ? true : f.ot === 'no' ? false : feeWhen(c).ot; };
+const FEE_COL = ['#2563eb', '#7c3aed', '#dc2626', '#0891b2', '#d97706', '#059669', '#be185d', '#4d7c0f', '#64748b'];
+/* one bar that shows where the units come from */
+function feeBar(m) {
+  const rows = m.rows.filter(r => r[1] > 0), tot = rows.reduce((n, r) => n + r[1], 0); if (!tot) return '';
+  const short = l => String(l).replace(/\s*\(.*$/, '');
+  return `<div class="v91-feebar" role="img" aria-label="${T('สัดส่วนหน่วยค่าตอบแทน', 'Where the units come from')}">${rows.map((r, i) => `<span style="flex:${r[1]};background:${FEE_COL[i % FEE_COL.length]}" title="${esc(short(r[0]))}: ${r[1]}">${r[1]}</span>`).join('')}</div>
+    <ul class="v91-feekey">${rows.map((r, i) => `<li><i style="background:${FEE_COL[i % FEE_COL.length]}"></i>${esc(short(r[0]))} <b>${r[1]}</b></li>`).join('')}</ul>`;
+}
+
+/* ---------- growth: a percentile bar, and a strip in the patient banner so it shows on every page of a child ---------- */
+function v91PctBar(a) {
+  if (!a || !a.pct) return '';
+  const p = /</.test(a.pct) ? 1.5 : />/.test(a.pct) ? 98.5 : +String(a.pct).replace(/\D/g, '');
+  return `<span class="v91-pbar" aria-hidden="true"><i style="left:${Math.max(1, Math.min(99, p))}%"></i></span><span class="v91-pbar-x" aria-hidden="true"><span>P3</span><span>P50</span><span>P97</span></span>`;
+}
+function v91GrowthStrip(p, c) {
+  if (!p || !p.dob || ageYMD(p.dob).y >= 19) return '';
+  const pre = (c && c.preop) || {}, v = p.vitals || {}, w = num(pre.bw) || num(v.bw), h = num(pre.ht) || num(v.ht);
+  const g = growthOf(p.sex, p.dob, w, h, NOW); if (!g || (!g.wfa && !g.hfa)) return '';
+  const one = (k, l, a) => a && a.pm != null ? `<span class="v91-gs"><span class="small">${l}</span> <b>${esc(a.pct)}</b> <span class="small muted">${a.pm}%</span></span>` : '';
+  return `<div class="v91-gstrip">${ico('growth')}<span class="fl-l">${T('การเจริญเติบโต', 'Growth')}</span>${w ? `<span class="small">${w} kg${h ? ` / ${h} cm` : ''}</span>` : ''}${one('wfa', T('น้ำหนักตามอายุ', 'Weight-for-age'), g.wfa)}${one('hfa', T(g.inf ? 'ความยาวตามอายุ' : 'ส่วนสูงตามอายุ', g.inf ? 'Length-for-age' : 'Height-for-age'), g.hfa)}${one('wfh', T('น้ำหนักตามส่วนสูง', 'Weight-for-height'), g.wfh)}</div>`;
+}
+/* adult BMI classes do not apply to children: show the number only */
+(function patchBmi() {
+  SCHEMA.preop.sections.forEach(s => s.f.forEach(row => { if (row.t !== 'row') return; const f = row.f.find(x => x.k === 'bmi' && x.t === 'calc'); if (!f) return; const f0 = f.f;
+    f.f = (r, c) => { const kid = c && c.p && c.p.dob && ageYMD(c.p.dob).y < 19, b = bmiOf(r); return kid ? (b ? `<b class="big">${b.toFixed(1)}</b> kg/m² <span class="muted">${T('เด็ก: ดูการเจริญเติบโตด้านล่าง ไม่ใช้เกณฑ์ผู้ใหญ่', 'Child: see growth below; adult classes do not apply')}</span>` : '—') : f0(r, c); }; }));
+})();
+
+/* ---------- visit after surgery: severity for each complication, with the same minimum levels as the anesthesia record ---------- */
+(function patchPostopSev() {
+  const cp = SCHEMA.postop.sections.find(s => s.id === 'comp'); if (!cp) return;
+  const i = cp.f.findIndex(f => f.k === 'compSev'); if (i < 0) return;
+  const names = r => (r.comps || []).filter(x => x && x !== 'None');
+  const fix = r => { const by = (r.compSevBy = r.compSevBy || {}); Object.keys(by).forEach(k => { if (!names(r).includes(k)) delete by[k]; }); names(r).forEach(n => { const m = v9SevMin(n); if (m && (!by[n] || sevRank(by[n]) < sevRank(m))) by[n] = m; }); const top = Object.values(by).sort((a, b) => sevRank(b) - sevRank(a))[0]; if (top) r.compSev = top; return by; };
+  cp.reactive = true;
+  cp.f.splice(i + 1, 0, { t: 'calc', k: 'compSev', l: L('ความรุนแรงสูงสุด', 'Highest severity'), w: r => names(r).length > 0, f: r => { fix(r); return r.compSev ? `<span class="pill ${sevRank(r.compSev) >= 4 ? 'bad' : 'warn'}">${esc(optLabel(LISTS.severity, r.compSev))}</span>` : `<span class="muted">${T('ยังไม่ได้เลือก', 'Not chosen yet')}</span>`; } });
+  cp.f[i] = { k: 'compSevBy', t: 'html', l: L('ความรุนแรงของแต่ละภาวะ', 'Severity of each complication'), w: r => names(r).length > 0, req: true,
+    count: r => { const by = fix(r); return names(r).every(n => by[n]); },
+    ro: fi => { const by = fix(fi.rec); return names(fi.rec).map(n => `<div>${esc(optLabel(LISTS.postopComplications, n) || n)}: <b>${esc(by[n] ? optLabel(LISTS.severity, by[n]) : '—')}</b></div>`).join(''); },
+    f: fi => { const r = fi.rec, by = fix(r); return `<div class="v91-sev">${names(r).map(n => { const m = v9SevMin(n), opts = v9SevOpts({ name: n }); return `<label class="v91-sevrow"><span>${esc(optLabel(LISTS.postopComplications, n) || n)}${m ? ` <small class="muted">${T('ขั้นต่ำ', 'at least')} ${m}</small>` : ''}</span><select class="in" data-sevby="${esc(n)}" aria-label="${T('ความรุนแรง', 'Severity')}: ${esc(n)}"><option value="">${T('— เลือกระดับ —', '— choose level —')}</option>${opts.map(o => `<option value="${o.v}"${by[n] === o.v ? ' selected' : ''}>${esc(tx(o.l || o) || optLabel(LISTS.severity, o.v))}</option>`).join('')}</select></label>`; }).join('')}</div>`; } };
+})();
+/* stored on "input", which comes before "change": the core change handler then redraws the section with the new value */
+document.addEventListener('input', e => {
+  const el = e.target; if (!el.dataset || el.dataset.sevby == null) return;
+  const fi = fiOf(el); if (!fi || fi.ro) return;
+  (fi.rec.compSevBy = fi.rec.compSevBy || {})[el.dataset.sevby] = el.value; if (!el.value) delete fi.rec.compSevBy[el.dataset.sevby];
+  markDirty();
+});
+
+/* ---------- chronic pain: outpatient or inpatient is a field of the form; inpatients get ward, bed and referring team ---------- */
+(function patchChronic() {
+  const hx = SCHEMA.chronic.sections.find(s => s.id === 'hx'); if (!hx) return; hx.reactive = true;
+  hx.f.unshift(
+    { k: 'setting', t: 'radio', l: L('ประเภทผู้ป่วย', 'Setting'), o: [SC_o('opd', 'ผู้ป่วยนอก (OPD)', 'Outpatient (OPD)'), SC_o('ipd', 'ผู้ป่วยใน (IPD)', 'Inpatient (IPD)')], get: (r, c) => (c.k && c.k.setting) || r.setting || 'opd', set: (r, c, v) => { r.setting = v; if (c.k) c.k.setting = v; } },
+    { t: 'row', w: (r, c) => ((c.k && c.k.setting) || r.setting) === 'ipd', f: [{ k: 'ward', t: 'text', l: L('หอผู้ป่วย', 'Ward'), }, { k: 'bed', t: 'text', l: L('เตียง', 'Bed') }, { k: 'refBy', t: 'text', l: L('ทีมที่ส่งปรึกษา', 'Referring team'), list: 'staff' }] });
+})();
+
+/* ---------- ward procedures: one set of fields per procedure, Thai labels, who did it and the local anesthetic ---------- */
+(function patchWard91() {
+  const p = SCHEMA.wardRep.sections.find(s => s.id === 'p'), yn = p.f.find(f => f.k === 'proc'); if (!yn) return;
+  const d = yn.d, typed = (r, c) => !!v9WKind(c), free = (r, c) => !v9WKind(c);
+  const f = k => d.find(x => x.k === k);
+  /* the free-text name, site and size repeat what the procedure's own fields already ask: keep them for other procedures only */
+  ['procType', 'procSite'].forEach(k => { if (f(k)) f(k).w = free; });
+  const row = d.find(x => x.t === 'row' && x.f.some(y => y.k === 'device')); if (row) { const dv = row.f.find(y => y.k === 'device'); dv.w = free; }
+  const TH = { 'None': 'ไม่มี', 'Arterial puncture': 'แทงโดนหลอดเลือดแดง', 'Hematoma': 'ก้อนเลือด', 'Pneumothorax': 'ลมรั่วในช่องเยื่อหุ้มปอด', 'Failed': 'ทำไม่สำเร็จ', 'Arrhythmia': 'หัวใจเต้นผิดจังหวะ', 'Dural puncture headache': 'ปวดศีรษะหลังเจาะน้ำไขสันหลัง', 'Paresthesia': 'ชาหรือเสียวแปลบ', 'Bloody tap': 'เจาะได้เลือด', 'Infection': 'ติดเชื้อ', 'Catheter malposition': 'สายอยู่ผิดตำแหน่ง', 'Distal ischemia': 'ปลายมือปลายเท้าขาดเลือด', 'Other': 'อื่น ๆ' };
+  const pc = f('procComp'); if (pc) pc.o = pc.o.map(v => (typeof v === 'string' ? SC_o(v, `${TH[v] || v}${TH[v] && v !== 'None' && v !== 'Other' ? ` (${v})` : ''}`, v) : v));
+  const i = d.findIndex(x => x.k === 'procComp');
+  d.splice(i, 0,
+    { t: 'row', f: [{ k: 'procBy', t: 'text', l: L('ผู้ทำหัตถการ', 'Operator'), list: 'staff' }, { k: 'procSup', t: 'text', l: L('ผู้ควบคุม (ถ้ามี)', 'Supervisor (if any)'), list: 'staff' }] },
+    { t: 'row', f: [{ k: 'la', t: 'select', l: L('ยาชาเฉพาะที่', 'Local anesthetic'), o: [SC_o('none', 'ไม่ใช้', 'None'), 'Lidocaine 1%', 'Lidocaine 2%', 'Lidocaine 1% with adrenaline 1:200,000', SC_o('emla', 'ยาชาชนิดทา (EMLA)', 'Topical (EMLA)')] }, { k: 'laMl', t: 'num', l: L('ปริมาณ', 'Volume'), unit: 'mL', w: r => r.la && r.la !== 'none' && r.la !== 'emla' }] });
+  /* arterial line and CVC are request types of their own, so the right fields open */
+  [{ v: 'aline', th: 'ใส่สายวัดความดันหลอดเลือดแดง (A-line)', en: 'Arterial line' }, { v: 'cvc', th: 'ใส่สายสวนหลอดเลือดดำส่วนกลาง (CVC)', en: 'Central venous catheter' }].forEach(t => { if (!LISTS.wardConsultType.some(x => x.v === t.v)) LISTS.wardConsultType.splice(3, 0, t); });
+})();
+
+/* ---------- WHO Surgical Safety Checklist: Thai wording for every item (stored values stay the same) ---------- */
+const WHO_TH = { 'Identity confirmed': 'ยืนยันตัวผู้ป่วย', 'Site marked': 'ทำเครื่องหมายตำแหน่งผ่าตัด', 'Consent': 'ใบยินยอมครบ', 'Anesthesia safety check': 'ตรวจเครื่องดมยาและยาแล้ว', 'Pulse oximeter on': 'ติด pulse oximeter และใช้งานได้', 'Allergy reviewed': 'ทบทวนประวัติแพ้', 'Difficult airway/aspiration risk': 'ประเมินทางเดินหายใจยากและเสี่ยงสำลัก', 'Blood loss risk > 500 mL planned': 'เสี่ยงเสียเลือด > 500 mL (เด็ก 7 mL/kg): เตรียมเส้นและสารน้ำแล้ว', 'Fasting status confirmed': 'ยืนยันการงดน้ำงดอาหาร', 'Team introduced': 'ทีมแนะนำชื่อและหน้าที่', 'Patient, site, procedure confirmed': 'ยืนยันผู้ป่วย ตำแหน่ง และหัตถการ', 'Antibiotic within 60 min': 'ให้ยาปฏิชีวนะภายใน 60 นาที (หรือไม่จำเป็น)', 'Critical events reviewed': 'ทบทวนเหตุการณ์สำคัญที่คาดไว้ (ศัลยแพทย์ วิสัญญี พยาบาล)', 'Sterility confirmed, equipment issues reviewed': 'ยืนยันความปลอดเชื้อ และปัญหาเครื่องมือ', 'Imaging displayed': 'เปิดภาพรังสีที่จำเป็น', 'Procedure recorded': 'บันทึกชื่อหัตถการ', 'Instrument/sponge/needle count': 'นับเครื่องมือ ผ้าซับ และเข็มครบ', 'Specimen labeled': 'ติดป้ายชิ้นเนื้อถูกต้อง', 'Equipment problems': 'แจ้งปัญหาเครื่องมือ', 'Recovery concerns handed over': 'ส่งต่อข้อควรระวังระยะพักฟื้น' };
+(function patchWho91() {
+  const mon = SCHEMA.intra.sections.find(s => s.id === 'mon'); if (!mon) return;
+  [['whoIn', L('WHO Sign in (ก่อนให้ยาระงับความรู้สึก)', 'WHO Sign in (before induction)')], ['whoTime', L('WHO Time out (ก่อนลงมีด)', 'WHO Time out (before incision)')], ['whoOut', L('WHO Sign out (ก่อนออกจากห้อง)', 'WHO Sign out (before leaving the room)')]].forEach(([k, l]) => {
+    const f = mon.f.find(x => x.k === k); if (!f) return; f.l = l;
+    f.o = f.o.map(o => { const v = SC_val(o); return WHO_TH[v] ? SC_o(v, WHO_TH[v], typeof o === 'string' ? o : o.en) : o; });
+  });
+  /* monitors: the chip covers every processed-EEG device, not only BIS */
+  const m = mon.f.find(x => x.k === 'monitors'); if (m && Array.isArray(m.o)) m.o = m.o.map(o => (SC_val(o) === 'Processed EEG (BIS)' ? SC_o('Processed EEG (BIS)', 'Processed EEG (เลือกชนิดด้านล่าง)', 'Processed EEG (choose the type below)') : o));
+})();
+
+/* ---------- recovery room: spinal discharge criteria sit directly under the readiness result ---------- */
+(function patchPacu91() {
+  const dc = SCHEMA.pacu.sections.find(s => s.id === 'dc'); if (!dc) return;
+  const take = k => { const i = dc.f.findIndex(f => f.k === k); return i >= 0 ? dc.f.splice(i, 1)[0] : null; };
+  const a = take('spinalDc'), b = take('spinalDcOk'), o = take('odsSpinal'), at = dc.f.findIndex(f => f.k === 'ready') + 1;
+  if (o) { o.l = L('ผู้ป่วย ODS หลัง spinal: เพิ่มอีก 3 ข้อก่อนให้เดิน', 'Day-case spinal: three more checks before walking'); }
+  dc.f.splice(at, 0, ...[a, b, o].filter(Boolean));
+})();
+
+/* ---------- sample data (fictitious) ---------- */
+/* children in the pre-anesthesia clinic: appointments (day surgery and admission), OPD and IPD requests. Called from buildDB3 (data3.js). */
+function v91Clinic(db, h) {
+  const { mk, A, O, lg, pq, at, day, ODS } = h, ped = 'นพ.กิตติ ศักดิ์สิทธิ์';
+  if (!db.P.P61) return;
+  /* parents answered the questionnaire on a phone */
+  pq('P61', 1400, A({ bw: '18', ht: '108', ...ODS, uri: 'no', ask: 'ลูกกลัวเข็ม ขอให้หลับก่อนแทงเส้นได้ไหมคะ' }));
+  pq('P64', 2600, A({ bw: '13', ht: '95', ...ODS, uri: 'yes' }));
+  pq('P100', 300, A({ bw: '27', ht: '133', ...ODS, prevAnes: 'yes', anesProb: ['None'] }));
+  db.pac.push(
+    { id: 'A13', pid: 'P61', time: '15:00', status: 'waiting', op: 'Dental restoration under GA (ODS)', ods: 'yes', rec: {} },
+    { id: 'A14', pid: 'P64', time: '15:20', status: 'waiting', op: 'Bilateral myringotomy with ventilation tubes (ODS)', ods: 'yes', obj: O(92, 54, { spo2: 99 }), rec: {} },
+    { id: 'A15', pid: 'P100', time: '15:40', status: 'waiting', op: 'Removal of forearm plate (ODS)', ods: 'yes', rec: {} },
+    { id: 'A16', pid: 'P70', time: '16:00', status: 'waiting', op: 'Upper GI endoscopy (admit)', ods: 'no', obj: O(88, 50, { spo2: 99 }), rec: {} });
+  let c;
+  c = mk('PC22', 'P62', 'opd', ped, 'pending', at(70), { service: 'Pediatric surgery', loc: 'OPD ศัลยกรรมเด็ก', dx: 'Undescended testis, right', op: 'Right orchiopexy (ODS)', proc: 'pedHernia', side: 'right', dur: 1, setting: 'ods', tDate: day(9), sRisk: 'low', bw: 12, ht: 87, icd10: ['Q53.1'], icd9: ['62.5'], invDone: [], q: 'เด็ก 2 ปี แข็งแรงดี คลอดครบกำหนด นัดผ่าตัดแบบ ODS ขอประเมินก่อนระงับความรู้สึก' },
+    { by: 'surgeon', ans: A({ bw: '12', ht: '87', ...ODS }), obj: O(90, 52, { spo2: 99 }) });
+  lg(c, c.created, c.from, 'surgeon', 'ส่งปรึกษาวิสัญญี (OPD) — เด็ก ODS', 'Sent to anesthesia (OPD) — child, day surgery');
+  c = mk('PC23', 'P63', 'opd', ped, 'pending', at(150), { service: 'Otolaryngology', loc: 'OPD หู คอ จมูก', dx: 'Chronic tonsillitis with adenoid hypertrophy, obstructive sleep apnoea', op: 'Tonsillectomy and adenoidectomy', dur: 1, setting: 'ods', tDate: day(12), sRisk: 'low', bw: 22, ht: 122, icd10: ['J35.3'], icd9: ['28.3'], comorbid: ['OSA'], invDone: ['CBC'], invTxt: 'CBC ปกติ', reason: ['Optimization advice'], q: 'เด็ก 7 ปี นอนกรน หยุดหายใจขณะหลับ ขอความเห็นว่าทำแบบ ODS ได้หรือควรนอนโรงพยาบาลสังเกตอาการ' },
+    { by: 'surgeon', ans: A({ bw: '22', ht: '122', snore: 'yes', apnea: 'yes', tired: 'yes', cpap: 'no', ...ODS }), obj: O(98, 60, { spo2: 98 }) });
+  lg(c, c.created, c.from, 'surgeon', 'ส่งปรึกษาวิสัญญี (OPD) — เด็ก มี OSA', 'Sent to anesthesia (OPD) — child with OSA');
+  c = mk('PC24', 'P69', 'ipd', ped, 'pending', at(190), { service: 'Neurosurgery', loc: 'ศัลยกรรมเด็ก 6 เตียง 4', urgency: 'urgent', dx: 'Posterior fossa brain tumour with hydrocephalus', op: 'Craniotomy, tumour removal', dur: 5, ebl: '500-1000', setting: 'inpatient', tDate: day(2), sRisk: 'high', bw: 15, ht: 101, icd10: ['C71.9'], icd9: ['01.59'], special: ['inv', 'icu'], invDone: ['CBC', 'Electrolytes', 'Coagulogram'], invTxt: 'Hb 11.2, Na 136, coagulogram ปกติ, MRI: 4th ventricle mass', reason: ['High-risk pre-anesthetic evaluation', 'ICU / HDU planning'], q: 'เด็ก 4 ปี อาเจียนตอนเช้า เดินเซ ได้ dexamethasone อยู่ ขอประเมินและวางแผน ICU' },
+    { by: 'surgeon', ans: A({ bw: '15', ht: '101', adl: 'yes' }), obj: O(96, 58, { spo2: 99 }) });
+  lg(c, c.created, c.from, 'surgeon', 'ส่งปรึกษาวิสัญญี (IPD) — เด็ก ผ่าตัดสมอง', 'Sent to anesthesia (IPD) — child, craniotomy');
+  c = mk('PC25', 'P65', 'ipd', ped, 'pending', at(320), { service: 'Plastic surgery', loc: 'กุมารศัลย์ 6 เตียง 9', dx: 'Cleft palate', op: 'Palatoplasty', dur: 2, setting: 'inpatient', tDate: day(1), sRisk: 'intermediate', bw: 8.8, ht: 72, icd10: ['Q35.9'], icd9: ['27.62'], invDone: ['CBC'], invTxt: 'Hb 11.6', q: 'ทารก 11 เดือน เคยผ่าตัดปากแหว่งตอน 4 เดือน ไม่มีปัญหาการดมยา ขอประเมินทางเดินหายใจ' },
+    { by: 'surgeon', ans: A({ bw: '8.8', ht: '72', prevAnes: 'yes', anesProb: ['None'] }), obj: O(86, 50, { spo2: 100 }) });
+  lg(c, c.created, c.from, 'surgeon', 'ส่งปรึกษาวิสัญญี (IPD) — ทารกอายุต่ำกว่า 1 ปี, วิสัญญีแพทย์', 'Sent to anesthesia (IPD) — infant under 1 year, anesthesiologist');
+}
+/* the rest: called at the end of v9Seed */
+function v91Seed(db, h) {
+  const { day, atm } = h, K = id => db.chronic.find(k => k.id === id), C = pid => db.cases.find(c => c.pid === pid);
+  /* chronic pain: three cases with their own histories (were copies of the first sample) */
+  const set = (id, o) => { const k = K(id); if (k) Object.assign(k, o); };
+  set('K90', { dx: 'Cancer pain, pelvic (rectal cancer recurrence)', type: 'cancer', setting: 'ipd', next: day(2),
+    visits: [{ date: day(-3), nrs: 8, note: 'Inpatient referral: uncontrolled pain on oral morphine' }, { date: day(-1), nrs: 5, note: 'Morphine PCA started; gabapentin added' }],
+    assess: { setting: 'ipd', ward: 'ศัลยกรรมชาย 1', bed: '15', refBy: 'นพ.อนันต์ ศัลยกิจ', cc: 'ปวดลึกในอุ้งเชิงกรานร้าวลงก้นและขาซ้าย นอนไม่ได้', regions: ['Pelvis / perineum', 'Low back', 'Leg (L)'], dur: 5, chars: ['Aching', 'Burning', 'Shooting / electric'], worst: 9, least: 4, avg: 7, now: 5, icd10: ['C20', 'R52.1'] },
+    meds: [{ drug: 'Morphine', dose: 'PCA IV 1 mg bolus, lockout 6 min' }, { drug: 'Gabapentin', dose: '300 mg TID' }, { drug: 'Paracetamol', dose: '1000 mg QID' }], plan: { inter: ['Superior hypogastric plexus block'], nonph: ['Palliative care team'] } });
+  set('K91', { dx: 'Chronic post-surgical pain after thoracotomy (inpatient review)', type: 'neuropathic', setting: 'ipd', next: day(1),
+    visits: [{ date: day(-2), nrs: 7, note: 'Inpatient referral from the thoracic ward' }, { date: TODAY, nrs: 5, note: 'Pregabalin titrated; intercostal nerve block planned' }],
+    assess: { setting: 'ipd', ward: 'ศัลยกรรมทรวงอก', bed: '6', refBy: 'นพ.วิชัย (CVT fellow)', cc: 'ปวดแสบร้อนตามแนวแผลผ่าตัดทรวงอกขวา 4 เดือน แตะเบา ๆ ก็ปวด', regions: ['Chest', 'Upper back'], dur: 4, chars: ['Burning', 'Shooting / electric'], worst: 8, least: 3, avg: 6, now: 5, icd10: ['R52.2'] },
+    meds: [{ drug: 'Pregabalin', dose: '75 mg BID' }, { drug: 'Paracetamol', dose: '1000 mg QID' }], plan: { inter: ['Peripheral nerve block'], nonph: ['TENS', 'Physiotherapy'] } });
+  set('K92', { dx: 'Complex regional pain syndrome type 1, right hand', type: 'nociplastic', setting: 'opd', next: day(14),
+    visits: [{ date: day(-42), nrs: 8, note: 'New case, 10 weeks after carpal tunnel release' }, { date: day(-14), nrs: 6, note: 'Stellate ganglion block #1; mirror therapy started' }, { date: TODAY, nrs: 4, note: 'Hand function improving' }],
+    assess: { setting: 'opd', cc: 'มือขวาบวม แสบร้อน สีผิวเปลี่ยน กำมือไม่ได้ หลังผ่าตัดข้อมือ', regions: ['Hand (R)', 'Arm (R)'], dur: 3, chars: ['Burning', 'Aching'], worst: 8, least: 3, avg: 5, now: 4, icd10: ['G90.5'] },
+    meds: [{ drug: 'Gabapentin', dose: '300 mg TID' }, { drug: 'Nortriptyline', dose: '10 mg hs' }], plan: { inter: ['Stellate ganglion block'], nonph: ['Mirror therapy / graded motor imagery', 'Physiotherapy'] } });
+  db.chronic.forEach(k => { if (k.assess) k.assess.setting = k.setting || 'opd'; });
+  /* ward requests for an arterial line and a central line, so every procedure form has an example */
+  db.ward.push({ id: 'W93', pid: 'P81', created: atm(40), status: 'pending', ward: 'ICU ประสาท', bed: '5', by: 'พญ.ธิดารัตน์ วงศ์ไชย (Med R2)', urgency: 'urgent', req: { type: 'aline', reason: 'หลัง thrombectomy ต้องคุมความดันเข้มงวด วัด NIBP ไม่สม่ำเสมอ แทง radial ไม่สำเร็จ 2 ครั้ง (ผู้ป่วยสมมติ)', antico: 'no', plt: '232', inr: '1.0', consentDone: 'yes' }, rep: {} },
+    { id: 'W94', pid: 'P79', created: atm(120), status: 'pending', ward: 'อายุรกรรมชาย 3', bed: '21', by: 'นพ.ปกรณ์ (Med R1)', urgency: 'urgent', req: { type: 'cvc', reason: 'ตับแข็ง เลือดออกทางเดินอาหาร ต้องให้ vasopressor และเลือด เส้นส่วนปลายไม่พอ (ผู้ป่วยสมมติ)', antico: 'no', plt: '68', inr: '1.6', consentDone: 'yes' }, rep: {} });
+  /* finished v9 cases: fill the new fields so each has a worked example */
+  const add = (c, list, v) => { c.intra[list] = c.intra[list] || []; if (!c.intra[list].includes(v)) c.intra[list].push(v); };
+  const done = c => c && c.intra && c.intra.mainTech;
+  let c = C('P87'); if (done(c)) { add(c, 'monitors', 'Processed EEG (BIS)'); add(c, 'monitors', 'Cardiac output'); Object.assign(c.intra, { peeg: 'BIS', coMon: 'FloTrac', bl_prcU: 2, bl_prcMl: 560, bl_salvMl: 450, blood: 1010 }); }
+  c = C('P88'); if (done(c)) { add(c, 'monitors', 'Cardiac output'); Object.assign(c.intra, { coMon: 'FloTrac', bl_prcU: 6, bl_prcMl: 1680, bl_ffpU: 4, bl_ffpMl: 1000, bl_pltU: 1, bl_pltMl: 250, bl_salvMl: 800, blood: 3730, comp: 'yes',
+    comps: [{ name: 'Massive blood loss', time: '22:10', sev: 'F', mgmt: 'Massive transfusion protocol, cell salvage, aortic cross-clamp' }, { name: 'Hypotension requiring treatment', time: '22:15', sev: 'E', mgmt: 'Noradrenaline infusion, volume' }, { name: 'Hypothermia (< 36 °C)', time: '23:40', sev: 'D', mgmt: 'Forced-air and fluid warming' }] }); }
+  c = C('P89'); if (done(c)) { add(c, 'monitors', 'Processed EEG (BIS)'); Object.assign(c.intra, { peeg: 'SedLine', bl_prcU: 2, bl_prcMl: 580, blood: 580, comp: 'yes', comps: [{ name: 'Severe hypertension', time: '01:25', sev: 'D', mgmt: 'Deepened anesthesia, nicardipine' }] }); }
+  c = C('P86'); if (done(c)) { Object.assign(c.intra, { comp: 'yes', comps: [{ name: 'Desaturation (SpO₂ < 90%)', time: '17:55', sev: 'D', mgmt: 'One-lung ventilation: CPAP to the non-dependent lung, recruitment' }] }); }
+  c = C('P85'); if (done(c)) { Object.assign(c.intra, { comp: 'yes', comps: [{ name: 'Hypotension requiring treatment', time: '02:32', sev: 'D', mgmt: 'Phenylephrine 100 mcg x 2, left uterine displacement' }] }); }
+  /* codes chosen before surgery travel with the case */
+  db.cases.forEach(x => { if (x.v9 && x.intra && x.preop && (x.intra.icd10 || []).length) { x.preop.icd10 = x.preop.icd10 || x.intra.icd10.slice(); x.preop.icd9 = x.preop.icd9 || (x.intra.icd9 || []).slice(); } });
+}
+
+/* ---------- fewer boxes to type in: common answers become choices (a value already stored stays valid) ---------- */
+(function patchChoices() {
+  const find = (schema, k) => { let hit = null; const walk = fs => fs.forEach(f => { if (hit) return; if (f.k === k) { hit = f; return; } if (f.t === 'row') walk(f.f); if (f.d) walk(f.d); }); SCHEMA[schema].sections.forEach(s => walk(s.f)); return hit; };
+  const sel = (schema, k, o) => { const f = find(schema, k); if (!f || (f.t && f.t !== 'text')) return; f.t = 'select'; f.o = o; delete f.ph; delete f.list; };
+  const DUR = [SC_o('< 1 week', 'น้อยกว่า 1 สัปดาห์', '< 1 week'), SC_o('1–2 weeks', '1–2 สัปดาห์', '1–2 weeks'), SC_o('2–4 weeks', '2–4 สัปดาห์', '2–4 weeks'), SC_o('4–8 weeks', '4–8 สัปดาห์', '4–8 weeks'), SC_o('> 8 weeks', 'มากกว่า 8 สัปดาห์', '> 8 weeks'), SC_o('> 1 year', 'มากกว่า 1 ปี', '> 1 year')];
+  ['smokingStop', 'herbalStop', 'substanceStop'].forEach(k => sel('preop', k, [SC_o('Not stopped', 'ยังไม่หยุด', 'Not stopped'), ...DUR]));
+  sel('preop', 'glpDur', [SC_o('< 1 month', 'น้อยกว่า 1 เดือน', '< 1 month'), SC_o('1–6 months', '1–6 เดือน', '1–6 months'), SC_o('> 6 months', 'มากกว่า 6 เดือน', '> 6 months')]);
+  /* airway plans follow the Difficult Airway Society 2015 A–D structure */
+  sel('preop', 'awPlanA', ['Direct laryngoscopy', 'Videolaryngoscopy', 'Awake flexible bronchoscopic intubation', 'Awake videolaryngoscopy', 'Supraglottic airway as the primary device', 'Awake tracheostomy']);
+  sel('preop', 'awPlanB', ['Second-generation supraglottic airway', 'Videolaryngoscopy with a different blade', 'Flexible bronchoscopic intubation through a supraglottic airway']);
+  sel('preop', 'awPlanC', ['Facemask ventilation (two-person, with adjuncts)', 'Wake the patient', 'Full neuromuscular block, then facemask ventilation']);
+  sel('preop', 'awPlanD', ['Scalpel–bougie–tube cricothyroidotomy (eFONA)', 'Surgical tracheostomy by the surgeon on standby']);
+  sel('intra', 'nmSite', ['Adductor pollicis (ulnar nerve)', 'Corrugator supercilii (facial nerve)', 'Orbicularis oculi (facial nerve)', 'Flexor hallucis brevis (posterior tibial nerve)']);
+  sel('pacu', 'sensLevel', ['C4', 'T2', 'T4', 'T6', 'T8', 'T10', 'T12', 'L1', 'L2', 'L3', 'L4', 'L5', 'S1', SC_o('S2–S5', 'S2–S5 (เหลือเฉพาะบริเวณก้น)', 'S2–S5 (saddle only)'), SC_o('Regressed', 'หมดฤทธิ์แล้ว', 'Fully regressed')]);
+  sel('postop', 'notReason', [SC_o('Discharged', 'จำหน่ายแล้ว', 'Already discharged'), SC_o('Unreachable', 'ติดต่อไม่ได้', 'Could not be reached'), SC_o('Declined', 'ผู้ป่วยไม่สะดวกให้เยี่ยม', 'Patient declined'), SC_o('Ventilated', 'ยังใส่ท่อช่วยหายใจ สื่อสารไม่ได้', 'Still ventilated, cannot communicate'), SC_o('Died', 'เสียชีวิต', 'Died'), SC_o('Other', 'อื่น ๆ (บันทึกในแผน)', 'Other (write in the plan)')]);
+  sel('wardRep', 'ldKit', ['14G Tuohy + lumbar drain catheter', '17G Tuohy + epidural catheter', SC_o('Other', 'อื่น ๆ', 'Other')]);
+  sel('wardRep', 'ldZero', [SC_o('Tragus', 'รูหู (tragus)', 'Tragus (external auditory meatus)'), SC_o('Phlebostatic axis', 'ระดับหัวใจห้องบนขวา (phlebostatic axis)', 'Phlebostatic axis (right atrium)'), SC_o('Lumbar insertion site', 'ระดับที่แทงสาย', 'Lumbar insertion site')]);
+  /* awareness interview: one answer when nothing was remembered; the five questions open only when there is something to record */
+  const cp = SCHEMA.postop.sections.find(s => s.id === 'comp');
+  if (cp) { const i = cp.f.findIndex(f => f.k === 'brice1'); if (i >= 0) { const qs = cp.f.splice(i, 5), any = r => qs.some(q => String(r[q.k] || '').trim());
+    cp.f.splice(i, 0, { k: 'briceRes', t: 'yn', l: L('ผลการสัมภาษณ์', 'Result of the interview'), o: YN(L('ไม่จำอะไรระหว่างผ่าตัด', 'Nothing remembered during surgery'), L('มีสิ่งที่จำได้หรือฝัน: บันทึกรายข้อ', 'Something remembered or a dream: record each answer')), get: r => r.briceRes || (any(r) ? 'yes' : ''), d: qs }); } }
+})();
 
 /* ---- app.js ---- */
 /* ===== App shell, routing & actions ===== */
@@ -15037,6 +15430,7 @@ window.AnesEMR = { go: go_, state: S,
   /* test hooks (v8): the preparation advice sheet (V8_HOOKS, src/adv8.js) and the pictograms of the patient's questionnaires (src/pt-pics8.js) */
   v8: { ...V8_HOOKS(), PPIC, PQ_PIC, PQ_OPT_PIC, PQ_OPT_META, PQ_SEC_PIC, DASI_PIC, ppic, ppicBody, pqOptPics, pqStepperHTML, names: () => Object.keys(PPIC) },
   /* test hook: read-only access to the knowledge base and renderers (used by tests/*.test.js) */
+  v91: { SYSTEMS, feeWhen, feeIsOt, icdFind, icdSuggest, ICD_SETS, v91GrowthStrip, v9PonvSuggest, WHO_TH, TH_HOLIDAY },
   kb: { LISTS, V9_BLOCK_NAMES: Object.values(V9_BLOCKS).flat(), feeCalc, v9SevOpts, v9GrowthHTML, growthOf, adv9CareKinds, SCHEMA, SCORES, scoreTotal, ASA_RULES, asaFloor, TECH_GROUPS, COMP_GROUPS, PACU_COMP_GROUPS, POSTOP_COMP_GROUPS, INS, DRUGS, DRUG, medAdvice, drugOptgroups, MED_GLYCEMIC_TARGETS,
     PROCS, PROC, guessProc, procOf, RISK_SRC, RISK_NOTE, RISK_L, GRADE_L, ERAS, ERAS_COMMON, PROSPECT, invRequired, DASI_ITEMS, cvRecHTML, ciedRecHTML, invReqHTML, erasHTML, prospectHTML, medSummaryHTML,
     AHA_KEY_POINTS, AHA_SRC, AHA_CITE, SOURCES_RCAT, SOURCES_CV, SOURCES_MEDS, SOURCES_PROSPECT, SOURCES_ERAS, SOURCES_STANDARDS, CHANGELOG, APP_VER, KB_STATUS, bmiOf, ageYMD, tx } };
